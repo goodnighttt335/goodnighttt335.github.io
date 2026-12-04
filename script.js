@@ -1,5 +1,5 @@
 /* =====================================================================
- * 张景润（良夜）个人主页渲染、路由与交互式 SVG 时间轴脚本
+ * 张景润（良夜）个人主页脚本：Hero 摄影画框 + 书票晾绳时间轴 + SVG 历程
  * ===================================================================== */
 (() => {
   'use strict';
@@ -80,6 +80,66 @@
     }
   }
 
+  /* ───────── 藏书票几何版画 SVG（当作品未配置实机图片时的精美默认视觉） ───────── */
+  const TONE_HEX = {
+    terracotta: '#D97757',
+    sage: '#6F8773',
+    ochre: '#C08B52',
+    slate: '#6B8194',
+  };
+
+  function makeExLibrisSvg(motif, tone = 'terracotta') {
+    const c = TONE_HEX[tone] || TONE_HEX.terracotta;
+    const shapes = {
+      journal: `
+        <rect x="64" y="20" width="92" height="76" rx="4" fill="none" stroke="${c}" stroke-width="1.5"/>
+        <line x1="110" y1="20" x2="110" y2="96" stroke="${c}" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <path d="M76 38h22M76 48h20M76 58h16M122 38h22M122 48h18" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+        <circle cx="133" cy="68" r="10" fill="${c}" opacity="0.22"/>
+        <path d="M133 60v16M125 68h16" stroke="${c}" stroke-width="1.3"/>
+      `,
+      cube: `
+        <polygon points="110,18 156,42 110,66 64,42" fill="${c}" opacity="0.16" stroke="${c}" stroke-width="1.4"/>
+        <polygon points="64,42 110,66 110,100 64,76" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.55"/>
+        <polygon points="156,42 110,66 110,100 156,76" fill="${c}" opacity="0.08" stroke="${c}" stroke-width="1.4"/>
+        <circle cx="110" cy="42" r="3" fill="${c}"/>
+      `,
+      cloud: `
+        <path d="M52 72 Q78 44 110 58 T168 48" fill="none" stroke="${c}" stroke-width="1.6"/>
+        <path d="M44 84 Q82 62 118 72 T176 64" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.45"/>
+        <circle cx="144" cy="34" r="13" fill="${c}" opacity="0.2" stroke="${c}" stroke-width="1.2"/>
+      `,
+      link: `
+        <circle cx="88" cy="58" r="24" fill="${c}" opacity="0.14" stroke="${c}" stroke-width="1.5"/>
+        <circle cx="132" cy="58" r="24" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.65"/>
+        <circle cx="110" cy="58" r="4" fill="${c}"/>
+      `,
+      voice: `
+        <line x1="74" y1="58" x2="74" y2="58" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
+        <path d="M72 48v20M84 36v44M96 26v64M108 38v40M120 22v72M132 40v36M144 48v20" stroke="${c}" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="110" cy="58" r="44" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" opacity="0.35"/>
+      `,
+      prism: `
+        <polygon points="110,20 156,92 64,92" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.6"/>
+        <polygon points="110,36 140,86 80,86" fill="${c}" opacity="0.18" stroke="${c}" stroke-width="1.3"/>
+        <line x1="34" y1="62" x2="90" y2="62" stroke="${c}" stroke-width="1.4"/>
+        <line x1="130" y1="56" x2="186" y2="44" stroke="${c}" stroke-width="1.2" opacity="0.7"/>
+        <line x1="130" y1="68" x2="186" y2="80" stroke="currentColor" stroke-width="1.1" opacity="0.45"/>
+      `,
+      vr: `
+        <ellipse cx="110" cy="58" rx="58" ry="26" fill="none" stroke="${c}" stroke-width="1.4"/>
+        <ellipse cx="110" cy="58" rx="28" ry="40" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.5"/>
+        <circle cx="110" cy="58" r="9" fill="${c}" opacity="0.25" stroke="${c}" stroke-width="1.3"/>
+      `,
+      arch: `
+        <path d="M68 94 V54 A42 42 0 0 1 152 54 V94" fill="${c}" opacity="0.12" stroke="${c}" stroke-width="1.5"/>
+        <path d="M84 94 V58 A26 26 0 0 1 136 58 V94" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.55"/>
+        <line x1="50" y1="94" x2="170" y2="94" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
+      `,
+    };
+    return `<svg viewBox="0 0 220 116" aria-hidden="true">${shapes[motif] || shapes.cube}</svg>`;
+  }
+
   /* ───────── 顶栏与页脚 ───────── */
   function renderMastheads(activeRoute) {
     const sparkSvg = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5L14.2 9.8L21.5 12L14.2 14.2L12 21.5L9.8 14.2L2.5 12L9.8 9.8L12 2.5Z" fill="currentColor"/></svg>`;
@@ -137,7 +197,7 @@
     });
   }
 
-  /* ───────── 首页渲染 ───────── */
+  /* ───────── 首页渲染（含东京塔画框 & 书票晾绳时间轴） ───────── */
   function renderHome() {
     const set = (sel, text) => {
       const node = document.querySelector(sel);
@@ -148,54 +208,96 @@
     set('[data-hero-headline]', SITE.heroHeadline);
     set('[data-hero-greeting]', SITE.heroGreeting);
     set('[data-hero-intro]', SITE.heroIntro);
-    set('[data-updated]', SITE.updated);
 
     const feishuBtn = document.querySelector('[data-feishu-link]');
     if (feishuBtn) {
-      if (SITE.links && SITE.links.feishu) {
-        feishuBtn.href = SITE.links.feishu;
-      } else {
-        feishuBtn.hidden = true;
-      }
+      if (SITE.links && SITE.links.feishu) feishuBtn.href = SITE.links.feishu;
+      else feishuBtn.hidden = true;
     }
 
-    // 横向 4 列「此刻 · NOW」状态条
-    const nowBox = document.querySelector('[data-now]');
-    if (nowBox) {
-      nowBox.replaceChildren();
-      for (const [k, v] of (SITE.now || [])) {
-        const cell = el('div', { class: 'now-cell' });
-        cell.append(el('dt', {}, k), el('dd', {}, v));
-        nowBox.append(cell);
-      }
+    // 1. 右侧东京塔胶片画框
+    const photoWrap = document.querySelector('[data-hero-photo]');
+    if (photoWrap && SITE.heroPhoto) {
+      photoWrap.replaceChildren();
+      const mat = el('div', { class: 'hero-photo-mat' });
+      mat.append(el('img', {
+        src: SITE.heroPhoto.src,
+        alt: SITE.heroPhoto.alt || '个人摄影作品',
+        loading: 'eager',
+      }));
+      const cap = el('figcaption', { class: 'hero-photo-caption' });
+      cap.append(
+        el('span', {}, SITE.heroPhoto.caption || ''),
+        el('span', { class: 'photo-credit' }, SITE.heroPhoto.credit || '')
+      );
+      photoWrap.append(mat, cap);
     }
 
-    // 代表作品 2×2
-    const featuredWrap = document.querySelector('[data-featured-works]');
-    if (featuredWrap) {
-      featuredWrap.replaceChildren();
-      const featured = (SITE.works || []).filter(w => w.featured).slice(0, 4);
-      for (const w of featured) {
-        const card = el('a', { class: 'work-mini-card', href: '#/works' });
-        const meta = el('div', { class: 'work-mini-meta' });
-        meta.append(
-          el('span', { class: 'work-mini-cat' }, w.category || '作品'),
-          el('span', {}, w.year || '')
+    // 2. 书票晾绳：可横向滑动的项目时间轴
+    const track = document.querySelector('[data-bookmark-track]');
+    if (track) {
+      track.replaceChildren();
+      const tilts = [-1.8, 1.5, -1.2, 1.8, -1.4, 1.2, -1.6, 1.3];
+      const drops = [2, 8, 10, 12, 10, 8, 5, 2];
+
+      (SITE.works || []).forEach((w, idx) => {
+        const card = el('article', { class: 'bookmark-card' });
+        card.style.setProperty('--tilt', `${tilts[idx % tilts.length]}deg`);
+        card.style.setProperty('--drop', `${drops[idx % drops.length]}px`);
+
+        const pin = el('span', { class: 'bookmark-pin', 'aria-hidden': 'true' });
+        const hole = el('span', { class: 'bookmark-hole', 'aria-hidden': 'true' });
+        const inner = el('div', { class: 'bookmark-inner' });
+
+        const top = el('div', { class: 'bookmark-top' });
+        top.append(
+          el('span', { class: 'bookmark-date' }, w.dateLabel || w.year || ''),
+          el('span', { class: 'bookmark-cat' }, w.category || '')
         );
-        const tags = el('div', { class: 'tag-row' });
-        (w.tags || []).slice(0, 4).forEach(t => tags.append(el('span', { class: 'tag' }, t)));
-        card.append(
-          meta,
-          el('h3', {}, w.title),
-          el('p', { class: 'work-mini-sub' }, `${w.subtitle} · ${w.role}`),
-          el('p', { class: 'work-mini-desc' }, w.tagline || ''),
-          tags
+
+        const art = el('div', { class: 'bookmark-art' });
+        if (w.image) {
+          art.append(el('img', { src: w.image, alt: w.title, loading: 'lazy' }));
+        } else {
+          art.innerHTML = makeExLibrisSvg(w.motif, w.tone);
+        }
+
+        const foot = el('div', { class: 'bookmark-foot' });
+        foot.append(el('span', { class: 'bookmark-seal' }, `NO.${String(idx + 1).padStart(2, '0')}`));
+
+        if (w.links && w.links.length) {
+          const primary = w.links[0];
+          const a = el('a', {
+            class: 'bookmark-link',
+            href: primary.url,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+          });
+          a.append(primary.label + ' ', el('span', { class: 'arrow' }, '↗'));
+          foot.append(a);
+        } else {
+          const a = el('a', { class: 'bookmark-link', href: '#/works' });
+          a.append('查看详情 ', el('span', { class: 'arrow' }, '→'));
+          foot.append(a);
+        }
+
+        inner.append(
+          top,
+          art,
+          el('h3', { class: 'bookmark-title' }, w.title),
+          el('p', { class: 'bookmark-sub' }, w.subtitle || ''),
+          el('p', { class: 'bookmark-desc' }, w.tagline || ''),
+          foot
         );
-        featuredWrap.append(card);
-      }
+
+        card.append(pin, hole, inner);
+        track.append(card);
+      });
+
+      initClotheslineInteraction(track);
     }
 
-    // 底部三栏快捷入口
+    // 3. 底部三栏快捷入口
     const qWrap = document.querySelector('[data-quick-nav]');
     if (qWrap) {
       qWrap.replaceChildren();
@@ -206,6 +308,60 @@
         card.append(top, el('h3', {}, q.title), el('p', {}, q.desc));
         qWrap.append(card);
       }
+    }
+  }
+
+  /* ───────── 晾绳拖拽与按钮翻动交互 ───────── */
+  function initClotheslineInteraction(track) {
+    if (track.dataset.bound) return;
+    track.dataset.bound = '1';
+
+    let isDown = false;
+    let moved = false;
+    let startX = 0;
+    let startScroll = 0;
+
+    track.addEventListener('pointerdown', e => {
+      if (e.target.closest('a, button')) return;
+      isDown = true;
+      moved = false;
+      startX = e.clientX;
+      startScroll = track.scrollLeft;
+      track.classList.add('is-dragging');
+      track.setPointerCapture(e.pointerId);
+    });
+
+    track.addEventListener('pointermove', e => {
+      if (!isDown) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      track.scrollLeft = startScroll - dx;
+    });
+
+    const endDrag = e => {
+      if (!isDown) return;
+      isDown = false;
+      track.classList.remove('is-dragging');
+      if (track.hasPointerCapture(e.pointerId)) track.releasePointerCapture(e.pointerId);
+    };
+
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('click', e => {
+      if (moved) {
+        e.preventDefault();
+        moved = false;
+      }
+    }, true);
+
+    // 左右按钮翻动
+    const prevBtn = document.querySelector('[data-line-prev]');
+    const nextBtn = document.querySelector('[data-line-next]');
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => track.scrollBy({ left: -290, behavior: 'smooth' }));
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => track.scrollBy({ left: 290, behavior: 'smooth' }));
     }
   }
 
@@ -240,7 +396,6 @@
       if (r.summary) banner.append(el('p', { class: 'resume-summary' }, r.summary));
     }
 
-    // 工作经历（脱敏）
     const expWrap = document.querySelector('[data-resume-exp]');
     if (expWrap) {
       expWrap.replaceChildren();
@@ -261,7 +416,6 @@
       }
     }
 
-    // 核心项目攻坚
     const projWrap = document.querySelector('[data-resume-projects]');
     if (projWrap) {
       projWrap.replaceChildren();
@@ -280,7 +434,6 @@
       }
     }
 
-    // 专业技能
     const skillWrap = document.querySelector('[data-resume-skills]');
     if (skillWrap) {
       skillWrap.replaceChildren();
@@ -294,7 +447,6 @@
       }
     }
 
-    // 教育背景
     const eduWrap = document.querySelector('[data-resume-edu]');
     if (eduWrap) {
       eduWrap.replaceChildren();
@@ -351,7 +503,7 @@
       const head = el('div', { class: 'work-card-head' });
       head.append(
         el('span', { class: 'work-badge' }, w.category || '项目'),
-        el('span', {}, w.year || '')
+        el('span', {}, w.dateLabel || w.year || '')
       );
       card.append(
         head,
@@ -565,9 +717,7 @@
       const xOf = d => Math.round(X0 + clamp((d.getTime() - tStart) / (tEnd - tStart), 0, 1) * (X1 - X0));
 
       const rangeEl = document.querySelector('[data-tl-range]');
-      if (rangeEl) {
-        rangeEl.textContent = `${new Date(tStart).getUTCFullYear()} — 今`;
-      }
+      if (rangeEl) rangeEl.textContent = `${new Date(tStart).getUTCFullYear()} — 今`;
 
       const chapters = (LIFE.limbs || [])
         .map(l => ({ ...l, startDate: utc(l.start), endDate: l.end === 'now' ? null : utc(l.end) }))
@@ -615,14 +765,12 @@
         const leafNodes = [];
 
         g.append(svgEl('rect', { class: 'tl-hit', x: compact ? x1 : 0, y: y - 16, width: compact ? barW : X1, height: 34 }));
-
         if (compact) {
           g.append(svgEl('text', { class: 'ch-name', x: x1, y: y - 14 }, ch.name));
         } else {
           g.append(svgEl('text', { class: 'ch-name', x: X0 - 18, y: y + 4, 'text-anchor': 'end' }, ch.name));
           g.append(svgEl('text', { class: 'ch-span', x: X0 - 18, y: y + 18, 'text-anchor': 'end' }, ch.span || ''));
         }
-
         g.append(svgEl('rect', { class: 'ch-bar', x: x1, y: y - 5, width: barW, height: 11, fill }));
 
         layers.rows.append(g);

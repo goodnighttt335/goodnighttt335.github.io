@@ -21,6 +21,14 @@ window.SITE = {
   updated: '2026 年 12 月',
   github: 'goodnighttt335',
 
+  // 首屏右侧暖纸摄影画框
+  heroPhoto: {
+    src: 'assets/tokyo-tower.jpg',
+    alt: '夜色中的东京塔摄影',
+    caption: 'TOKYO TOWER · 2026.10',
+    credit: '良夜摄',
+  },
+
   links: {
     email: 'jingrun335@gmail.com',
     github: 'https://github.com/goodnighttt335',
@@ -28,14 +36,6 @@ window.SITE = {
     pico: 'https://store.picoxr.com/cn/detail/1/7450340155757903907',
     bilibili: 'https://www.bilibili.com/video/BV1MQj4znECy/',
   },
-
-  // 首页横向「此刻 · NOW」状态条：[标签, 内容]
-  now: [
-    ['专注', '推进 Godot 4 移动端性能攻坚与 3D 叙事交互'],
-    ['造物', '业余以 Three.js / Blender 探索实时 3D 工业孪生'],
-    ['阅读', '历史、小说与人文社科（累计阅读 1200+ 小时）'],
-    ['坐标', '上海 · 欢迎探讨客户端架构、AI 工作流与合作'],
-  ],
 
   // 首页底部快捷入口
   quickNav: [
@@ -171,17 +171,22 @@ window.SITE = {
     ],
   },
 
-  // ── 完整作品集数据（#/works） ──
+  // ── 完整作品集 & 首页「书票晾绳时间轴」数据 ──
+  // 提示：将任意项目截图放入 assets/ 目录并在对应项填入 image: 'assets/xxx.jpg'，
+  // 书票卡片就会自动展示你的实机截图；留空则自动渲染专属暖纸藏书票版画插图。
   works: [
     {
       id: 'grandma-journal',
       title: '《外婆的手账本》',
-      subtitle: 'Godot 4 · 3D 叙事解谜游戏',
+      subtitle: 'Godot 4 · 3D 叙事解谜',
       year: '2026',
+      dateLabel: '2026.06 — 今',
       category: '商业客户端',
-      featured: true,
+      motif: 'journal',
+      tone: 'terracotta',
+      image: '',
       role: '核心客户端开发',
-      tagline: '上线 TapTap 试玩的 3D 叙事解谜游戏，完成中低端安卓 16.7ms 帧预算性能攻坚与 Stage 粒度存档基建。',
+      tagline: 'TapTap 上线试玩的 3D 叙事解谜游戏，主导中低端安卓 16.7ms 帧预算优化与 Stage 粒度存档基建。',
       description:
         '围绕手账本记忆叙事展开的 3D 交互解谜作品。独立负责移动端渲染与实例化峰值治理、GPU 型号画质分级表、可迁移版本存档系统及油面波纹等自定义 Shader 效果。',
       highlights: [
@@ -193,14 +198,40 @@ window.SITE = {
       links: [],
     },
     {
+      id: 'microworld',
+      title: 'MicroWorld 数字世界',
+      subtitle: 'Three.js / WebGL & Blender',
+      year: '2026',
+      dateLabel: '2026.08 — 今',
+      category: 'XR 与 3D',
+      motif: 'cube',
+      tone: 'slate',
+      image: '',
+      role: '独立策划与开发',
+      tagline: '结合 AI Coding 独立完成 10+ 实时 3D 交互与工业孪生场景，科普单篇一夜涨粉约 1000。',
+      description:
+        '涵盖智慧汽车总装四车间、新能源电芯研发线孪生、大水工厂灌装车间、VOLT 自动化电池工厂与未来智慧农场，建立标准化三视图图鉴与 Blender 场景管线，吸引多个工业客户询单。',
+      highlights: [
+        '10+ 实时 WebGL / Three.js 交互场景与 Blender 微观视觉实验',
+        '《大水工厂》数字孪生科普吸引汽车总装、无人车间等真实工业询单',
+      ],
+      tags: ['Three.js', 'WebGL', 'Blender', '数字孪生'],
+      links: [
+        { label: 'GitHub 主页', url: 'https://github.com/goodnighttt335' },
+      ],
+    },
+    {
       id: 'journey-west',
       title: '《一起去取经》',
-      subtitle: '团结引擎 · 微信小游戏 2.5D 多人放置 RPG',
+      subtitle: '团结引擎 · 微信小游戏 RPG',
       year: '2026',
+      dateLabel: '2026.03 — 08',
       category: '商业客户端',
-      featured: true,
+      motif: 'cloud',
+      tone: 'ochre',
+      image: '',
       role: '客户端开发',
-      tagline: '微信小游戏启动包控制在 2MB 以内，落地 5 层 Addressables 分包与 HybridCLR 资源代码双热更新闭环。',
+      tagline: '微信小游戏启动包控制在 2MB 以内，落地 5 层 Addressables 分包与 HybridCLR 双热更新闭环。',
       description:
         '服务端计算战斗、客户端演出回放的多人放置 RPG。在严苛首包体积与多渠道发行约束下，完成依赖隔离分包、InteractStage 分支回退重构、R3 响应式组队同步及 QuickSDK 合规发版。',
       highlights: [
@@ -208,26 +239,7 @@ window.SITE = {
         'HybridCLR + Addressables 跑通多渠道代码与资源双热更新',
         '重构 InteractStage 支持链式选择、分支与回退，大幅提升剧情配置效率',
       ],
-      tags: ['团结引擎', '微信小游戏', 'Addressables', 'HybridCLR', 'R3'],
-      links: [],
-    },
-    {
-      id: 'aifriends',
-      title: 'AIFriends',
-      subtitle: 'Unity · 3D 多模态 AI 角色陪伴应用',
-      year: '2025—2026',
-      category: 'AI 与交互',
-      featured: true,
-      role: '客户端开发',
-      tagline: '打通 ASR → LLM 流式 → 分句 TTS → Audio2Face 口型驱动与随时语音打断（Barge-in），落地 UGC 角色生态。',
-      description:
-        '面向双端发行的 3D AI 角色陪伴产品。构建低延迟实时语音交互链路、版本化增量缓存 Avatar 管线、LiteDB 本地聊天存储重构及相机直出渲染方案，稳定推送 Android / TestFlight。',
-      highlights: [
-        'CancellationToken + UniTask 支撑自然流畅的实时语音打断体验',
-        '聊天数据迁移至 LiteDB 索引表，彻底解决旧版串号与查询卡顿',
-        '相机直出替代常驻 RenderTexture，降低开销并修复头发飘带抖动',
-      ],
-      tags: ['Unity', 'LLM Streaming', 'Audio2Face', 'LiteDB', 'UGC'],
+      tags: ['团结引擎', '微信小游戏', 'Addressables', 'HybridCLR'],
       links: [],
     },
     {
@@ -235,10 +247,13 @@ window.SITE = {
       title: '《2P连接中》',
       subtitle: 'Unity · 双人合作解谜独立游戏',
       year: '2025',
+      dateLabel: '2025.09 — 12',
       category: '独立游戏',
-      featured: true,
+      motif: 'link',
+      tone: 'terracotta',
+      image: '',
       role: '主程（独立项目）',
-      tagline: '21 天聚光灯 GameJam 立项并演进至 Steam 商店预约，B 站宣发视频累计播放 20w+、涨粉 4000+。',
+      tagline: '21 天 GameJam 立项演进至 Steam 商店预约，B 站宣发累计播放 20w+、涨粉 4000+。',
       description:
         '从 0 搭建 Zenject + UniTask + R3 客户端框架、FMOD 音频、物理状态存档点与 NavMeshAgent 敌人 AI；并用 n8n + LLM 搭建 SVN 提交自动解读推送流，打通跨职能协作。',
       highlights: [
@@ -250,70 +265,37 @@ window.SITE = {
       links: [],
     },
     {
-      id: 'microworld',
-      title: 'MicroWorld（数字世界）',
-      subtitle: 'Three.js / WebGL & Blender · 实时 3D 交互系列',
-      year: '2026',
-      category: 'XR 与 3D',
-      featured: false,
-      role: '独立策划与开发',
-      tagline: '结合 AI Coding 工作流独立完成 10+ 实时 3D 交互与工业孪生场景，抖音科普单篇一夜涨粉约 1000。',
+      id: 'aifriends',
+      title: 'AIFriends',
+      subtitle: 'Unity · 3D AI 角色陪伴应用',
+      year: '2025—2026',
+      dateLabel: '2025.08 — 26.02',
+      category: 'AI 与交互',
+      motif: 'voice',
+      tone: 'sage',
+      image: '',
+      role: '客户端开发',
+      tagline: '打通 ASR → LLM 流式 → 分句 TTS → Audio2Face 与随时语音打断（Barge-in），落地 UGC 生态。',
       description:
-        '涵盖智慧汽车总装四车间、新能源电芯研发线孪生、大水工厂灌装车间、VOLT 自动化电池工厂与未来智慧农场，并建立标准化三视图图鉴与 Blender 场景管线，吸引多个工业客户主动询单。',
+        '面向双端发行的 3D AI 角色陪伴产品。构建低延迟实时语音交互链路、版本化增量缓存 Avatar 管线、LiteDB 本地聊天存储重构及相机直出渲染方案，稳定推送 Android / TestFlight。',
       highlights: [
-        '10+ 实时 WebGL / Three.js 交互场景与 Blender 微观视觉实验',
-        '《大水工厂》数字孪生科普吸引汽车总装、无人车间等真实工业询单',
+        'CancellationToken + UniTask 支撑自然流畅的实时语音打断体验',
+        '聊天数据迁移至 LiteDB 索引表，彻底解决旧版串号与查询卡顿',
+        '相机直出替代常驻 RenderTexture，降低开销并修复头发飘带抖动',
       ],
-      tags: ['Three.js', 'WebGL', 'Blender', '数字孪生', 'AI Coding'],
+      tags: ['Unity', 'LLM Streaming', 'Audio2Face', 'LiteDB'],
       links: [],
-    },
-    {
-      id: 'longyan-vr',
-      title: '《龙眼直播》VR 全景直播',
-      subtitle: 'Pico 4 · Unity VR 应用（商店已上架）',
-      year: '2024—2025',
-      category: 'XR 与 3D',
-      featured: false,
-      role: 'Unity 客户端开发',
-      tagline: '面向 Pico 4 的商业 VR 全景直播客户端，独立完成登录、大厅、全景拉流、实时语音与商店审核上架。',
-      description:
-        '基于 UGUI + MVC 架构实现账号、直播大厅与个人资料体系，接入 AVProVideo 全景视频拉流、Agora RTM 聊天语音及 Pico 支付与内容安全审核，结合图集与对象池完成 VR 端性能优化。',
-      highlights: [
-        '独立通过 Pico 应用商店审核并正式上架发售',
-        'SpriteAtlas 图集、对象池与自定义 Shader 优化 VR 端 DrawCall',
-      ],
-      tags: ['Unity', 'Pico VR', 'AVProVideo', 'MVC', 'ShaderGraph'],
-      links: [
-        { label: 'Pico 应用商店', url: 'https://store.picoxr.com/cn/detail/1/7450340155757903907' },
-      ],
-    },
-    {
-      id: 'lbe-ar-exhibits',
-      title: '《文明一万年》LBE 大空间 & 《欧洲骑士展》AR',
-      subtitle: 'Unity · 线下文旅 XR 场馆交付项目',
-      year: '2024—2025',
-      category: 'XR 与 3D',
-      featured: false,
-      role: 'Unity 客户端与现场交付',
-      tagline: '多城线下场馆实际落地的 VR 大空间与 Rokid AR 展项，涵盖多人同步、可视化剧情动线编辑器与热更新。',
-      description:
-        '基于 Photon 状态同步与 XLua + AB 热更新支撑大空间多人同场体验与多端场控；自研 Timeline 动线编辑器与分点位贴图压缩打包工具，成功交付武汉、三明、深圳南山及甘肃场馆。',
-      highlights: [
-        'LBE 大空间《文明一万年》落地武汉、三明；Rokid AR《欧洲骑士展》落地深圳南山、甘肃',
-        '自研可视化剧情动线编辑器与贴图数组序列化工具，降低策划配置与运行时开销',
-      ],
-      tags: ['Pico LBE', 'Rokid AR', 'Photon', 'XLua', 'Editor 工具'],
-      links: [
-        { label: '飞书完整作品集', url: 'https://ccnglz14nh7j.feishu.cn/wiki/I7ZewCvTrikOWbkJPuZcTN41n3c' },
-      ],
     },
     {
       id: 'color-resonance',
       title: '《色界共鸣》',
-      subtitle: 'Unity · 开拓芯 GameJam 3D 色彩解谜',
+      subtitle: 'Unity · 开拓芯 GameJam',
       year: '2025',
+      dateLabel: '2025',
       category: '独立游戏',
-      featured: false,
+      motif: 'prism',
+      tone: 'ochre',
+      image: '',
       role: '客户端开发',
       tagline: '基于双相机 CullingMask 与 ColorTag 色彩分裂机制的 3D 双人合作解谜演示。',
       description:
@@ -322,9 +304,55 @@ window.SITE = {
         'CullingMask + ColorTag 色彩分裂视野机制，创造差异化合作解谜体验',
         '三层 HFSM 敌人 AI + NavMeshAgent 动态寻路 + Cinemachine 动态镜头',
       ],
-      tags: ['Unity', 'GameJam', 'CullingMask', 'Photon', 'HFSM'],
+      tags: ['Unity', 'GameJam', 'CullingMask', 'Photon'],
       links: [
         { label: 'B 站实机演示', url: 'https://www.bilibili.com/video/BV1MQj4znECy/' },
+      ],
+    },
+    {
+      id: 'longyan-vr',
+      title: '《龙眼直播》',
+      subtitle: 'Pico 4 · Unity VR 全景直播',
+      year: '2024—2025',
+      dateLabel: '2024.07 — 25.08',
+      category: 'XR 与 3D',
+      motif: 'vr',
+      tone: 'slate',
+      image: '',
+      role: 'Unity 客户端开发',
+      tagline: '面向 Pico 4 的商业 VR 全景直播客户端，独立完成登录、全景拉流、实时语音与商店上架。',
+      description:
+        '基于 UGUI + MVC 架构实现账号、直播大厅与个人资料体系，接入 AVProVideo 全景视频拉流、Agora RTM 聊天语音及 Pico 支付与内容安全审核，结合图集与对象池完成 VR 端性能优化。',
+      highlights: [
+        '独立通过 Pico 应用商店审核并正式上架发售',
+        'SpriteAtlas 图集、对象池与自定义 Shader 优化 VR 端 DrawCall',
+      ],
+      tags: ['Unity', 'Pico VR', 'AVProVideo', 'MVC'],
+      links: [
+        { label: 'Pico 应用商店', url: 'https://store.picoxr.com/cn/detail/1/7450340155757903907' },
+      ],
+    },
+    {
+      id: 'lbe-ar-exhibits',
+      title: '《文明一万年》&《欧洲骑士展》',
+      subtitle: 'Unity · LBE 大空间 & Rokid AR',
+      year: '2024—2025',
+      dateLabel: '2024 — 2025',
+      category: 'XR 与 3D',
+      motif: 'arch',
+      tone: 'sage',
+      image: '',
+      role: 'Unity 客户端与现场交付',
+      tagline: '落地武汉、三明、深圳南山与甘肃场馆的 VR 大空间与 AR 展项，自研可视化动线编辑器。',
+      description:
+        '基于 Photon 状态同步与 XLua + AB 热更新支撑大空间多人同场体验与多端场控；自研 Timeline 动线编辑器与分点位贴图压缩打包工具，成功完成多城客户现场交付。',
+      highlights: [
+        'LBE 大空间《文明一万年》落地武汉、三明；Rokid AR《欧洲骑士展》落地深圳南山、甘肃',
+        '自研可视化剧情动线编辑器与贴图数组序列化工具，降低策划配置与运行时开销',
+      ],
+      tags: ['Pico LBE', 'Rokid AR', 'Photon', 'XLua'],
+      links: [
+        { label: '飞书作品集', url: 'https://ccnglz14nh7j.feishu.cn/wiki/I7ZewCvTrikOWbkJPuZcTN41n3c' },
       ],
     },
   ],

@@ -19,55 +19,59 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=20261204-3">
+  <link rel="stylesheet" href="styles.css?v=20261204-4">
 </head>
 <body>
   <a class="skip-link" href="#content">跳至正文</a>
 
   <main id="content" tabindex="-1">
 
-    <!-- ═══════════════ 首页（居中单栏 · 全新布局节奏） ═══════════════ -->
+    <!-- ═══════════════ 首页 ═══════════════ -->
     <div class="view home" data-route="">
       <header class="masthead" data-masthead></header>
 
-      <!-- 1. 宽阔卷首宣言（居中式留白，告别左 Hero 右 NOW 盒子的撞版结构） -->
-      <section class="hero-statement">
-        <p class="eyebrow" data-tagline></p>
-        <h1 class="hero-title" data-hero-headline></h1>
-        <p class="hero-sub" data-hero-greeting></p>
-        <p class="intro" data-hero-intro></p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#/resume">阅读完整简历</a>
-          <a class="btn btn-ghost" href="#/works">浏览全部作品</a>
-          <a class="btn btn-link" data-feishu-link href="#" target="_blank" rel="noopener noreferrer">飞书作品集 <span class="arrow">↗</span></a>
+      <!-- 1. 首屏：左侧卷首宣言 + 右侧东京塔暖纸摄影画框 -->
+      <section class="hero-split">
+        <div class="hero-statement">
+          <p class="eyebrow" data-tagline></p>
+          <h1 class="hero-title" data-hero-headline></h1>
+          <p class="hero-sub" data-hero-greeting></p>
+          <p class="intro" data-hero-intro></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#/resume">阅读完整简历</a>
+            <a class="btn btn-ghost" href="#/works">浏览全部作品</a>
+            <a class="btn btn-link" data-feishu-link href="#" target="_blank" rel="noopener noreferrer">飞书作品集 <span class="arrow">↗</span></a>
+          </div>
         </div>
+
+        <figure class="hero-photo-frame" data-hero-photo></figure>
       </section>
 
-      <!-- 2. 横向四列「此刻 · NOW」状态条 -->
-      <section class="now-strip" aria-labelledby="now-strip-title">
-        <div class="now-strip-head">
-          <h2 id="now-strip-title">
-            <span class="now-dot" aria-hidden="true"></span>
-            此刻 · NOW
-          </h2>
-          <span class="now-updated" data-updated></span>
-        </div>
-        <dl class="now-strip-grid" data-now></dl>
-      </section>
-
-      <!-- 3. 代表作品（前置为第二核心屏，2×2 双栏精排） -->
-      <section class="home-section" aria-labelledby="featured-works-heading">
+      <!-- 2. 书票晾绳：可横向滑动/拖拽的项目时间轴画廊 -->
+      <section class="clothesline-section" aria-labelledby="clothesline-heading">
         <div class="section-head">
           <div>
-            <p class="eyebrow">SELECTED WORKS</p>
-            <h2 id="featured-works-heading">代表作品</h2>
+            <p class="eyebrow">EX-LIBRIS TIMELINE · 2024 — 2026</p>
+            <h2 id="clothesline-heading">造物书票 · 晾绳时间轴</h2>
           </div>
-          <a class="section-link" href="#/works">查看全部 8 项作品 <span class="arrow">→</span></a>
+          <div class="clothesline-controls">
+            <span class="drag-hint">按住拖动或左右滑动</span>
+            <button type="button" class="line-nav-btn" data-line-prev aria-label="向左滑动书票"><span class="arrow">←</span></button>
+            <button type="button" class="line-nav-btn" data-line-next aria-label="向右滑动书票"><span class="arrow">→</span></button>
+            <a class="section-link" href="#/works">全部 8 项 <span class="arrow">→</span></a>
+          </div>
         </div>
-        <div class="featured-grid" data-featured-works></div>
+
+        <div class="clothesline-stage">
+          <!-- 顶部微垂晾绳 SVG -->
+          <svg class="clothesline-cord" viewBox="0 0 1200 32" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 0 10 Q 600 28 1200 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 0" />
+          </svg>
+          <div class="clothesline-track" data-bookmark-track tabindex="0" aria-label="可横向滚动的项目书票时间轴"></div>
+        </div>
       </section>
 
-      <!-- 4. 交互式 SVG 历程时间轴（保留第一版高质感矢量时间轴，置为历程档案区） -->
+      <!-- 3. 交互式 SVG 历程时间轴 -->
       <section class="home-section" aria-labelledby="timeline-heading">
         <div class="section-head compact">
           <div>
@@ -111,7 +115,7 @@
         </figure>
       </section>
 
-      <!-- 5. 三栏快捷入口卡片 -->
+      <!-- 4. 三栏快捷入口卡片 -->
       <section class="home-section" aria-labelledby="quick-nav-heading">
         <div class="section-head compact">
           <div>
@@ -206,7 +210,7 @@
 
   </main>
 
-  <script src="data.js?v=20261204-3"></script>
-  <script src="script.js?v=20261204-3"></script>
+  <script src="data.js?v=20261204-4"></script>
+  <script src="script.js?v=20261204-4"></script>
 </body>
 </html>

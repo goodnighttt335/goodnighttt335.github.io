@@ -450,13 +450,13 @@ a:hover {
   background: linear-gradient(to left, var(--bg) 18%, transparent);
 }
 
-/* 顶部自然下垂细绳（直接横拉在暖纸上） */
+/* 顶部极细微垂挂绳 */
 .clothesline-cord {
   position: absolute;
   top: 10px;
   left: 0;
   width: 100%;
-  height: 28px;
+  height: 24px;
   color: var(--border-strong);
   pointer-events: none;
   z-index: 2;
@@ -465,8 +465,8 @@ a:hover {
 .clothesline-track {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
-  padding: 22px calc(50% - 74px) 22px;
+  gap: 22px;
+  padding: 24px calc(50% - 82px) 26px;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -484,92 +484,82 @@ a:hover {
   scroll-snap-type: none;
 }
 
-/* 极简小巧的挂绳书票（仅封面图 + 嵌入链接的简短介绍） */
+/* 美术馆极简纸质书票吊牌（单层净边 + 4:3 完整画窗 + 单行标题） */
 .bookmark-card {
   position: relative;
-  flex: 0 0 148px;
+  flex: 0 0 164px;
   scroll-snap-align: center;
   scroll-snap-stop: always;
   margin-top: var(--drop, 2px);
-  padding: 13px 7px 7px;
+  padding: 16px 8px 10px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 4px 4px 7px 7px;
-  box-shadow: var(--shadow-sm);
+  border-radius: 3px;
+  box-shadow: 0 4px 12px -6px rgba(20, 20, 19, 0.12);
   transform-origin: 50% 0%;
-  transform: rotate(var(--tilt, 0deg)) scale(0.92);
-  opacity: 0.55;
+  transform: rotate(var(--tilt, 0deg)) scale(0.93);
+  opacity: 0.52;
   cursor: pointer;
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
               opacity 0.26s ease,
               box-shadow 0.26s ease,
-              border-color 0.2s ease;
+              border-color 0.22s ease;
   z-index: 3;
 }
 
 .bookmark-card:hover {
-  opacity: 0.88;
+  opacity: 0.86;
 }
 
-/* 居中吸附聚焦态 */
+/* 居中吸附聚焦态：克制深炭细框 + 陶土橙挂扣点亮 */
 .bookmark-card.is-active {
   opacity: 1;
-  transform: rotate(0deg) scale(1.07) translateY(-3px);
-  border-color: var(--accent);
-  box-shadow: 0 14px 26px -10px rgba(20, 20, 19, 0.16), 0 0 0 1px var(--accent-soft);
+  transform: rotate(0deg) scale(1.06) translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: 0 14px 28px -12px rgba(20, 20, 19, 0.20), 0 1px 3px rgba(20, 20, 19, 0.06);
   z-index: 5;
 }
 
-/* 书签顶部小木夹 */
+/* 极简几何细线挂扣（告别卡通木夹，契合 Anthropic 编辑美学） */
 .bookmark-pin {
   position: absolute;
   top: -11px;
   left: 50%;
   transform: translateX(-50%);
-  width: 10px;
+  width: 2px;
   height: 17px;
-  border-radius: 3px 3px 2px 2px;
-  background: linear-gradient(180deg, #D9B791 0%, #B88B5D 55%, #9B7045 100%);
-  border: 1px solid rgba(20, 20, 19, 0.24);
-  box-shadow: 0 2px 4px rgba(20, 20, 19, 0.14);
+  border-radius: 2px;
+  background: var(--border-strong);
+  transition: background-color 0.22s ease;
   z-index: 6;
 }
 
-.bookmark-pin::after {
-  content: "";
-  position: absolute;
-  top: 6px;
-  left: 2px;
-  right: 2px;
-  height: 1.5px;
-  background: rgba(255, 255, 255, 0.55);
+.bookmark-card.is-active .bookmark-pin {
+  background: var(--accent);
 }
 
-/* 书签打孔圆洞 */
+/* 顶部打孔小圆环 */
 .bookmark-hole {
   position: absolute;
   top: 5px;
   left: 50%;
   transform: translateX(-50%);
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--bg);
   border: 1px solid var(--border-strong);
+  transition: border-color 0.22s ease;
 }
 
-/* 书票内细线框 */
-.bookmark-inner {
-  display: flex;
-  flex-direction: column;
-  padding: 6px;
-  border: 1px solid var(--border);
-  border-radius: 3px;
+.bookmark-card.is-active .bookmark-hole {
+  border-color: var(--accent);
 }
 
-/* 书票小巧封面画窗 */
+/* 4:3 黄金比例完整封面画窗（不切头、不切主体） */
 .bookmark-art {
-  height: 68px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   border-radius: 2px;
   overflow: hidden;
   background: var(--surface-warm);
@@ -586,38 +576,56 @@ a:hover {
   display: block;
 }
 
-/* 书票介绍文本（标题即链接，直接嵌在介绍开头） */
-.bookmark-copy {
-  margin-top: 7px;
-  font-size: 11px;
-  line-height: 1.55;
+/* 方形 App Icon 完整展示，配柔和暖纸留白，不裁切 */
+.bookmark-art.is-contain {
+  padding: 10px;
+  background: var(--surface-warm);
+}
+
+.bookmark-art.is-contain img {
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* 书票底部极简单行标题（绝不截断堆字） */
+.bookmark-label {
+  margin-top: 9px;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.4;
   color: var(--ink-soft);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
+  white-space: nowrap;
   overflow: hidden;
-  min-height: 51px;
+  text-overflow: ellipsis;
+}
+
+.bookmark-card.is-active .bookmark-label {
+  color: var(--ink);
 }
 
 .bookmark-inline-link {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.bookmark-card.is-active .bookmark-inline-link {
+  border-bottom-color: var(--accent);
 }
 
 .bookmark-inline-link:hover {
   color: var(--accent-deep);
 }
 
-/* 当前居中聚焦书票的极简无框注脚条（无数字编号，链接直接嵌入文本） */
+/* 当前居中聚焦书票的极简无框注脚条 */
 .bookmark-focus-bar {
-  margin-top: 6px;
-  padding: 10px 4px 0;
+  margin-top: 4px;
+  padding: 12px 8px 0;
   border-top: 1px solid var(--border);
-  font-size: 13.5px;
-  line-height: 1.75;
+  font-size: 14px;
+  line-height: 1.8;
   color: var(--ink-soft);
   text-align: center;
 }
@@ -844,8 +852,10 @@ a:hover {
 .works-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .work-card { display: flex; flex-direction: column; padding: 22px 24px 22px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); transition: border-color 0.18s ease, box-shadow 0.18s ease; }
 .work-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
-.work-cover { margin-bottom: 16px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-warm); aspect-ratio: 16 / 9; }
+.work-cover { margin-bottom: 16px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-warm); aspect-ratio: 4 / 3; }
 .work-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.work-cover.is-contain { padding: 18px; display: flex; align-items: center; justify-content: center; }
+.work-cover.is-contain img { object-fit: contain; border-radius: 18px; }
 .work-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .work-badge { padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); font-family: var(--serif); font-size: 12.5px; }
 .work-card h2 { margin-top: 14px; font-size: 22px; line-height: 1.35; }

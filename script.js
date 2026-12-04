@@ -233,12 +233,12 @@
       photoWrap.append(mat, cap);
     }
 
-    // 2. 书票晾绳：极简小巧（仅封面图 + 嵌入链接的简短介绍，无编号、无日期）
+    // 2. 书票晾绳：美术馆极简纸质书票（4:3 完整封面 + 单行标题，详细说明展现在下方注脚条）
     const track = document.querySelector('[data-bookmark-track]');
     if (track) {
       track.replaceChildren();
-      const tilts = [-2.0, 1.6, -1.3, 1.9, -1.5, 1.3, -1.7, 1.4];
-      const drops = [2, 6, 8, 9, 8, 6, 4, 2];
+      const tilts = [-1.6, 1.3, -1.1, 1.5, -1.3, 1.1, -1.4];
+      const drops = [2, 5, 7, 8, 7, 5, 2];
 
       (SITE.works || []).forEach((w, idx) => {
         const card = el('article', { class: 'bookmark-card' });
@@ -247,24 +247,22 @@
 
         const pin = el('span', { class: 'bookmark-pin', 'aria-hidden': 'true' });
         const hole = el('span', { class: 'bookmark-hole', 'aria-hidden': 'true' });
-        const inner = el('div', { class: 'bookmark-inner' });
 
-        const art = el('div', { class: 'bookmark-art' });
+        const art = el('div', { class: `bookmark-art${w.imageFit === 'contain' ? ' is-contain' : ''}` });
         if (w.image) {
           art.append(el('img', { src: w.image, alt: w.title, loading: 'lazy' }));
         } else {
           art.innerHTML = makeExLibrisSvg(w.motif, w.tone);
         }
 
-        const copy = el('p', { class: 'bookmark-copy' });
+        const label = el('p', { class: 'bookmark-label' });
         const hasExt = w.links && w.links.length > 0;
         const linkAttrs = hasExt
           ? { class: 'bookmark-inline-link', href: w.links[0].url, target: '_blank', rel: 'noopener noreferrer' }
           : { class: 'bookmark-inline-link', href: '#/works' };
-        copy.append(el('a', linkAttrs, w.title), ` — ${w.tagline || w.subtitle || ''}`);
+        label.append(el('a', linkAttrs, w.title));
 
-        inner.append(art, copy);
-        card.append(pin, hole, inner);
+        card.append(pin, hole, art, label);
         track.append(card);
       });
 
@@ -552,7 +550,7 @@
     for (const w of filtered) {
       const card = el('article', { class: 'work-card' });
       if (w.image) {
-        const cover = el('div', { class: 'work-cover' });
+        const cover = el('div', { class: `work-cover${w.imageFit === 'contain' ? ' is-contain' : ''}` });
         cover.append(el('img', { src: w.image, alt: w.title, loading: 'lazy' }));
         card.append(cover);
       }

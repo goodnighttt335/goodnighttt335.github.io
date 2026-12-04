@@ -180,6 +180,7 @@ window.SITE = {
       motif: 'journal',
       tone: 'terracotta',
       image: 'assets/grandma-journal.png',
+      imageFit: 'contain',
       role: '核心客户端开发',
       tagline: 'Godot 4 3D 叙事解谜，已在 TapTap 上线试玩，负责移动端性能优化、画质分级和存档系统。',
       description:

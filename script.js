@@ -208,6 +208,7 @@
     set('[data-hero-headline]', SITE.heroHeadline);
     set('[data-hero-greeting]', SITE.heroGreeting);
     set('[data-hero-intro]', SITE.heroIntro);
+    set('[data-hero-tags]', SITE.heroTags);
 
     const feishuBtn = document.querySelector('[data-feishu-link]');
     if (feishuBtn) {

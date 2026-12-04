@@ -20,7 +20,7 @@
     '': `${SITE.name || '张景润'}（${SITE.alias || '良夜'}）— 个人简历与作品集`,
     resume: `个人简历 · ${SITE.name || '张景润'}`,
     works: `作品集 · ${SITE.name || '张景润'}`,
-    about: `关于与志趣 · ${SITE.name || '张景润'}`,
+    about: `关于我 · ${SITE.name || '张景润'}`,
   };
 
   const ROUTE_LABEL = {
@@ -629,17 +629,17 @@
     const cWrap = document.querySelector('[data-about-contact]');
     if (cWrap) {
       cWrap.replaceChildren();
-      cWrap.append(el('h2', {}, '写信或聊聊合作'));
+      cWrap.append(el('h2', {}, '联系我'));
       const p = el('p');
-      p.append('无论是探讨游戏客户端架构、AI 原生工作流、独立游戏合作，还是聊聊最近读过的好书，都很欢迎来信：');
+      p.append('有岗位机会、项目合作，或者想聊聊游戏、书和 3D，都可以直接发邮件到 ');
       if (SITE.links && SITE.links.email) {
         p.append(el('a', { href: `mailto:${SITE.links.email}` }, SITE.links.email));
       }
-      p.append('。完整视频与实机演示也可以前往 ');
+      p.append('。更多演示视频可以看 ');
       if (SITE.links && SITE.links.feishu) {
         p.append(el('a', { href: SITE.links.feishu, target: '_blank', rel: 'noopener noreferrer' }, '飞书作品集'));
       }
-      p.append(' 查看。');
+      p.append('。');
       cWrap.append(p);
     }
   }
@@ -675,7 +675,7 @@
       lensMore.hidden = !more;
       if (more) {
         lensMore.href = more;
-        lensMore.replaceChildren(`前往「${ROUTE_LABEL[more] || '详情'}」查看完整内容 `, el('span', { class: 'arrow' }, '→'));
+        lensMore.replaceChildren(`去「${ROUTE_LABEL[more] || '详情'}」看更多 `, el('span', { class: 'arrow' }, '→'));
       }
       lens.classList.toggle('on', on);
       lens.classList.toggle('pinned', pinned);
@@ -684,9 +684,9 @@
 
     function resetLens() {
       setLens(
-        '细观',
-        '将指针移至时间轴预览，或点击锁定查看。',
-        '上方肌理条记录求学、XR 交付与多引擎游戏研发历程，下方虚线是贯穿多年的长期习惯与创作脉络。',
+        '详情',
+        '把鼠标移到时间轴上，或者点选任意一条。',
+        '上面是近几年的求学和工作阶段，下面是工作之外一直在做的事。',
         null,
         false,
         false
@@ -969,8 +969,8 @@
 
         bindInteractive(
           vg,
-          () => highlight([vg, ...rec.marks], vg, '长期实践', v.title || v.label, v.text || '', v.more, false),
-          () => highlight([vg, ...rec.marks], vg, '长期实践', v.title || v.label, v.text || '', v.more, true),
+          () => highlight([vg, ...rec.marks], vg, '平时', v.title || v.label, v.text || '', v.more, false),
+          () => highlight([vg, ...rec.marks], vg, '平时', v.title || v.label, v.text || '', v.more, true),
           `长期实践：${v.title || v.label}`
         );
       });
@@ -998,8 +998,8 @@
 
         bindInteractive(
           mg,
-          () => highlight([rec.node, mg], mg, `重要时刻 · ${fmtZhDate(d)}`, m.title, m.text || '', null, false),
-          () => highlight([rec.node, mg], mg, `重要时刻 · ${fmtZhDate(d)}`, m.title, m.text || '', null, true),
+          () => highlight([rec.node, mg], mg, fmtZhDate(d), m.title, m.text || '', null, false),
+          () => highlight([rec.node, mg], mg, fmtZhDate(d), m.title, m.text || '', null, true),
           `重要时刻：${m.title}`
         );
       });

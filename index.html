@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=20261204-7">
+  <link rel="stylesheet" href="styles.css?v=20261204-8">
 </head>
 <body>
   <a class="skip-link" href="#content">跳至正文</a>
@@ -38,8 +38,8 @@
           <p class="hero-sub" data-hero-greeting></p>
           <p class="intro" data-hero-intro></p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#/resume">阅读完整简历</a>
-            <a class="btn btn-ghost" href="#/works">浏览全部作品</a>
+            <a class="btn btn-primary" href="#/resume">查看简历</a>
+            <a class="btn btn-ghost" href="#/works">作品集</a>
             <a class="btn btn-link" data-feishu-link href="#" target="_blank" rel="noopener noreferrer">飞书作品集 <span class="arrow">↗</span></a>
           </div>
         </div>
@@ -47,17 +47,17 @@
         <figure class="hero-photo-frame" data-hero-photo></figure>
       </section>
 
-      <!-- 2. 书票晾绳：可横向滑动/拖拽的项目时间轴画廊 -->
+      <!-- 2. 书票晾绳：可横向滑动/拖拽的项目时间轴 -->
       <section class="clothesline-section" aria-labelledby="clothesline-heading">
         <div class="section-head">
           <div>
-            <p class="eyebrow">EX-LIBRIS TIMELINE · 2024 — 2026</p>
-            <h2 id="clothesline-heading">造物书票 · 晾绳时间轴</h2>
+            <p class="eyebrow">PROJECTS · 2024 — 2026</p>
+            <h2 id="clothesline-heading">做过的项目</h2>
           </div>
           <div class="clothesline-controls">
-            <span class="drag-hint">按住拖动或左右滑动</span>
-            <button type="button" class="line-nav-btn" data-line-prev aria-label="向左滑动书票"><span class="arrow">←</span></button>
-            <button type="button" class="line-nav-btn" data-line-next aria-label="向右滑动书票"><span class="arrow">→</span></button>
+            <span class="drag-hint">左右滑动或点击查看</span>
+            <button type="button" class="line-nav-btn" data-line-prev aria-label="向左滑动"><span class="arrow">←</span></button>
+            <button type="button" class="line-nav-btn" data-line-next aria-label="向右滑动"><span class="arrow">→</span></button>
             <a class="section-link" href="#/works">全部 8 项 <span class="arrow">→</span></a>
           </div>
         </div>
@@ -78,15 +78,15 @@
       <section class="home-section" aria-labelledby="timeline-heading">
         <div class="section-head compact">
           <div>
-            <p class="eyebrow">CHRONICLE · 2020 — NOW</p>
-            <h2 id="timeline-heading">行迹与长期实践</h2>
+            <p class="eyebrow">TIMELINE · 2020 — NOW</p>
+            <h2 id="timeline-heading">时间轴</h2>
           </div>
         </div>
 
         <figure class="timeline-card">
           <div class="figure-head">
             <div class="figure-head-left">
-              <span class="fig-label">个人历程 · TIMELINE</span>
+              <span class="fig-label">经历与平时</span>
               <span class="fig-range" data-tl-range>2020 — 今</span>
             </div>
             <span class="figure-rule" aria-hidden="true"></span>
@@ -96,23 +96,23 @@
             </button>
           </div>
 
-          <svg id="timeline" viewBox="0 0 900 360" role="group" aria-label="个人经历与长期实践时间轴，悬停或点击节点查看详情"></svg>
+          <svg id="timeline" viewBox="0 0 900 360" role="group" aria-label="个人经历时间轴，悬停预览，点击锁定"></svg>
 
           <ul class="tl-legend" aria-hidden="true">
-            <li><span class="key key-bar"></span>阶段经历</li>
-            <li><span class="key key-tick"></span>关键节点</li>
-            <li><span class="key key-dash"></span>长期实践</li>
-            <li><span class="key key-mark"></span>重要时刻</li>
-            <li class="tl-hint">悬停预览，点击即可锁定查看详情</li>
+            <li><span class="key key-bar"></span>阶段</li>
+            <li><span class="key key-tick"></span>节点</li>
+            <li><span class="key key-dash"></span>平时</li>
+            <li><span class="key key-mark"></span>小事</li>
+            <li class="tl-hint">悬停预览，点击锁定</li>
           </ul>
 
           <figcaption class="lens" id="lens">
             <div class="lens-top">
-              <span class="lens-kicker">细观</span>
-              <button class="lens-close" type="button" aria-label="重置预览">重置</button>
+              <span class="lens-kicker">详情</span>
+              <button class="lens-close" type="button" aria-label="解锁预览">解锁</button>
             </div>
-            <p class="lens-title">将指针移至时间轴，或点击任意节点。</p>
-            <p class="lens-meta">上方横条记录求学、XR 交付与多引擎游戏研发历程，下方虚线是贯穿多年的长期习惯与创作脉络。</p>
+            <p class="lens-title">把鼠标移到时间轴上，或者点选任意一条。</p>
+            <p class="lens-meta">上面是近几年的求学和工作阶段，下面是工作之外一直在做的事。</p>
             <a class="lens-more" href="#/" hidden></a>
           </figcaption>
         </figure>
@@ -122,8 +122,8 @@
       <section class="home-section" aria-labelledby="quick-nav-heading">
         <div class="section-head compact">
           <div>
-            <p class="eyebrow">EXPLORE FURTHER</p>
-            <h2 id="quick-nav-heading">继续阅读</h2>
+            <p class="eyebrow">INDEX</p>
+            <h2 id="quick-nav-heading">目录</h2>
           </div>
         </div>
         <div class="quick-nav-grid" data-quick-nav></div>
@@ -177,9 +177,9 @@
     <div class="view page wide" data-route="works" hidden>
       <header class="masthead" data-masthead></header>
 
-      <p class="eyebrow">PORTFOLIO ARCHIVE</p>
+      <p class="eyebrow">WORKS</p>
       <h1>作品集</h1>
-      <p class="lede">涵盖商业多端游戏、AI 实时语音交互、独立 GameJam 作品与 XR / WebGL 3D 实时场景。</p>
+      <p class="lede">近两年做过的商业客户端、独立游戏和 XR / 3D 项目，可以按分类筛选。</p>
 
       <div class="filter-bar" role="tablist" aria-label="按分类筛选作品" data-works-filter></div>
       <div class="works-grid" data-works-list></div>
@@ -191,18 +191,18 @@
     <div class="view page" data-route="about" hidden>
       <header class="masthead" data-masthead></header>
 
-      <p class="eyebrow">ABOUT &amp; INTERESTS</p>
-      <h1>关于与志趣</h1>
+      <p class="eyebrow">ABOUT</p>
+      <h1>关于我</h1>
 
       <div class="prose" data-about-prose></div>
 
       <section class="about-section">
-        <h2 class="sub-heading">在意的事</h2>
+        <h2 class="sub-heading">做事习惯</h2>
         <div class="principles-grid" data-about-principles></div>
       </section>
 
       <section class="about-section">
-        <h2 class="sub-heading">文字、阅读与表达</h2>
+        <h2 class="sub-heading">写过与看过</h2>
         <div class="reading-list" data-about-writings></div>
       </section>
 
@@ -213,7 +213,7 @@
 
   </main>
 
-  <script src="data.js?v=20261204-7"></script>
-  <script src="script.js?v=20261204-7"></script>
+  <script src="data.js?v=20261204-8"></script>
+  <script src="script.js?v=20261204-8"></script>
 </body>
 </html>

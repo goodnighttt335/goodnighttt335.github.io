@@ -443,9 +443,6 @@
       if (SITE.links && SITE.links.pico) {
         meta.append(el('a', { href: SITE.links.pico, target: '_blank', rel: 'noopener noreferrer' }, 'Pico：龙眼直播 ↗'));
       }
-      if (SITE.links && SITE.links.bilibili) {
-        meta.append(el('a', { href: SITE.links.bilibili, target: '_blank', rel: 'noopener noreferrer' }, 'B 站：色界共鸣 ↗'));
-      }
       banner.append(top, meta);
       if (r.summary) banner.append(el('p', { class: 'resume-summary' }, r.summary));
     }

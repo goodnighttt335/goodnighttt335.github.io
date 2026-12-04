@@ -465,8 +465,8 @@ a:hover {
 .clothesline-track {
   display: flex;
   align-items: flex-start;
-  gap: 20px;
-  padding: 24px calc(50% - 94px) 24px;
+  gap: 16px;
+  padding: 22px calc(50% - 74px) 22px;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -484,26 +484,26 @@ a:hover {
   scroll-snap-type: none;
 }
 
-/* 小巧精炼的挂绳书票 / 书签 */
+/* 极简小巧的挂绳书票（仅封面图 + 嵌入链接的简短介绍） */
 .bookmark-card {
   position: relative;
-  flex: 0 0 188px;
+  flex: 0 0 148px;
   scroll-snap-align: center;
   scroll-snap-stop: always;
   margin-top: var(--drop, 2px);
-  padding: 14px 10px 10px;
+  padding: 13px 7px 7px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 5px 5px 8px 8px;
+  border-radius: 4px 4px 7px 7px;
   box-shadow: var(--shadow-sm);
   transform-origin: 50% 0%;
-  transform: rotate(var(--tilt, 0deg)) scale(0.93);
-  opacity: 0.56;
+  transform: rotate(var(--tilt, 0deg)) scale(0.92);
+  opacity: 0.55;
   cursor: pointer;
-  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.28s ease,
-              box-shadow 0.28s ease,
-              border-color 0.22s ease;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.26s ease,
+              box-shadow 0.26s ease,
+              border-color 0.2s ease;
   z-index: 3;
 }
 
@@ -514,20 +514,20 @@ a:hover {
 /* 居中吸附聚焦态 */
 .bookmark-card.is-active {
   opacity: 1;
-  transform: rotate(0deg) scale(1.06) translateY(-3px);
+  transform: rotate(0deg) scale(1.07) translateY(-3px);
   border-color: var(--accent);
-  box-shadow: 0 16px 30px -10px rgba(20, 20, 19, 0.16), 0 0 0 1px var(--accent-soft);
+  box-shadow: 0 14px 26px -10px rgba(20, 20, 19, 0.16), 0 0 0 1px var(--accent-soft);
   z-index: 5;
 }
 
 /* 书签顶部小木夹 */
 .bookmark-pin {
   position: absolute;
-  top: -12px;
+  top: -11px;
   left: 50%;
   transform: translateX(-50%);
-  width: 11px;
-  height: 19px;
+  width: 10px;
+  height: 17px;
   border-radius: 3px 3px 2px 2px;
   background: linear-gradient(180deg, #D9B791 0%, #B88B5D 55%, #9B7045 100%);
   border: 1px solid rgba(20, 20, 19, 0.24);
@@ -538,7 +538,7 @@ a:hover {
 .bookmark-pin::after {
   content: "";
   position: absolute;
-  top: 7px;
+  top: 6px;
   left: 2px;
   right: 2px;
   height: 1.5px;
@@ -551,50 +551,27 @@ a:hover {
   top: 5px;
   left: 50%;
   transform: translateX(-50%);
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--bg);
   border: 1px solid var(--border-strong);
 }
 
-/* 书票内双细线边框 */
+/* 书票内细线框 */
 .bookmark-inner {
   display: flex;
   flex-direction: column;
-  padding: 9px 9px 8px;
+  padding: 6px;
   border: 1px solid var(--border);
   border-radius: 3px;
 }
 
-.bookmark-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding-bottom: 6px;
-  border-bottom: 1px dashed var(--border);
-}
-
-.bookmark-date {
-  font-family: var(--mono);
-  font-size: 9.5px;
-  color: var(--accent-deep);
-  letter-spacing: 0.02em;
-}
-
-.bookmark-cat {
-  font-size: 10px;
-  color: var(--muted);
-}
-
-/* 书票小巧画窗 */
+/* 书票小巧封面画窗 */
 .bookmark-art {
-  margin-top: 8px;
-  height: 78px;
-  border-radius: 3px;
+  height: 68px;
+  border-radius: 2px;
   overflow: hidden;
-  border: 1px solid var(--border);
   background: var(--surface-warm);
   display: flex;
   align-items: center;
@@ -609,117 +586,52 @@ a:hover {
   display: block;
 }
 
-.bookmark-title {
-  margin-top: 9px;
-  font-size: 14.5px;
-  line-height: 1.35;
-  color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.bookmark-sub {
-  margin-top: 2px;
+/* 书票介绍文本（标题即链接，直接嵌在介绍开头） */
+.bookmark-copy {
+  margin-top: 7px;
   font-size: 11px;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.bookmark-desc {
-  margin-top: 6px;
-  font-size: 11.5px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--ink-soft);
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  min-height: 37px;
+  min-height: 51px;
 }
 
-.bookmark-foot {
-  margin-top: 8px;
-  padding-top: 6px;
-  border-top: 1px dashed var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  font-size: 11px;
-}
-
-.bookmark-seal {
-  font-family: var(--mono);
-  font-size: 9.5px;
-  color: var(--muted);
-  letter-spacing: 0.06em;
-}
-
-.bookmark-link {
-  color: var(--accent-deep);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.bookmark-link:hover {
-  color: var(--accent);
-  text-decoration: underline;
-}
-
-/* 当前居中聚焦书票的轻盈无框注脚条 */
-.bookmark-focus-bar {
-  margin-top: 8px;
-  padding: 12px 4px 0;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  font-size: 13.5px;
-  color: var(--ink-soft);
-}
-
-.focus-bar-main {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  min-width: 0;
-  flex: 1;
-}
-
-.focus-index {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
-.focus-title {
+.bookmark-inline-link {
   color: var(--ink);
-  font-size: 14.5px;
-  flex-shrink: 0;
-}
-
-.focus-tagline {
-  color: var(--ink-soft);
-  font-size: 13.5px;
-}
-
-.focus-action {
-  font-size: 13px;
-  color: var(--accent-deep);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.focus-action:hover {
-  color: var(--accent);
   text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.bookmark-inline-link:hover {
+  color: var(--accent-deep);
+}
+
+/* 当前居中聚焦书票的极简无框注脚条（无数字编号，链接直接嵌入文本） */
+.bookmark-focus-bar {
+  margin-top: 6px;
+  padding: 10px 4px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.focus-inline-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.2px;
+  text-underline-offset: 3px;
+}
+
+.focus-inline-link:hover {
+  color: var(--accent-deep);
 }
 
 /* ── 首页分段通用间距 ── */
@@ -966,8 +878,8 @@ a:hover {
   .wordmark-en { display: none; }
   .site-nav { width: 100%; margin-left: 0; padding-top: 6px; }
   .drag-hint { display: none; }
-  .clothesline-track { padding: 22px calc(50% - 88px) 22px; gap: 16px; }
-  .bookmark-card { flex: 0 0 176px; }
+  .clothesline-track { padding: 20px calc(50% - 69px) 20px; gap: 14px; }
+  .bookmark-card { flex: 0 0 138px; }
   .tl-legend .tl-hint { margin-left: 0; width: 100%; }
 }
 

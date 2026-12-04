@@ -233,12 +233,12 @@
       photoWrap.append(mat, cap);
     }
 
-    // 2. 书票晾绳：可横向滑动的项目时间轴
+    // 2. 书票晾绳：极简小巧（仅封面图 + 嵌入链接的简短介绍，无编号、无日期）
     const track = document.querySelector('[data-bookmark-track]');
     if (track) {
       track.replaceChildren();
-      const tilts = [-1.8, 1.5, -1.2, 1.8, -1.4, 1.2, -1.6, 1.3];
-      const drops = [2, 8, 10, 12, 10, 8, 5, 2];
+      const tilts = [-2.0, 1.6, -1.3, 1.9, -1.5, 1.3, -1.7, 1.4];
+      const drops = [2, 6, 8, 9, 8, 6, 4, 2];
 
       (SITE.works || []).forEach((w, idx) => {
         const card = el('article', { class: 'bookmark-card' });
@@ -249,12 +249,6 @@
         const hole = el('span', { class: 'bookmark-hole', 'aria-hidden': 'true' });
         const inner = el('div', { class: 'bookmark-inner' });
 
-        const top = el('div', { class: 'bookmark-top' });
-        top.append(
-          el('span', { class: 'bookmark-date' }, w.dateLabel || w.year || ''),
-          el('span', { class: 'bookmark-cat' }, w.category || '')
-        );
-
         const art = el('div', { class: 'bookmark-art' });
         if (w.image) {
           art.append(el('img', { src: w.image, alt: w.title, loading: 'lazy' }));
@@ -262,34 +256,14 @@
           art.innerHTML = makeExLibrisSvg(w.motif, w.tone);
         }
 
-        const foot = el('div', { class: 'bookmark-foot' });
-        foot.append(el('span', { class: 'bookmark-seal' }, `NO.${String(idx + 1).padStart(2, '0')}`));
+        const copy = el('p', { class: 'bookmark-copy' });
+        const hasExt = w.links && w.links.length > 0;
+        const linkAttrs = hasExt
+          ? { class: 'bookmark-inline-link', href: w.links[0].url, target: '_blank', rel: 'noopener noreferrer' }
+          : { class: 'bookmark-inline-link', href: '#/works' };
+        copy.append(el('a', linkAttrs, w.title), ` — ${w.tagline || w.subtitle || ''}`);
 
-        if (w.links && w.links.length) {
-          const primary = w.links[0];
-          const a = el('a', {
-            class: 'bookmark-link',
-            href: primary.url,
-            target: '_blank',
-            rel: 'noopener noreferrer',
-          });
-          a.append(primary.label + ' ', el('span', { class: 'arrow' }, '↗'));
-          foot.append(a);
-        } else {
-          const a = el('a', { class: 'bookmark-link', href: '#/works' });
-          a.append('查看详情 ', el('span', { class: 'arrow' }, '→'));
-          foot.append(a);
-        }
-
-        inner.append(
-          top,
-          art,
-          el('h3', { class: 'bookmark-title' }, w.title),
-          el('p', { class: 'bookmark-sub' }, w.subtitle || ''),
-          el('p', { class: 'bookmark-desc' }, w.tagline || ''),
-          foot
-        );
-
+        inner.append(art, copy);
         card.append(pin, hole, inner);
         track.append(card);
       });
@@ -327,29 +301,15 @@
       const w = works[idx];
       focusBar.replaceChildren();
 
-      const main = el('div', { class: 'focus-bar-main' });
-      main.append(
-        el('span', { class: 'focus-index' }, `${String(idx + 1).padStart(2, '0')} / ${String(works.length).padStart(2, '0')}`),
-        el('strong', { class: 'focus-title' }, w.title),
-        el('span', { class: 'focus-tagline' }, w.tagline || '')
-      );
-      focusBar.append(main);
+      const hasExt = w.links && w.links.length > 0;
+      const attrs = hasExt
+        ? { class: 'focus-inline-link', href: w.links[0].url, target: '_blank', rel: 'noopener noreferrer' }
+        : { class: 'focus-inline-link', href: '#/works' };
 
-      if (w.links && w.links.length) {
-        const primary = w.links[0];
-        const a = el('a', {
-          class: 'focus-action',
-          href: primary.url,
-          target: '_blank',
-          rel: 'noopener noreferrer',
-        });
-        a.append(primary.label + ' ', el('span', { class: 'arrow' }, '↗'));
-        focusBar.append(a);
-      } else {
-        const a = el('a', { class: 'focus-action', href: '#/works' });
-        a.append('在作品集中查看完整介绍 ', el('span', { class: 'arrow' }, '→'));
-        focusBar.append(a);
-      }
+      const link = el('a', attrs, w.title);
+      if (hasExt) link.append(' ', el('span', { class: 'arrow' }, '↗'));
+
+      focusBar.append(link, `：${w.tagline || ''}`);
     }
 
     function setActive(idx) {

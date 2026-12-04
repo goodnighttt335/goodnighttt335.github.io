@@ -6,15 +6,15 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
-  <title>良夜 — 个人索引、简历与作品集</title>
-  <meta name="description" content="个人简历、作品集与阶段性思考的数字索引。">
+  <title>张景润（良夜）— 游戏客户端开发、简历与作品集</title>
+  <meta name="description" content="张景润（良夜）的个人主页：游戏客户端开发工程师，Unity / 团结引擎 / Godot 4 作品集、个人简历与数字造物记录。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FAF9F5'/%3E%3Cpath d='M16 5L18.4 13.6L27 16L18.4 18.4L16 27L13.6 18.4L5 16L13.6 13.6Z' fill='%23D97757'/%3E%3C/svg%3E">
 
-  <!-- 汇文明朝体 Webfont（中文网字计划 woff2 智能分包，按需加载） -->
+  <!-- 汇文明朝体 Webfont（中文网字计划 woff2 分包按需加载） -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/hwmct@3.0.0/dist/%E6%B1%87%E6%96%87%E6%98%8E%E6%9C%9D%E4%BD%93/result.css">
 
-  <!-- 微小数字与元数据辅以轻量等宽字体 -->
+  <!-- 微小年份与编号辅以轻量等宽字体 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -24,178 +24,193 @@
 <body>
   <a class="skip-link" href="#content">跳至正文</a>
 
-  <main id="content" tabindex="-1">
+  <div class="shell">
+    <!-- ═══════════════ 左侧粘性扉页边栏（桌面端）/ 顶栏（移动端） ═══════════════ -->
+    <aside class="sidebar" aria-label="站点导航与个人名片">
+      <div class="sidebar-top">
+        <a class="brand" href="#/">
+          <span class="brand-glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.5L14.2 9.8L21.5 12L14.2 14.2L12 21.5L9.8 14.2L2.5 12L9.8 9.8L12 2.5Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name" data-site-name>张景润</span>
+            <span class="brand-alias" data-site-alias>良夜 · Kent</span>
+          </span>
+        </a>
 
-    <!-- ═══════════════ 首页（个人索引） ═══════════════ -->
-    <div class="view home" data-route="">
-      <header class="masthead" data-masthead></header>
-
-      <section class="hero">
-        <div class="hero-text">
-          <p class="eyebrow" data-tagline></p>
-          <h1 data-hero-greeting></h1>
-          <p class="intro" data-hero-intro></p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#/resume">阅读完整简历</a>
-            <a class="btn btn-ghost" href="#/works">浏览作品集</a>
-            <a class="btn btn-link" data-hero-email href="#">写信给我 →</a>
-          </div>
-        </div>
-
-        <aside class="now-card" aria-labelledby="now-title">
-          <div class="now-head">
-            <h2 id="now-title">
-              <span class="now-dot" aria-hidden="true"></span>
-              此刻 · NOW
-            </h2>
-            <span class="now-updated" data-updated></span>
-          </div>
-          <dl class="facts" data-now></dl>
-        </aside>
-      </section>
-
-      <!-- 交互式时间轴 -->
-      <figure class="timeline-card">
-        <div class="figure-head">
-          <div class="figure-head-left">
-            <span class="fig-label">个人历程 · TIMELINE</span>
-            <span class="fig-range" data-tl-range>2020 — 今</span>
-          </div>
-          <span class="figure-rule" aria-hidden="true"></span>
-          <button id="replay" class="replay-btn" type="button" aria-label="重播时间轴动画" title="重播时间轴动画">
-            <span aria-hidden="true">↻</span>
-            <span class="replay-text">重播</span>
-          </button>
-        </div>
-
-        <svg id="timeline" viewBox="0 0 900 380" role="group" aria-label="个人经历与长期实践时间轴，悬停或点击节点查看详情"></svg>
-
-        <ul class="tl-legend" aria-hidden="true">
-          <li><span class="key key-bar"></span>阶段经历</li>
-          <li><span class="key key-tick"></span>关键节点</li>
-          <li><span class="key key-dash"></span>长期实践</li>
-          <li><span class="key key-mark"></span>重要时刻</li>
-          <li class="tl-hint">悬停或轻点任意条目查看细目</li>
-        </ul>
-
-        <figcaption class="lens" id="lens">
-          <div class="lens-top">
-            <span class="lens-kicker">细观</span>
-            <button class="lens-close" type="button" aria-label="重置预览">重置</button>
-          </div>
-          <p class="lens-title">将指针移至时间轴，或点击任意节点。</p>
-          <p class="lens-meta">上方横条记录不同阶段的工作与求学轨迹，下方虚线是贯穿多年的长期习惯与兴趣。</p>
-          <a class="lens-more" href="#/" hidden></a>
-        </figcaption>
-      </figure>
-
-      <!-- 精选作品快览 -->
-      <section class="home-section" aria-labelledby="featured-works-heading">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">SELECTED WORKS</p>
-            <h2 id="featured-works-heading">精选作品</h2>
-          </div>
-          <a class="section-link" href="#/works">查看全部作品 →</a>
-        </div>
-        <div class="featured-grid" data-featured-works></div>
-      </section>
-
-      <!-- 目录索引 -->
-      <section class="home-section" aria-labelledby="index-heading">
-        <div class="section-head compact">
-          <div>
-            <p class="eyebrow">DIRECTORY</p>
-            <h2 id="index-heading">站内索引</h2>
-          </div>
-        </div>
-        <nav class="index-nav" aria-label="站内索引" data-index-nav></nav>
-      </section>
-
-      <footer class="footer" data-footer></footer>
-    </div>
-
-    <!-- ═══════════════ 简历（#/resume） ═══════════════ -->
-    <div class="view page" data-route="resume" hidden>
-      <header class="masthead" data-masthead></header>
-
-      <div class="page-head-row">
-        <div>
-          <p class="eyebrow">CURRICULUM VITAE</p>
-          <h1>个人简历</h1>
-        </div>
-        <div class="page-head-actions no-print">
-          <button type="button" class="btn btn-primary" data-print-resume>打印 / 导出 PDF</button>
-        </div>
+        <button type="button" class="theme-btn mobile-only" data-theme-toggle aria-label="切换深浅色主题">☾</button>
       </div>
 
-      <section class="resume-banner" data-resume-banner></section>
+      <p class="sidebar-bio" data-site-role></p>
 
-      <div class="resume-body">
-        <section class="resume-block">
-          <h2 class="block-title"><span>01</span> 经历与实践</h2>
-          <div class="exp-list" data-resume-exp></div>
-        </section>
+      <nav class="side-nav" aria-label="章节目录" data-side-nav></nav>
 
-        <section class="resume-block">
-          <h2 class="block-title"><span>02</span> 教育背景</h2>
-          <div class="edu-list" data-resume-edu></div>
-        </section>
+      <div class="sidebar-foot">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-site-status></span>
+        </div>
 
-        <section class="resume-block">
-          <h2 class="block-title"><span>03</span> 技能与工具</h2>
-          <div class="skill-grid" data-resume-skills></div>
-        </section>
+        <div class="sidebar-links" data-sidebar-links></div>
 
-        <section class="resume-block" data-resume-honors-wrap>
-          <h2 class="block-title"><span>04</span> 奖项与认可</h2>
-          <ul class="honor-list" data-resume-honors></ul>
-        </section>
+        <div class="sidebar-bottom-row">
+          <span class="sidebar-updated" data-site-updated></span>
+          <button type="button" class="theme-btn desktop-only" data-theme-toggle aria-label="切换深浅色主题">☾</button>
+        </div>
       </div>
+    </aside>
 
-      <footer class="footer" data-footer></footer>
-    </div>
+    <!-- ═══════════════ 右侧编辑正文流 ═══════════════ -->
+    <main id="content" class="stage" tabindex="-1">
 
-    <!-- ═══════════════ 作品集（#/works） ═══════════════ -->
-    <div class="view page wide" data-route="works" hidden>
-      <header class="masthead" data-masthead></header>
+      <!-- ── 01 · 概览（#/） ── -->
+      <article class="view" data-route="">
+        <header class="issue-header">
+          <p class="issue-line" data-issue-line></p>
+          <h1 class="display-title" data-hero-headline></h1>
+          <p class="display-subhead" data-hero-subhead></p>
+          <p class="lead-copy" data-hero-intro></p>
 
-      <p class="eyebrow">PORTFOLIO</p>
-      <h1>作品集</h1>
-      <p class="lede">按时间倒序整理近年完成的产品原型、技术实验与视觉项目。</p>
+          <div class="hero-cta">
+            <a class="btn btn-ink" href="#/resume">阅读完整简历</a>
+            <a class="btn btn-outline" href="#/works">浏览全部作品</a>
+            <a class="btn btn-text" data-feishu-link href="#" target="_blank" rel="noopener noreferrer">飞书作品集 <span class="arrow">↗</span></a>
+          </div>
+        </header>
 
-      <div class="filter-bar" role="tablist" aria-label="按分类筛选作品" data-works-filter></div>
-      <div class="works-grid" data-works-list></div>
+        <!-- 三列细线元数据栏 -->
+        <section class="meta-strip" aria-label="个人概览" data-meta-strip></section>
 
-      <footer class="footer" data-footer></footer>
-    </div>
+        <!-- 代表作品展陈 -->
+        <section class="editorial-block" aria-labelledby="home-works-title">
+          <div class="block-head">
+            <div>
+              <p class="kicker">SELECTED WORKS</p>
+              <h2 id="home-works-title">代表作品</h2>
+            </div>
+            <a class="more-link" href="#/works">查看全部 8 项作品 <span class="arrow">→</span></a>
+          </div>
+          <div class="showcase-grid" data-home-works></div>
+        </section>
 
-    <!-- ═══════════════ 关于（#/about） ═══════════════ -->
-    <div class="view page" data-route="about" hidden>
-      <header class="masthead" data-masthead></header>
+        <!-- 纵向编年史 -->
+        <section class="editorial-block" aria-labelledby="chronicle-title">
+          <div class="block-head">
+            <div>
+              <p class="kicker">CHRONICLE · 2020 — 2026</p>
+              <h2 id="chronicle-title">行迹编年</h2>
+            </div>
+            <a class="more-link" href="#/resume">完整履历与技术细节 <span class="arrow">→</span></a>
+          </div>
+          <ol class="chronicle-list" data-chronicle></ol>
+        </section>
 
-      <p class="eyebrow">ABOUT ME</p>
-      <h1>关于我</h1>
+        <!-- 底部三栏编辑便签 -->
+        <section class="editorial-block" aria-labelledby="notes-title">
+          <div class="block-head compact">
+            <div>
+              <p class="kicker">MARGIN NOTES</p>
+              <h2 id="notes-title">此刻与注脚</h2>
+            </div>
+          </div>
+          <div class="notes-grid" data-margin-notes></div>
+        </section>
 
-      <div class="prose" data-about-prose></div>
+        <footer class="stage-footer" data-stage-footer></footer>
+      </article>
 
-      <section class="about-section">
-        <h2 class="sub-heading">在意的事</h2>
-        <div class="principles-grid" data-about-principles></div>
-      </section>
+      <!-- ── 02 · 履历（#/resume） ── -->
+      <article class="view" data-route="resume" hidden>
+        <header class="page-header">
+          <div class="page-header-row">
+            <div>
+              <p class="kicker">CURRICULUM VITAE</p>
+              <h1>个人简历</h1>
+            </div>
+            <div class="page-actions no-print">
+              <button type="button" class="btn btn-ink" data-print-resume>打印 / 导出 PDF</button>
+            </div>
+          </div>
+          <p class="page-headline" data-resume-headline></p>
+        </header>
 
-      <section class="about-section">
-        <h2 class="sub-heading">案头书单</h2>
-        <p class="sub-lede">一些陪我走过不同阶段、时常翻回去重读的书。</p>
-        <div class="reading-list" data-about-books></div>
-      </section>
+        <section class="resume-summary-card" data-resume-summary></section>
 
-      <section class="about-section contact-box" data-about-contact></section>
+        <section class="resume-section">
+          <h2 class="section-rule"><span>01</span> 工作经历</h2>
+          <div class="resume-stack" data-resume-exp></div>
+        </section>
 
-      <footer class="footer" data-footer></footer>
-    </div>
+        <section class="resume-section">
+          <h2 class="section-rule"><span>02</span> 核心项目与工程攻坚</h2>
+          <div class="resume-stack" data-resume-projects></div>
+        </section>
 
-  </main>
+        <section class="resume-section">
+          <h2 class="section-rule"><span>03</span> 专业技能</h2>
+          <div class="skills-grid" data-resume-skills></div>
+        </section>
+
+        <section class="resume-section">
+          <h2 class="section-rule"><span>04</span> 教育背景</h2>
+          <div class="resume-stack" data-resume-edu></div>
+        </section>
+
+        <footer class="stage-footer" data-stage-footer></footer>
+      </article>
+
+      <!-- ── 03 · 作品（#/works） ── -->
+      <article class="view" data-route="works" hidden>
+        <header class="page-header">
+          <p class="kicker">PORTFOLIO ARCHIVE</p>
+          <h1>作品集</h1>
+          <p class="lead-copy">涵盖商业多端游戏、AI 实时语音交互、独立 GameJam 作品与 XR / WebGL 3D 实时场景。</p>
+        </header>
+
+        <div class="filter-bar" role="tablist" aria-label="按类别筛选作品" data-works-filter></div>
+        <div class="archive-list" data-works-list></div>
+
+        <footer class="stage-footer" data-stage-footer></footer>
+      </article>
+
+      <!-- ── 04 · 志趣（#/about） ── -->
+      <article class="view" data-route="about" hidden>
+        <header class="page-header">
+          <p class="kicker">ABOUT &amp; INTERESTS</p>
+          <h1>关于与志趣</h1>
+        </header>
+
+        <div class="essay" data-about-prose></div>
+
+        <section class="editorial-block">
+          <div class="block-head compact">
+            <div>
+              <p class="kicker">PRINCIPLES</p>
+              <h2>在意的事</h2>
+            </div>
+          </div>
+          <div class="principles-grid" data-about-principles></div>
+        </section>
+
+        <section class="editorial-block">
+          <div class="block-head compact">
+            <div>
+              <p class="kicker">WRITING &amp; READING</p>
+              <h2>文字、阅读与表达</h2>
+            </div>
+          </div>
+          <div class="notes-stack" data-about-notes></div>
+        </section>
+
+        <section class="contact-card" data-about-contact></section>
+
+        <footer class="stage-footer" data-stage-footer></footer>
+      </article>
+
+    </main>
+  </div>
 
   <script src="data.js"></script>
   <script src="script.js"></script>

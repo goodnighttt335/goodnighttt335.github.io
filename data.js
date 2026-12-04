@@ -1,268 +1,409 @@
 /*
  * =====================================================================
- * 个人站内容配置文件（data.js）
- * 只需要修改此文件中的文字、经历、作品与链接，刷新页面即可自动更新全部视图。
+ * 张景润（良夜）个人网站内容配置文件（data.js）
+ * 来源：Obsidian 个人档案 & Reactive Resume（2026.11 版）
+ * 修改本文件并推送到 GitHub 即可自动更新全站内容。
  * =====================================================================
  */
 
 window.SITE = {
-  // 基本身份信息
-  name: '良夜',
-  enName: 'LIANGYE',
-  role: '独立创作者 · 产品与技术实践者',
-  tagline: '个人索引 · 履历与作品',
-  heroGreeting: '你好，我是良夜。',
+  // 基本身份信息（公开展示，不含手机号等私密字段）
+  name: '张景润',
+  alias: '良夜 · Kent',
+  role: '游戏客户端开发工程师',
+  issueLine: 'SHANGHAI · 游戏客户端与数字造物',
+  heroHeadline: '读世界，造世界。',
+  heroSubhead: '你好，我是张景润（良夜），一名生活与工作在上海的游戏客户端开发者。',
   heroIntro:
-    '长期在人工智能应用、交互设计与视觉创作的交汇处工作。我喜欢把复杂的技术整理成安静、好用、有温度的工具与作品，这里记录我的履历、项目与阶段性的思考。',
-  location: '中国 · 上海 / 远程友好',
-  status: '开放交流与合作机会',
+    '本科毕业于江南大学数字媒体技术专业，拥有 2 年以上 Unity、团结引擎与 Godot 4 三引擎商业项目上线经验。我喜欢站在人文与科技的交汇处——既能钻进 Profiler 与 16.7ms 帧预算里攻坚，也始终在意叙事、审美与作品带给人的真实温度。',
+  location: '上海',
+  status: '在职 · 开放交流与机会',
   updated: '2026 年 12 月',
   github: 'goodnighttt335',
 
-  // 联系方式（留空则自动隐藏对应入口）
+  // 开篇三列细线元数据栏
+  metaStrip: [
+    { label: '核心引擎与方向', value: 'Unity · 团结引擎 · Godot 4 · AI Native' },
+    { label: '坐标与近况', value: '上海 · 专注客户端架构、性能与 3D 交互' },
+    { label: '文字与注脚', value: '《科幻世界》发表作者 · 阅读与摄影爱好者' },
+  ],
+
+  // 公开联系方式与外链
   links: {
     email: 'jingrun335@gmail.com',
     github: 'https://github.com/goodnighttt335',
-    x: '',
-    xiaohongshu: '',
-    blog: '',
+    feishu: 'https://ccnglz14nh7j.feishu.cn/wiki/I7ZewCvTrikOWbkJPuZcTN41n3c',
+    pico: 'https://store.picoxr.com/cn/detail/1/7450340155757903907',
+    bilibili: 'https://www.bilibili.com/video/BV1MQj4znECy/',
   },
 
-  // 首页右侧「此刻 · NOW」卡片：[标签, 内容]
-  now: [
-    ['专注', '打磨 AI 工作流工具与微观视觉叙事项目'],
-    ['在读', '《思考，快与慢》与几本关于排版和器物设计的旧书'],
-    ['实践', '用代码与 3D 镜头记录日常里微小而笃定的瞬间'],
-    ['状态', '欢迎聊聊 AI 产品、创意工程或有意思的合作'],
+  // 首页底部「编辑便签 / 此刻」三栏
+  marginNotes: [
+    {
+      kicker: '正在打磨',
+      title: '《外婆的手账本》与实时 3D 实验',
+      body: '推进 Godot 4 移动端性能攻坚与关卡交互，同时在业余用 Three.js / WebGL 与 Blender 探索工业孪生与微观场景。',
+    },
+    {
+      kicker: '工作方法',
+      title: '先做出来，再慢慢打磨',
+      body: '重视基础工程判断与简单清晰的解法，善用 AI 工作流加速原型验证与团队协作，但不让复杂工具替代独立思考。',
+    },
+    {
+      kicker: '外部档案',
+      title: '完整演示视频与上架作品',
+      body: '除了本站文字索引，你也可以在飞书作品集、Pico 应用商店与 B 站直接查看实机演示与上线产品。',
+    },
   ],
 
-  // 首页底部「目录索引」说明
-  indexItems: [
-    { route: '#/resume', name: '简历', en: 'Resume', desc: '教育背景、工作经历、核心能力与可打印版本' },
-    { route: '#/works', name: '作品集', en: 'Works', desc: '近年完成的 AI 应用、交互实验与视觉作品' },
-    { route: '#/about', name: '关于', en: 'About', desc: '我的来处、工作之外的兴趣、书单与联络方式' },
+  // 首页纵向编年史（倒序）
+  chronicle: [
+    {
+      year: '2026',
+      period: '2025.08 — 至今',
+      title: '上海那朵花网络科技有限公司 · 游戏客户端开发',
+      summary:
+        '横跨 Godot 4、团结引擎与 Unity 三引擎，先后深度参与 3D 叙事解谜《外婆的手账本》（TapTap 上线试玩）、微信小游戏《一起去取经》与 3D AI 角色陪伴应用 AIFriends。',
+      tags: ['Godot 4', '团结引擎', 'Unity', '性能攻坚', '双热更新'],
+    },
+    {
+      year: '2025',
+      period: '2025.09 — 2025.12',
+      title: '独立游戏《2P连接中》主程 · Steam 预约 & B 站 20w+ 播放',
+      summary:
+        '在 21 天聚光灯 GameJam 极短周期内从 0 搭建 Zenject + UniTask + R3 客户端框架与 AI 自动化提交播报流，并推进至抖音青芽与 Steam 商店预约。',
+      tags: ['主程', 'GameJam', 'n8n + LLM'],
+    },
+    {
+      year: '2024',
+      period: '2024.07 — 2025.08',
+      title: '厦门三五数字 / 上海直觉泵 · Unity 与 XR 客户端开发',
+      summary:
+        '主导 VR 全景直播《龙眼直播》独立通过 Pico 商店上架，完成 LBE 大空间《文明一万年》（武汉、三明）及 Rokid AR《欧洲骑士展》（深圳南山、甘肃）线下场馆落地交付。',
+      tags: ['VR / AR', 'Photon 多人同步', 'XLua 热更'],
+    },
+    {
+      year: '2020',
+      period: '2020.09 — 2024.06',
+      title: '江南大学 · 数字媒体技术（工学学士）',
+      summary:
+        '系统学习计算机图形学、数据结构与算法、C# 程序设计与游戏引擎原理，获二等奖学金与 CET-6 612 分；同年高中旧作《天空之城》刊发于《科幻世界》2020 年第 1 期。',
+      tags: ['江南大学', '数媒技术', '科幻世界'],
+    },
   ],
 
-  // ── 简历模块数据（#/resume） ──
+  // ── 完整简历数据（#/resume，同步自 Reactive Resume 2026.11 版） ──
   resume: {
+    headline: '2 年+ Unity / 团结引擎 / Godot 4 三引擎上线经验，擅长移动端性能攻坚与双热更新基建',
     summary:
-      '兼具产品直觉、工程落地能力与视觉审美的复合型实践者。擅长从 0 到 1 推进 AI 原生应用与创意工具原型，注重信息架构、交互细节与真实业务价值。',
+      '在上海那朵花及前期 XR 团队负责过《外婆的手账本》《一起去取经》与 AIFriends 等多款商业客户端研发，独立主导过双人合作解谜独立游戏《2P连接中》（Steam 预约、B 站 20w+ 播放）及《龙眼直播》（Pico 商店上架）。期待深入中大型游戏团队的客户端架构、性能基建与 AI 赋能研发方向，持续交付高完成度的多端商业产品。',
+
     experience: [
       {
-        period: '2025.07 — 今',
-        org: '某人工智能产品团队（示例，请在 data.js 中替换）',
-        title: 'AI 产品与创意工程师',
+        period: '2025.08 — 至今',
+        org: '上海那朵花网络科技有限公司',
+        title: '游戏客户端开发工程师',
         location: '上海',
-        summary: '负责 AI 工作流产品从概念原型到上线迭代的端到端推进，连接模型能力与终端用户体验。',
         highlights: [
-          '主导核心智能体工作流与前端交互设计，将典型任务的完成耗时缩短约 40%。',
-          '搭建内部提示词评测与设计规范体系，提升跨团队协作与版本交付稳定性。',
-          '推进多模态创意工具的场景验证，完成 3 个核心方向从 0→1 的原型落地。',
+          '作为核心客户端参与 3 款不同引擎商业产品研发：Godot 4 3D 叙事游戏《外婆的手账本》（TapTap 上线试玩）、团结引擎微信小游戏《一起去取经》、Unity 3D AI 角色陪伴应用 AIFriends。',
+          '独立负责移动端性能优化与 GPU 画质分级、Stage 粒度存档、Addressables + HybridCLR 双热更新、组队与 UGC 模块，覆盖 UML 方案评审、开发联调到打包上线全流程。',
+          '输出打包构建、热更新操作、移动端性能排查等团队技术规范文档，作为跨项目交接与新人上手的标准资料。',
         ],
       },
       {
-        period: '2024.07 — 2025.06',
-        org: '独立项目与探索阶段（示例）',
-        title: '独立开发者 / 视觉创作者',
-        location: '远程',
-        summary: '围绕个人兴趣与真实痛点，独立设计并开发多款 Web 工具、3D 微观视觉短片及自动化工作流。',
+        period: '2024.07 — 2025.08',
+        org: '厦门三五数字科技有限公司 / 上海直觉泵',
+        title: 'Unity 客户端开发',
+        location: '厦门 / 上海',
         highlights: [
-          '设计并上线多款轻量级 Web 应用，涵盖 AI 辅助决策、个人效率与交互简历工具。',
-          '结合 Blender 与程序化脚本构建微观场景资产库，形成可复用的视觉制作管线。',
-        ],
-      },
-      {
-        period: '2023.11 — 2024.06',
-        org: '某科技实验室 / 创业团队（示例）',
-        title: '产品与前端实习生',
-        location: '北京',
-        summary: '参与大模型应用早期探索，负责交互原型搭建、用户访谈整理与前端组件开发。',
-        highlights: [
-          '参与 2 款面向创作者的 AI 工具设计，输出高保真可交互 Demo 并推动内测验证。',
-          '整理 50+ 场深度用户访谈反馈，提炼核心留存路径与信息结构优化方案。',
+          '基于 Photon 状态同步 + RPC 实现大空间多人在线与手机/PC 远程场控；基于 XLua + AssetBundle 搭建热更新框架与分点位打包、贴图自动压缩工具。',
+          '结合 Timeline + Cinemachine + DOTween 开发可视化剧情动线编辑器，支持策划零代码配置触发节点与手势/语音/图像识别交互。',
+          '以 UGUI + MVC 搭建登录与大厅模块并接入 AVProVideo 全景拉流、Agora RTM 与 Pico 支付/内容安全服务，独立完成《龙眼直播》Pico 商店上架，落地《文明一万年》与《欧洲骑士展》多地场馆交付。',
         ],
       },
     ],
+
+    // 简历中精选的核心项目技术摘要（STAR 浓缩）
+    keyProjects: [
+      {
+        name: '《外婆的手账本》· Godot 4 3D 叙事解谜',
+        role: '核心客户端 · TapTap 上线试玩',
+        period: '2026.06 — 至今',
+        points: [
+          '以 16.7ms 帧预算建立 Profiler 排查流程，解决中低端安卓 Stage 切换 145ms 实例化峰值与发热问题：落地 Level 预加载与内存预算回收、搅拌 PaintMap 改由 GPU 计算、移除全屏 3D SubViewport 并将实时阴影由 8192 收敛为预算制。',
+          '设计「GPU 型号 → 画质档位」配置表，自动匹配极速/流畅/高清三档并支持持久化覆盖；独立设计 Stage 粒度自动存档（含 schema_version 迁移与云存档解耦层）。',
+          '编写 Godot Shader 实现油面波纹与刷子跟随特效，接入 Wwise 音频与 TapTap 防沉迷 SDK，支撑多章节高效迭代。',
+        ],
+      },
+      {
+        name: '《一起去取经》· 团结引擎 微信小游戏 2.5D 多人放置 RPG',
+        role: '客户端开发 · 微信小游戏 / Android',
+        period: '2026.03 — 2026.08',
+        points: [
+          '基于 Zenject + UniTask + R3 分层架构与 42 张 FlatBuffers 配表，设计 5 层 Addressables 分包（启动包 <2MB、首包预载、高频配置包、5~50MB 章节增量包、活动/渠道包），以三类 Label 隔离依赖并结合 HybridCLR 跑通资源 + 代码双热更新。',
+          '重构 InteractStage 支持链式选择、分支与回退；基于 Space / Member / Role 事件流与 R3 响应式同步队伍状态，修复组队角色位置异常。',
+          '扩展 GameBuilder 配合 Jenkins 多平台构建，接入 QuickSDK 完成实名认证、防沉迷与版号送审链路。',
+        ],
+      },
+      {
+        name: 'AIFriends · Unity 3D AI 角色陪伴应用',
+        role: '客户端开发 · LLM + 实时语音',
+        period: '2025.08 — 2026.02',
+        points: [
+          '打通 ASR → LLM 流式输出 → 分句 TTS 边合成边播放 → Audio2Face 口型表情驱动全链路，基于 CancellationToken + UniTask 支持随时语音打断（Barge-in）。',
+          '完成 UGC 智能体创建与角色广场全链路，Avatar 按 zip 内容标识版本化增量下载并配合 LRU 缓存淘汰；将聊天记录从单字段 JSON 迁移至 LiteDB 表结构解决多账号串号与查询卡顿。',
+          '以相机直出模型 + 天空盒替代 RawImage + RenderTexture 省去常驻 RT 并修复头发飘带抖动；开发 Odin Excel→Sproto 配表工具，封装支付 aar 并接入 Loki + Grafana 埋点与 TestFlight 发版。',
+        ],
+      },
+      {
+        name: '《2P连接中》· Unity 双人合作解谜独立游戏',
+        role: '主程 · Steam 预约 / B 站 20w+ 播放',
+        period: '2025.09 — 2025.12',
+        points: [
+          '从 0 搭建 Zenject + UniTask + R3 异步响应式框架、Excel→bytes 配表管线与 FMOD 音频系统，实现可恢复玩家/敌人/物理状态的存档点、NavMeshAgent 敌人 AI 与 NodeCanvas 对话系统。',
+          '利用 n8n 串联 SVN Webhook → svn diff → LLM 改动解读 → 飞书机器人推送，让策划与美术无需读代码即可掌握每次提交影响；21 天交付 Demo，Steam 商店页开放预约，B 站累计播放 20w+、涨粉 4000+。',
+        ],
+      },
+    ],
+
     education: [
       {
         period: '2020.09 — 2024.06',
-        school: '某某大学（示例，请在 data.js 中替换）',
-        degree: '工学学士 · 计算机科学 / 数字媒体技术',
-        detail: '主修数据结构、人机交互、计算机图形学与软件工程；在校期间参与多项科研与创意工程竞赛。',
+        school: '江南大学',
+        degree: '工学学士 · 数字媒体技术',
+        location: '江苏无锡',
+        grade: 'CET-6 612 · 二等奖学金 · 优秀奋进奖学金',
+        detail: '主修计算机图形学、数据结构与算法、C# 程序设计、游戏引擎原理、虚拟现实技术，具备流畅阅读英文技术文档的能力。',
       },
     ],
+
     skills: [
       {
-        group: '产品与设计',
-        items: ['0→1 产品规划', '信息架构', '交互原型设计', '设计系统', '用户研究与访谈', '技术写作'],
+        group: '引擎与语言',
+        items: ['C#', 'Unity / 团结引擎 (UGUI/URP/Timeline)', 'Godot 4 (GDScript)', 'Lua / C++ (了解)', 'Three.js / WebGL'],
       },
       {
-        group: '工程与开发',
-        items: ['HTML / CSS / JavaScript', 'TypeScript / React', 'Python', 'AI Agent 工作流', 'Prompt 工程', 'Git / CI'],
+        group: '客户端架构',
+        items: ['MVC / MVP / MVVM', '状态机 / 事件驱动', 'Zenject 依赖注入', 'UniTask 异步', 'UniRx / R3 响应式'],
       },
       {
-        group: '视觉与创作',
-        items: ['Blender 3D', '镜头与灯光叙事', '排版与编辑设计', '静态网站与数字出版'],
+        group: '资源与热更新',
+        items: ['Addressables / AssetBundle 分包', 'Label 依赖隔离', 'HybridCLR (IL2CPP)', 'XLua 热更新', 'LRU 缓存策略'],
       },
-    ],
-    honors: [
-      { year: '2024', title: '校级优秀毕业设计 / 创新工程项目奖（示例）' },
-      { year: '2023', title: '全国大学生创意与智能应用竞赛二等奖（示例）' },
+      {
+        group: '性能优化与图形',
+        items: ['Unity / Godot Profiler', '16.7ms 帧预算排查', '预加载 / 分帧实例化 / 对象池', 'GPU 机型画质分级', 'ShaderGraph / Godot Shader'],
+      },
+      {
+        group: '网络、数据与发布',
+        items: ['HTTP / WebSocket', 'Protobuf / Sproto / FlatBuffers', 'Photon 状态同步 & RPC', 'LiteDB', 'Editor / Odin / Jenkins', '微信小游戏 / TapTap / FMOD / Wwise'],
+      },
+      {
+        group: 'AI Native 研发',
+        items: ['LLM 流式对话 / ASR / TTS', 'Audio2Face 口型驱动', 'Claude Code / Codex / Cursor', 'n8n AI 自动化工作流'],
+      },
     ],
   },
 
-  // ── 作品集数据（#/works） ──
-  // featured: true 的项目会同步展示在首页的「精选作品」区
+  // ── 完整作品集数据（#/works） ──
+  // featured: true 的项目会展示在首页「代表作品」区
   works: [
     {
-      id: 'anthropic-index',
-      title: '个人文字索引与简历站',
+      id: 'grandma-journal',
+      title: '《外婆的手账本》',
+      subtitle: 'Godot 4 · 3D 叙事解谜游戏',
       year: '2026',
-      category: '交互与网站',
+      category: '商业客户端',
       featured: true,
-      role: '设计 & 前端开发',
-      tagline: '融合暖纸编辑美学与复古铅字明朝体的纯静态个人索引站。',
+      role: '核心客户端开发',
+      tagline: '上线 TapTap 试玩的 3D 叙事解谜游戏，完成中低端安卓 16.7ms 帧预算性能攻坚与 Stage 粒度存档基建。',
       description:
-        '受极简文字索引页启发，采用低噪点、强文本秩序的版面结构。零构建依赖，通过单一 data.js 驱动首页时间轴、可打印简历、作品集筛选与阅读笔记。',
-      highlights: ['SVG 交互时间轴与细粒度动画', '汇文明朝体分包按需加载', '支持浅色纸感 / 深色炭墨双主题与一键打印 PDF'],
-      tags: ['HTML/CSS', 'Vanilla JS', 'SVG', '排版设计'],
+        '围绕手账本记忆叙事展开的 3D 交互解谜作品。独立负责移动端渲染与实例化峰值治理、GPU 型号画质分级表、可迁移版本存档系统及油面波纹等自定义 Shader 效果。',
+      highlights: [
+        '消除 145ms Stage 切换实例化卡顿，落地 GPU 计算 PaintMap 与阴影预算制',
+        '启动自动识别 GPU 型号匹配三档画质，支持手动覆盖持久化',
+        '解耦 Stage 粒度自动存档与数据层，预留 TapTap / Steam 云存档接入',
+      ],
+      tags: ['Godot 4', '性能优化', 'Shader', 'Wwise', 'TapTap'],
+      links: [],
+    },
+    {
+      id: 'journey-west',
+      title: '《一起去取经》',
+      subtitle: '团结引擎 · 微信小游戏 2.5D 多人放置 RPG',
+      year: '2026',
+      category: '商业客户端',
+      featured: true,
+      role: '客户端开发',
+      tagline: '微信小游戏启动包控制在 2MB 以内，落地 5 层 Addressables 分包与 HybridCLR 资源代码双热更新闭环。',
+      description:
+        '服务端计算战斗、客户端演出回放的多人放置 RPG。在严苛首包体积与多渠道发行约束下，完成依赖隔离分包、InteractStage 分支回退重构、R3 响应式组队同步及 QuickSDK 合规发版。',
+      highlights: [
+        '5 层 Addressables 分包 + 三类 Label 依赖隔离，启动包 <2MB',
+        'HybridCLR + Addressables 跑通多渠道代码与资源双热更新',
+        '重构 InteractStage 支持链式选择、分支与回退，大幅提升剧情配置效率',
+      ],
+      tags: ['团结引擎', '微信小游戏', 'Addressables', 'HybridCLR', 'R3'],
+      links: [],
+    },
+    {
+      id: 'aifriends',
+      title: 'AIFriends',
+      subtitle: 'Unity · 3D 多模态 AI 角色陪伴应用',
+      year: '2025—2026',
+      category: 'AI 与交互',
+      featured: true,
+      role: '客户端开发',
+      tagline: '打通 ASR → LLM 流式 → 分句 TTS → Audio2Face 口型驱动与随时语音打断（Barge-in），落地 UGC 角色生态。',
+      description:
+        '面向双端发行的 3D AI 角色陪伴产品。构建低延迟实时语音交互链路、版本化增量缓存 Avatar 管线、LiteDB 本地聊天存储重构及相机直出渲染方案，稳定推送 Android / TestFlight。',
+      highlights: [
+        'CancellationToken + UniTask 支撑自然流畅的实时语音打断体验',
+        '聊天数据迁移至 LiteDB 索引表，彻底解决旧版串号与查询卡顿',
+        '相机直出替代常驻 RenderTexture，降低开销并修复头发飘带抖动',
+      ],
+      tags: ['Unity', 'LLM Streaming', 'Audio2Face', 'LiteDB', 'UGC'],
+      links: [],
+    },
+    {
+      id: '2p-connecting',
+      title: '《2P连接中》',
+      subtitle: 'Unity · 双人合作解谜独立游戏',
+      year: '2025',
+      category: '独立游戏',
+      featured: true,
+      role: '主程（独立项目）',
+      tagline: '21 天聚光灯 GameJam 立项并演进至 Steam 商店预约，B 站宣发视频累计播放 20w+、涨粉 4000+。',
+      description:
+        '从 0 搭建 Zenject + UniTask + R3 客户端框架、FMOD 音频、物理状态存档点与 NavMeshAgent 敌人 AI；并用 n8n + LLM 搭建 SVN 提交自动解读推送流，打通跨职能协作。',
+      highlights: [
+        'Zenject + UniTask + R3 架构支撑 21 天极速迭代至 Steam 预约版',
+        'n8n + SVN Webhook + LLM 自动向飞书播报代码改动影响范围',
+        'B 站宣发累计 20w+ 播放、账号涨粉 4000+，入选抖音青芽版本迭代',
+      ],
+      tags: ['Unity', 'Zenject', 'FMOD', 'n8n + LLM', 'Steam'],
+      links: [],
+    },
+    {
+      id: 'microworld',
+      title: 'MicroWorld（数字世界）',
+      subtitle: 'Three.js / WebGL & Blender · 实时 3D 交互系列',
+      year: '2026',
+      category: 'XR 与 3D',
+      featured: false,
+      role: '独立策划与开发',
+      tagline: '结合 AI Coding 工作流独立完成 10+ 实时 3D 交互与工业孪生场景，抖音科普单篇一夜涨粉约 1000。',
+      description:
+        '涵盖智慧汽车总装四车间、新能源电芯研发线孪生、大水工厂灌装车间、VOLT 自动化电池工厂与未来智慧农场，并建立标准化三视图图鉴与 Blender 场景管线，吸引多个工业客户主动询单。',
+      highlights: [
+        '10+ 实时 WebGL / Three.js 交互场景与 Blender 微观视觉实验',
+        '《大水工厂》数字孪生科普吸引汽车总装、无人车间等真实工业询单',
+      ],
+      tags: ['Three.js', 'WebGL', 'Blender', '数字孪生', 'AI Coding'],
+      links: [],
+    },
+    {
+      id: 'longyan-vr',
+      title: '《龙眼直播》VR 全景直播',
+      subtitle: 'Pico 4 · Unity VR 应用（商店已上架）',
+      year: '2024—2025',
+      category: 'XR 与 3D',
+      featured: false,
+      role: 'Unity 客户端开发',
+      tagline: '面向 Pico 4 的商业 VR 全景直播客户端，独立完成登录、大厅、全景拉流、实时语音与商店审核上架。',
+      description:
+        '基于 UGUI + MVC 架构实现账号、直播大厅与个人资料体系，接入 AVProVideo 全景视频拉流、Agora RTM 聊天语音及 Pico 支付与内容安全审核，结合图集与对象池完成 VR 端性能优化。',
+      highlights: [
+        '独立通过 Pico 应用商店审核并正式上架发售',
+        'SpriteAtlas 图集、对象池与自定义 Shader 优化 VR 端 DrawCall',
+      ],
+      tags: ['Unity', 'Pico VR', 'AVProVideo', 'MVC', 'ShaderGraph'],
       links: [
-        { label: 'GitHub 仓库', url: 'https://github.com/goodnighttt335/goodnighttt335.github.io' },
+        { label: 'Pico 应用商店', url: 'https://store.picoxr.com/cn/detail/1/7450340155757903907' },
       ],
     },
     {
-      id: 'microworld-3d',
-      title: 'MicroWorld 微观世界视觉实验',
-      year: '2026',
-      category: '视觉与 3D',
-      featured: true,
-      role: '场景构建 & 脚本管线',
-      tagline: '以 Blender 与 Python 脚本构建的微观建筑与空间叙事系列。',
-      description:
-        '探索高密度微缩场景的资产组织、灯光氛围与程序化渲染流程。建立了规范的工程目录、三视图模型图鉴与自动化出图脚本，兼顾艺术表达与工程可复现性。',
-      highlights: ['可复现的程序化材质与镜头参数管理', '多场景灯光与构图实验', '标准化三视图预览与文档体系'],
-      tags: ['Blender', 'Python', '视觉叙事', '管线设计'],
-      links: [],
-    },
-    {
-      id: 'ai-workflow-lab',
-      title: 'AI 创意与效率工作流集合',
-      year: '2025',
-      category: 'AI 与产品',
-      featured: true,
-      role: '产品设计 & 全栈原型',
-      tagline: '面向个人知识管理与内容生产的轻量级 AI 工具实验。',
-      description:
-        '围绕日常信息整理、文本提炼与结构化输出构建的一组小工具，强调“人机协作的节奏感”——让模型处理繁琐检索与初稿，把判断力与审美留给人。',
-      highlights: ['清晰的任务拆解与上下文管理机制', '面向真实工作流的极简界面设计', '支持本地知识库与 Markdown 生态'],
-      tags: ['LLM', 'Agent', '产品原型', '效率工具'],
-      links: [],
-    },
-    {
-      id: 'digital-twin-viz',
-      title: '工业空间数字孪生可视化',
-      year: '2025',
-      category: '视觉与 3D',
+      id: 'lbe-ar-exhibits',
+      title: '《文明一万年》LBE 大空间 & 《欧洲骑士展》AR',
+      subtitle: 'Unity · 线下文旅 XR 场馆交付项目',
+      year: '2024—2025',
+      category: 'XR 与 3D',
       featured: false,
-      role: '3D 建模 & 技术美术',
-      tagline: '将工程图纸转化为直观、可交互的三维空间与设备展示。',
+      role: 'Unity 客户端与现场交付',
+      tagline: '多城线下场馆实际落地的 VR 大空间与 Rokid AR 展项，涵盖多人同步、可视化剧情动线编辑器与热更新。',
       description:
-        '依据真实平面图纸与设备参数，完成多楼层产线布局的三维还原与视觉规范制定，解决设备穿模、比例失真与信息可读性问题。',
-      highlights: ['严格的坐标系与防穿模校验规范', '清晰的设备图鉴与名词溯源文档'],
-      tags: ['数字孪生', '3D 建模', '规范文档'],
-      links: [],
+        '基于 Photon 状态同步与 XLua + AB 热更新支撑大空间多人同场体验与多端场控；自研 Timeline 动线编辑器与分点位贴图压缩打包工具，成功交付武汉、三明、深圳南山及甘肃场馆。',
+      highlights: [
+        'LBE 大空间《文明一万年》落地武汉、三明；Rokid AR《欧洲骑士展》落地深圳南山、甘肃',
+        '自研可视化剧情动线编辑器与贴图数组序列化工具，降低策划配置与运行时开销',
+      ],
+      tags: ['Pico LBE', 'Rokid AR', 'Photon', 'XLua', 'Editor 工具'],
+      links: [
+        { label: '飞书完整作品集', url: 'https://ccnglz14nh7j.feishu.cn/wiki/I7ZewCvTrikOWbkJPuZcTN41n3c' },
+      ],
+    },
+    {
+      id: 'color-resonance',
+      title: '《色界共鸣》',
+      subtitle: 'Unity · 开拓芯 GameJam 3D 色彩解谜',
+      year: '2025',
+      category: '独立游戏',
+      featured: false,
+      role: '客户端开发',
+      tagline: '基于双相机 CullingMask 与 ColorTag 色彩分裂机制的 3D 双人合作解谜演示。',
+      description:
+        '为红蓝双角色构建差异化可视空间，结合 PhotonView/RPC 多人同步、HFSM 分层敌人 AI、JsonUtility 存档系统与自研关卡碰撞体批量生成工具，在限期赛程内完成高完成度可玩 Demo。',
+      highlights: [
+        'CullingMask + ColorTag 色彩分裂视野机制，创造差异化合作解谜体验',
+        '三层 HFSM 敌人 AI + NavMeshAgent 动态寻路 + Cinemachine 动态镜头',
+      ],
+      tags: ['Unity', 'GameJam', 'CullingMask', 'Photon', 'HFSM'],
+      links: [
+        { label: 'B 站实机演示', url: 'https://www.bilibili.com/video/BV1MQj4znECy/' },
+      ],
     },
   ],
 
-  // ── 关于页面数据（#/about） ──
+  // ── 志趣与关于页数据（#/about） ──
   about: {
     paragraphs: [
-      '你好，我是良夜。目前主要关注人工智能应用、交互设计与数字视觉创作。我相信好的作品不需要喧哗，它应当像一本装帧考究的小书——结构清晰、留白克制、经得起细读。',
-      '过去几年里，我先后在计算机工程、产品原型与 3D 视觉之间不断切换视角。工程训练让我习惯拆解复杂系统，而设计与文字让我始终在意“使用它的人此刻有什么感受”。',
-      '工作之外，我喜欢阅读历史、设计理论与非虚构作品，也会花时间打磨个人工具、散步、记录生活里细微的灵感碎片。',
+      '我叫张景润，网名「良夜」，英文名 Kent。本科毕业于江南大学数字媒体技术专业，目前生活与工作在上海，是一名游戏客户端开发工程师。',
+      '我的工作横跨 Unity、团结引擎与 Godot 4，也做过 XR 线下大空间、AI 实时语音陪伴应用和独立游戏。比起只写“能跑的代码”，我更在意技术背后的人文质感——画面是否顺滑、交互是否体贴、一个细节能不能让人在某个瞬间觉得“真有意思”。',
+      '写代码之外，阅读与写作陪我走了很长的路。高中时曾以本名在《科幻世界》2020 年第 1 期发表科幻短篇《天空之城》；这些年依然保持大量阅读历史、小说与人文社科的习惯，也喜欢拿相机记录城市里的光影与日常碎片。',
     ],
     principles: [
-      { title: '少而笃定', text: '比起堆砌功能，更在意把最核心的一两件事做到准确、优雅、长久可用。' },
-      { title: '文本优先', text: '清晰的文字本身就是最好的界面；先把思路写清楚，设计往往自然浮现。' },
-      { title: '持续造物', text: '保持亲手写代码、做原型、调画面的习惯，在具体创造里校准判断力。' },
+      {
+        num: 'I',
+        title: '人文与科技的交汇',
+        text: '技术应当服务于人。好的工程不止于指标，还需要审美、叙事与克制的表达。',
+      },
+      {
+        num: 'II',
+        title: '先做出来，再完善',
+        text: '降低启动阻力，先交付一个能运行的真实版本，在反馈与迭代里把它打磨到发光。',
+      },
+      {
+        num: 'III',
+        title: '保持简单与独立判断',
+        text: '善用 AI 工具放大创造力，但永远保留基本功与第一性思考，不把简单问题做成复杂系统。',
+      },
     ],
-    books: [
-      { title: '我与地坛', author: '史铁生', note: '在安静与克制里，重新理解时间、命运与向内生长。' },
-      { title: '设计中的设计', author: '原研哉', note: '好的设计不是炫技，而是让日常事物重新变得陌生而动人。' },
-      { title: '黑客与画家', author: 'Paul Graham', note: '把编程看作一种手艺与表达，而不只是流水线式的工程。' },
-      { title: '长安的荔枝', author: '马伯庸', note: '在宏大结构与微小个体之间，看见真实世界运转的纹理。' },
+    writingsAndNotes: [
+      {
+        meta: '已发表 · 科幻世界 2020 年第 1 期',
+        title: '《天空之城》',
+        note: '高中时期以本名发表的科幻短篇：讲述机器人士兵为抵达「浮岛」而战，最终发现真相的寓言。当期编辑评语：“结构精巧，语言简练”。',
+      },
+      {
+        meta: '阅读记录 · 累计 1200+ 小时',
+        title: '历史、小说与人文社科',
+        note: '长期在微信读书等平台记录读书批注（累计约 1.9 万点赞）。读《乔布斯传》时尤爱关于直觉、审美与人文科技交汇的章节。',
+      },
+      {
+        meta: '内容表达 · 读世界，造世界',
+        title: '技术分享、3D 孪生与生活观察',
+        note: '在 B 站、小红书与抖音分享 Unity/数媒实战经验、数字孪生演示与独立游戏幕后，把真实的工程与思考沉淀成可复用的公开作品。',
+      },
     ],
   },
-};
-
-/*
- * =====================================================================
- * 首页交互式时间轴数据（LIFE）
- * - start: 时间轴起始日期（YYYY-MM-DD）
- * - limbs: 阶段条（如求学、实习、创业、工作），end 为 'now' 表示持续至今
- *   - leaves: 阶段条上方的小节点，记录该阶段内的关键里程碑
- *   - tone: 配色语义（'sage' | 'slate' | 'ochre' | 'terracotta' | 'ink'）
- * - vines: 底部贯穿多年的长期习惯 / 技能脉络（虚线）
- * - marks: 钉在长期脉络上的重要里程碑标记点
- * =====================================================================
- */
-window.LIFE = {
-  start: '2020-07-01',
-
-  limbs: [
-    {
-      key: 'college',
-      name: '大学求学',
-      start: '2020-09-01',
-      end: '2024-06-30',
-      span: '2020 — 2024',
-      tone: 'sage',
-      more: '#/resume',
-      blurb: '四年本科学习，在计算机基础、人机交互与工程竞赛中建立起系统的技术视野。',
-      leaves: [
-        { title: '首次参与工程与竞赛项目', year: '2021 — 2023', text: '课余组队完成多个软件与创意应用原型，第一次体会把想法做出来的快乐。' },
-        { title: '全栈与图形学实践', year: '2022 — 2024', text: '开始系统接触前端交互、排版设计与三维图形，确立“技术 + 审美”的方向。' },
-        { title: 'AI 产品与前端实习', year: '2023.11 — 2024.06', text: '深入一线团队参与大模型应用早期探索与用户访谈验证。' },
-      ],
-    },
-    {
-      key: 'indie',
-      name: '独立创作与探索',
-      start: '2024-07-01',
-      end: '2025-06-30',
-      span: '2024.07 — 2025.06',
-      tone: 'ochre',
-      more: '#/works',
-      blurb: '以独立创作者身份密集实验 AI 工具、Web 应用与 3D 视觉叙事。',
-      leaves: [
-        { title: 'AI 轻量工具实验', year: '2024 下半年', text: '围绕个人工作流与知识管理，快速验证多个实用小产品。' },
-        { title: '三维视觉与脚本管线', year: '2025 上半年', text: '探索 Blender 程序化工作流与空间视觉表达。' },
-      ],
-    },
-    {
-      key: 'current',
-      name: 'AI 产品与创意工程',
-      start: '2025-07-01',
-      end: 'now',
-      span: '2025.07 — 今',
-      tone: 'terracotta',
-      more: '#/resume',
-      blurb: '聚焦 AI 原生产品体验、工作流设计与高质感数字作品的持续打磨。',
-      leaves: [
-        { title: '智能体工作流与体验升级', year: '2025.07 — 今', text: '持续探索人与 AI 协作的自然边界，打磨清晰、温润、好用的工具。' },
-      ],
-    },
-  ],
-
-  vines: [
-    { label: '写代码', title: '工程与造物', text: '从第一行脚本到现在，一直保持亲手把想法写成可运行产品的习惯。', more: '#/works' },
-    { label: '阅读写作', title: '阅读与记录', text: '通过长文阅读与笔记整理思考，沉淀对技术、历史与设计的理解。', more: '#/about' },
-    { label: '视觉创作', title: '排版、摄影与 3D', text: '对光影、留白、字形与空间比例有长期的热爱。', more: '#/works' },
-  ],
-
-  marks: [
-    { vine: '写代码', date: '2022-05-15', title: '第一个完整上线的个人 Web 工具', text: '从零设计、编码并部署，收获了第一批陌生用户的真实反馈。' },
-    { vine: '视觉创作', date: '2025-03-20', title: '启动 MicroWorld 微观视觉系列', text: '将工程化的目录规范与感性的微观镜头结合起来。' },
-    { vine: '阅读写作', date: '2026-12-01', title: '建立个人文字索引站', text: '用温暖的纸色与汇文明朝体，给自己的简历与作品安一个安静的家。' },
-  ],
 };

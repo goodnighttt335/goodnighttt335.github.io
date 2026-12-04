@@ -14,7 +14,7 @@ window.SITE = {
   heroHeadline: '你好，我是张景润。',
   heroGreeting: '网名良夜，在上海写游戏客户端。',
   heroIntro:
-    '2024 年毕业于江南大学数字媒体技术专业，主要用 Unity、团结引擎和 Godot 4 做客户端开发，也做过一些 XR 场馆和 AI 语音相关的项目。平时喜欢看书、拍照，偶尔写点东西。这里放我的简历和做过的项目。',
+    '2024 年毕业于江南大学数字媒体技术专业，主要用 Unity、团结引擎和 Godot 4 做客户端开发，也做过一些 XR 展馆和 AI 语音相关的项目。平时喜欢看书、拍照，偶尔写点东西。这里放我的简历和做过的项目。',
   location: '上海',
   status: '在职，看机会',
   updated: '2026 年 12 月',
@@ -32,7 +32,6 @@ window.SITE = {
     github: 'https://github.com/goodnighttt335',
     feishu: 'https://ccnglz14nh7j.feishu.cn/wiki/I7ZewCvTrikOWbkJPuZcTN41n3c',
     pico: 'https://store.picoxr.com/cn/detail/1/7450340155757903907',
-    bilibili: 'https://www.bilibili.com/video/BV1MQj4znECy/',
   },
 
   quickNav: [
@@ -46,7 +45,7 @@ window.SITE = {
       num: '02',
       route: '#/works',
       title: '作品集',
-      desc: '整理了近两年做过的 8 个项目，包括商业客户端、独立游戏和 XR / 3D。',
+      desc: '整理了近两年做过的 7 个项目，包括商业客户端、AI 交互和 XR / 3D。',
     },
     {
       num: '03',
@@ -60,7 +59,7 @@ window.SITE = {
   resume: {
     headline: '2 年+ Unity / 团结引擎 / Godot 4 客户端开发经验，做过移动端性能优化、双热更新与多端发版',
     summary:
-      '先后在游戏与 AI 互动团队、XR 空间交互团队负责多款商业客户端开发，参与过《外婆的手账本》《一起去取经》、AIFriends 等项目；也作为主程做过双人解谜独立游戏《2P连接中》（Steam 预约、B 站 20w+ 播放）并独立完成《龙眼直播》Pico 商店上架。目前主要关注客户端架构、性能优化和 AI 辅助研发流程。',
+      '先后在游戏与 AI 互动团队、XR 空间交互团队负责多款商业客户端开发，参与过《外婆的手账本》《一起去取经》、AIFriends、浙江博物馆《浙江一万年》AR 展、《欧洲骑士展》AR 展等项目，并独立完成《龙眼直播》Pico 商店上架。目前主要关注客户端架构、性能优化和 AI 辅助研发流程。',
 
     experience: [
       {
@@ -82,7 +81,7 @@ window.SITE = {
         highlights: [
           '基于 Photon 状态同步与 RPC 实现大空间多人在线及多端远程场控；基于 XLua + AssetBundle 搭建热更新框架，并开发分点位打包与贴图自动压缩工具。',
           '结合 Timeline、Cinemachine 和 DOTween 制作可视化剧情动线编辑器，方便策划直接配置触发节点与手势、语音、图像识别交互。',
-          '用 UGUI + MVC 搭建登录与大厅模块，接入 AVProVideo 全景拉流、Agora RTM 及 Pico 支付/内容安全服务；独立完成《龙眼直播》Pico 商店上架，并完成《文明一万年》与《欧洲骑士展》多地线下场馆交付。',
+          '用 UGUI + MVC 搭建登录与大厅模块，接入 AVProVideo 全景拉流、Agora RTM 及 Pico 支付/内容安全服务；独立完成《龙眼直播》Pico 商店上架，并完成《浙江一万年》与《欧洲骑士展》等多地线下场馆交付。',
         ],
       },
     ],
@@ -119,12 +118,13 @@ window.SITE = {
         ],
       },
       {
-        name: '《2P连接中》· Unity 双人合作解谜独立游戏',
-        role: '主程 · Steam 预约 / B 站 20w+ 播放',
-        period: '2025.09 — 2025.12',
+        name: '《浙江一万年》&《欧洲骑士展》· Rokid AR 文旅展项',
+        role: 'Unity 客户端与现场交付',
+        period: '2024.07 — 2025.08',
         points: [
-          '从 0 搭建 Zenject + UniTask + R3 异步响应式框架、Excel→bytes 配表管线与 FMOD 音频系统，实现可恢复玩家/敌人/物理状态的存档点、NavMeshAgent 敌人 AI 与 NodeCanvas 对话系统。',
-          '用 n8n 串联 SVN Webhook → svn diff → LLM 解读改动 → 飞书机器人推送，让策划和美术不用看代码就能知道每次提交改了什么；21 天交付 Demo，Steam 开放预约，B 站视频累计播放 20w+、涨粉 4000+。',
+          '开发基于 AB 包的分点位自动打标签与贴图压缩工具，并制作贴图数组序列化工具替代传统序列帧以降低运行时 CPU 占用。',
+          '基于 ShaderGraph 与粒子系统调优青绿山水、浮空书法及盔甲拆解等 AR 空间视觉效果，集成语音与手势识别交互。',
+          '完成浙江博物馆之江馆区《浙江一万年》及深圳南山、甘肃《欧洲骑士展》多地场馆部署与客户现场交付。',
         ],
       },
     ],
@@ -168,8 +168,7 @@ window.SITE = {
     ],
   },
 
-  // ── 作品集 & 首页书票数据 ──
-  // 如需替换封面图，把图片放到 assets/ 目录并填进 image 字段即可。
+  // ── 作品集 & 首页书票数据（7 项精选） ──
   works: [
     {
       id: 'grandma-journal',
@@ -180,7 +179,7 @@ window.SITE = {
       category: '商业客户端',
       motif: 'journal',
       tone: 'terracotta',
-      image: '',
+      image: 'assets/grandma-journal.png',
       role: '核心客户端开发',
       tagline: 'Godot 4 3D 叙事解谜，已在 TapTap 上线试玩，负责移动端性能优化、画质分级和存档系统。',
       description:
@@ -202,13 +201,13 @@ window.SITE = {
       category: 'XR 与 3D',
       motif: 'cube',
       tone: 'slate',
-      image: '',
+      image: 'assets/microworld.jpg',
       role: '个人项目',
-      tagline: '业余用 Three.js 和 Blender 做的 10+ 个实时 3D 工业产线与微观场景实验。',
+      tagline: '业余用 Three.js 和 Blender 做的 10+ 个微观世界与实时 3D 工业产线交互场景。',
       description:
-        '包含汽车总装车间、新能源电芯研发线、灌装车间和自动化电池工厂等实时交互场景，顺手发过几条演示视频，收到了几个真实的工业客户询单。',
+        '包含山间神社、樱花车站等微观场景，以及汽车总装车间、新能源电芯研发线、灌装车间等实时交互数字孪生，发过几条演示视频，收到过真实的工业客户询单。',
       highlights: [
-        '10+ 个实时 WebGL / Three.js 场景和 Blender 微观模型实验',
+        '10+ 个实时 WebGL / Three.js 场景与 Blender 微观模型实验',
         '《大水工厂》数字孪生演示发到抖音后一夜涨粉约 1000',
       ],
       tags: ['Three.js', 'WebGL', 'Blender', '数字孪生'],
@@ -225,7 +224,7 @@ window.SITE = {
       category: '商业客户端',
       motif: 'cloud',
       tone: 'ochre',
-      image: '',
+      image: 'assets/journey-west.jpg',
       role: '客户端开发',
       tagline: '微信小游戏 2.5D 放置 RPG，启动包压在 2MB 以内，跑通 Addressables + HybridCLR 双热更新。',
       description:
@@ -239,28 +238,6 @@ window.SITE = {
       links: [],
     },
     {
-      id: '2p-connecting',
-      title: '《2P连接中》',
-      subtitle: 'Unity · 双人合作解谜',
-      year: '2025',
-      dateLabel: '2025.09 — 12',
-      category: '独立游戏',
-      motif: 'link',
-      tone: 'terracotta',
-      image: '',
-      role: '主程',
-      tagline: '21 天 GameJam 立项的双人解谜独立游戏，Steam 开放预约，B 站视频累计播放 20w+。',
-      description:
-        '从 0 搭了 Zenject + UniTask + R3 框架、FMOD 音频、物理存档点和敌人 AI；还用 n8n 接了 SVN 提交通知，让策划和美术不用看代码就能跟进改动。',
-      highlights: [
-        '21 天内完成 GameJam Demo，后续迭代至抖音青芽与 Steam 预约版',
-        'n8n + SVN Webhook + LLM 自动在飞书群里播报代码改动影响',
-        'B 站宣发视频累计播放 20w+、账号涨粉 4000+',
-      ],
-      tags: ['Unity', 'Zenject', 'FMOD', 'n8n', 'Steam'],
-      links: [],
-    },
-    {
       id: 'aifriends',
       title: 'AIFriends',
       subtitle: 'Unity · 3D AI 语音陪伴',
@@ -269,7 +246,7 @@ window.SITE = {
       category: 'AI 与交互',
       motif: 'voice',
       tone: 'sage',
-      image: '',
+      image: 'assets/aifriends.jpg',
       role: '客户端开发',
       tagline: '3D AI 角色陪伴应用，打通流式语音对话、随时打断、Audio2Face 口型驱动和 UGC 广场。',
       description:
@@ -283,26 +260,49 @@ window.SITE = {
       links: [],
     },
     {
-      id: 'color-resonance',
-      title: '《色界共鸣》',
-      subtitle: 'Unity · GameJam 3D 解谜',
+      id: 'zhejiang-ar',
+      title: '《浙江一万年》AR 展',
+      subtitle: 'Rokid AR · 浙江博物馆之江馆区',
       year: '2025',
       dateLabel: '2025',
-      category: '独立游戏',
+      category: 'XR 与 3D',
+      motif: 'arch',
+      tone: 'sage',
+      image: 'assets/zhejiang-ar.jpg',
+      role: 'Unity 客户端与现场交付',
+      tagline: '落地浙江博物馆之江馆区的 Rokid AR 展项，用空间粒子与浮空书法呈现青绿山水与文物故事。',
+      description:
+        '负责展项动线交互、ShaderGraph 与粒子特效调优、空间识别对齐以及设备端资源与性能控制，在展馆内完成稳定部署与交付。',
+      highlights: [
+        '落地浙江博物馆之江馆区，结合真实文物展柜呈现 AR 青绿山水与书法特效',
+        '完成分点位 AB 包构建、材质与贴图压缩优化以保证眼镜端流畅运行',
+      ],
+      tags: ['Unity', 'Rokid AR', 'ShaderGraph', '文旅展馆'],
+      links: [
+        { label: '飞书作品集', url: 'https://ccnglz14nh7j.feishu.cn/wiki/I7ZewCvTrikOWbkJPuZcTN41n3c' },
+      ],
+    },
+    {
+      id: 'knight-ar',
+      title: '《欧洲骑士展》AR 展',
+      subtitle: 'Rokid AR · 深圳南山 / 甘肃落地',
+      year: '2024—2025',
+      dateLabel: '2024 — 2025',
+      category: 'XR 与 3D',
       motif: 'prism',
       tone: 'ochre',
-      image: '',
-      role: '客户端开发',
-      tagline: '开拓芯 GameJam 作品，利用双相机 CullingMask 做红蓝色彩分裂视野的双人解谜。',
+      image: 'assets/knight-ar.jpg',
+      role: 'Unity 客户端与现场交付',
+      tagline: '落地深圳南山与甘肃场馆的 Rokid AR 展项，实现骑士盔甲 3D 结构拆解与语音/手势交互。',
       description:
-        '两个角色看到的场景物件按颜色区分，需要互相配合解谜；实现了 Photon 多人同步、三层 HFSM 敌人 AI、JSON 存档和批量加碰撞体的编辑器工具。',
+        '开发分点位 AB 包构建工具与贴图数组序列化动画工具以降低运行时 CPU 占用，调优 PBR 金属盔甲材质与粒子表现，并支持语音与手势识别。',
       highlights: [
-        'CullingMask + ColorTag 实现红蓝双视角差异化可见机制',
-        '三层 HFSM 敌人 AI + NavMeshAgent 寻路 + Cinemachine 镜头',
+        '落地深圳南山、甘肃展馆，呈现骑士盔甲结构拆解与历史肖像空间互动',
+        '自研贴图数组打包与分点位资源工具，显著减少运行时 CPU 开销',
       ],
-      tags: ['Unity', 'GameJam', 'CullingMask', 'Photon'],
+      tags: ['Unity', 'Rokid AR', 'PBR 材质', '手势与语音'],
       links: [
-        { label: 'B 站演示', url: 'https://www.bilibili.com/video/BV1MQj4znECy/' },
+        { label: '飞书作品集', url: 'https://ccnglz14nh7j.feishu.cn/wiki/I7ZewCvTrikOWbkJPuZcTN41n3c' },
       ],
     },
     {
@@ -328,36 +328,13 @@ window.SITE = {
         { label: 'Pico 商店', url: 'https://store.picoxr.com/cn/detail/1/7450340155757903907' },
       ],
     },
-    {
-      id: 'lbe-ar-exhibits',
-      title: '《文明一万年》&《欧洲骑士展》',
-      subtitle: 'Unity · VR 大空间 & Rokid AR',
-      year: '2024—2025',
-      dateLabel: '2024 — 2025',
-      category: 'XR 与 3D',
-      motif: 'arch',
-      tone: 'sage',
-      image: '',
-      role: 'Unity 客户端与现场交付',
-      tagline: '落地武汉、三明、深圳南山和甘肃的线下 VR 大空间与 AR 展项，含多人同步与动线工具。',
-      description:
-        '用 Photon 做大空间多人同步和远程场控，XLua + AB 包做热更新；顺手写了可视化动线配置和贴图数组打包工具，跟着跑了多城线下场馆交付。',
-      highlights: [
-        'VR 大空间《文明一万年》落地武汉、三明；AR《欧洲骑士展》落地深圳南山、甘肃',
-        '自研可视化剧情动线编辑器与贴图数组序列化工具',
-      ],
-      tags: ['Pico LBE', 'Rokid AR', 'Photon', 'XLua'],
-      links: [
-        { label: '飞书作品集', url: 'https://ccnglz14nh7j.feishu.cn/wiki/I7ZewCvTrikOWbkJPuZcTN41n3c' },
-      ],
-    },
   ],
 
   // ── 关于页数据（#/about） ──
   about: {
     paragraphs: [
       '我是张景润，网名良夜，英文名 Kent。2024 年本科毕业于江南大学数字媒体技术专业，现在在上海做游戏客户端开发。',
-      '这两年先后用过 Unity、团结引擎和 Godot 4，做过线下 VR 大空间、AR 展项、AI 语音应用，也做过商业游戏和 GameJam 独立游戏。写代码时既喜欢查 Profiler、抠性能，也关心做出来的东西好不好用、玩家实际体验怎么样。',
+      '这两年先后用过 Unity、团结引擎和 Godot 4，做过线下 VR 大空间、AR 博物馆展项、AI 语音应用，也做过商业游戏。写代码时既喜欢查 Profiler、抠性能，也关心做出来的东西好不好用、玩家实际体验怎么样。',
       '平时工作之外主要是看书、拍照和玩游戏，偶尔也写点东西。读历史、小说和人文社科多一些，偶尔也会把日常做 3D 或写代码的过程整理成图文和视频发在网上。',
     ],
     principles: [
@@ -379,7 +356,7 @@ window.SITE = {
       {
         meta: '一些分享',
         title: '技术笔记与 3D 演示',
-        note: '偶尔会在 B 站、小红书和抖音发一些 Unity 经验、3D 工业场景演示或独立游戏开发过程。',
+        note: '偶尔会在 B 站、小红书和抖音发一些 Unity 经验、3D 场景演示和开发记录。',
       },
     ],
   },
@@ -419,7 +396,7 @@ window.LIFE = {
       blurb: '做 Unity VR / AR 客户端开发、Photon 多人同步、XLua 热更新，也跟着跑了几座城市的线下交付。',
       leaves: [
         { title: '《龙眼直播》上架 Pico 商店', year: '2024 — 2025', text: '独立完成 VR 全景直播客户端开发、支付接入和商店审核上架。' },
-        { title: '多地 VR / AR 展馆落地', year: '2025', text: '《文明一万年》和《欧洲骑士展》先后在武汉、三明、深圳南山和甘肃落地。' },
+        { title: '《浙江一万年》与《欧洲骑士展》落地', year: '2025', text: '先后在浙江博物馆之江馆区、深圳南山和甘肃完成 AR 展项部署交付。' },
       ],
     },
     {
@@ -440,14 +417,14 @@ window.LIFE = {
   ],
 
   vines: [
-    { label: '写游戏', title: '游戏与独立开发', text: '平时上班写商业客户端，业余也参加 GameJam 做点自己想玩的小游戏。', more: '#/works' },
+    { label: '写游戏', title: '游戏客户端开发', text: '从 Unity 到团结引擎再到 Godot 4，一直在打磨客户端架构、性能与交互体验。', more: '#/works' },
     { label: '折腾 3D', title: 'XR、WebGL 与 Blender', text: '除了游戏引擎，也喜欢用 Three.js 和 Blender 做些微缩和工业场景。', more: '#/works' },
     { label: '看书拍照', title: '阅读、写作与摄影', text: '长期看书、偶尔拍照和写东西，算是写代码之外的另一种记录方式。', more: '#/about' },
   ],
 
   marks: [
     { vine: '看书拍照', date: '2020-01-15', title: '《天空之城》发表在《科幻世界》', text: '高中写的一篇短篇科幻，刊发在《科幻世界》2020 年第 1 期。' },
-    { vine: '写游戏', date: '2025-11-15', title: '《2P连接中》Steam 预约 & B 站 20w+ 播放', text: '21 天 GameJam 做出来的双人解谜，后来继续打磨并开了 Steam 商店页。' },
+    { vine: '写游戏', date: '2025-01-20', title: '《龙眼直播》正式上架 Pico 商店', text: '独立完成客户端核心模块与商店审核上架。' },
     { vine: '折腾 3D', date: '2026-09-10', title: '开始做 MicroWorld 3D 场景', text: '业余做了 10+ 个 Three.js / Blender 实时交互场景，还意外接到了几个询单。' },
   ],
 };

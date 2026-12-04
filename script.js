@@ -554,6 +554,11 @@
 
     for (const w of filtered) {
       const card = el('article', { class: 'work-card' });
+      if (w.image) {
+        const cover = el('div', { class: 'work-cover' });
+        cover.append(el('img', { src: w.image, alt: w.title, loading: 'lazy' }));
+        card.append(cover);
+      }
       const head = el('div', { class: 'work-card-head' });
       head.append(
         el('span', { class: 'work-badge' }, w.category || '项目'),

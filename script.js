@@ -311,11 +311,99 @@
     }
   }
 
-  /* ───────── 晾绳拖拽与按钮翻动交互 ───────── */
+  /* ───────── 晾绳 Snap 吸附、居中聚焦与拖拽交互 ───────── */
   function initClotheslineInteraction(track) {
     if (track.dataset.bound) return;
     track.dataset.bound = '1';
 
+    const works = SITE.works || [];
+    const cards = Array.from(track.querySelectorAll('.bookmark-card'));
+    const focusBar = document.querySelector('[data-bookmark-focus]');
+    let activeIdx = 0;
+    let rafId = 0;
+
+    function updateFocusBar(idx) {
+      if (!focusBar || !works[idx]) return;
+      const w = works[idx];
+      focusBar.replaceChildren();
+
+      const main = el('div', { class: 'focus-bar-main' });
+      main.append(
+        el('span', { class: 'focus-index' }, `${String(idx + 1).padStart(2, '0')} / ${String(works.length).padStart(2, '0')}`),
+        el('strong', { class: 'focus-title' }, w.title),
+        el('span', { class: 'focus-tagline' }, w.tagline || '')
+      );
+      focusBar.append(main);
+
+      if (w.links && w.links.length) {
+        const primary = w.links[0];
+        const a = el('a', {
+          class: 'focus-action',
+          href: primary.url,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+        });
+        a.append(primary.label + ' ', el('span', { class: 'arrow' }, '↗'));
+        focusBar.append(a);
+      } else {
+        const a = el('a', { class: 'focus-action', href: '#/works' });
+        a.append('在作品集中查看完整介绍 ', el('span', { class: 'arrow' }, '→'));
+        focusBar.append(a);
+      }
+    }
+
+    function setActive(idx) {
+      activeIdx = clamp(idx, 0, Math.max(0, cards.length - 1));
+      cards.forEach((c, i) => {
+        c.classList.toggle('is-active', i === activeIdx);
+        c.setAttribute('aria-current', i === activeIdx ? 'true' : 'false');
+      });
+      updateFocusBar(activeIdx);
+    }
+
+    function centerCard(idx, smooth = true) {
+      const target = cards[clamp(idx, 0, cards.length - 1)];
+      if (!target) return;
+      const left = target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2;
+      track.scrollTo({ left: Math.max(0, left), behavior: smooth ? 'smooth' : 'auto' });
+      setActive(idx);
+    }
+
+    function findClosestIndex() {
+      const centerX = track.scrollLeft + track.clientWidth / 2;
+      let best = 0;
+      let bestDist = Infinity;
+      cards.forEach((c, i) => {
+        const cCenter = c.offsetLeft + c.offsetWidth / 2;
+        const d = Math.abs(cCenter - centerX);
+        if (d < bestDist) {
+          bestDist = d;
+          best = i;
+        }
+      });
+      return best;
+    }
+
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const closest = findClosestIndex();
+        if (closest !== activeIdx) setActive(closest);
+      });
+    }, { passive: true });
+
+    // 点击任意非当前书票，平滑吸附居中
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', e => {
+        if (e.target.closest('a')) return;
+        if (idx !== activeIdx) {
+          e.preventDefault();
+          centerCard(idx, true);
+        }
+      });
+    });
+
+    // 鼠标拖拽 + 释放自动吸附最近书票
     let isDown = false;
     let moved = false;
     let startX = 0;
@@ -343,6 +431,9 @@
       isDown = false;
       track.classList.remove('is-dragging');
       if (track.hasPointerCapture(e.pointerId)) track.releasePointerCapture(e.pointerId);
+      if (moved) {
+        centerCard(findClosestIndex(), true);
+      }
     };
 
     track.addEventListener('pointerup', endDrag);
@@ -354,15 +445,18 @@
       }
     }, true);
 
-    // 左右按钮翻动
+    // 左右按钮逐张精准吸附切换
     const prevBtn = document.querySelector('[data-line-prev]');
     const nextBtn = document.querySelector('[data-line-next]');
     if (prevBtn) {
-      prevBtn.addEventListener('click', () => track.scrollBy({ left: -290, behavior: 'smooth' }));
+      prevBtn.addEventListener('click', () => centerCard(Math.max(0, activeIdx - 1), true));
     }
     if (nextBtn) {
-      nextBtn.addEventListener('click', () => track.scrollBy({ left: 290, behavior: 'smooth' }));
+      nextBtn.addEventListener('click', () => centerCard(Math.min(cards.length - 1, activeIdx + 1), true));
     }
+
+    // 初始聚焦到第 2 张，使左右两侧均有书票自然露出，一眼呈现居中聚焦与可滑动感
+    requestAnimationFrame(() => centerCard(Math.min(1, cards.length - 1), false));
   }
 
   /* ───────── 简历页渲染 ───────── */

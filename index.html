@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=20261204-4">
+  <link rel="stylesheet" href="styles.css?v=20261204-5">
 </head>
 <body>
   <a class="skip-link" href="#content">跳至正文</a>
@@ -63,12 +63,15 @@
         </div>
 
         <div class="clothesline-stage">
-          <!-- 顶部微垂晾绳 SVG -->
-          <svg class="clothesline-cord" viewBox="0 0 1200 32" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M 0 10 Q 600 28 1200 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 0" />
+          <!-- 顶部微垂晾绳 SVG（无背框，直接融入页面纸底） -->
+          <svg class="clothesline-cord" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 0 8 Q 600 24 1200 8" fill="none" stroke="currentColor" stroke-width="1.35" />
           </svg>
-          <div class="clothesline-track" data-bookmark-track tabindex="0" aria-label="可横向滚动的项目书票时间轴"></div>
+          <div class="clothesline-track" data-bookmark-track tabindex="0" aria-label="可横向吸附滚动的项目书票时间轴"></div>
         </div>
+
+        <!-- 当前居中聚焦书票的轻盈注脚 -->
+        <div class="bookmark-focus-bar" data-bookmark-focus aria-live="polite"></div>
       </section>
 
       <!-- 3. 交互式 SVG 历程时间轴 -->
@@ -210,7 +213,7 @@
 
   </main>
 
-  <script src="data.js?v=20261204-4"></script>
-  <script src="script.js?v=20261204-4"></script>
+  <script src="data.js?v=20261204-5"></script>
+  <script src="script.js?v=20261204-5"></script>
 </body>
 </html>

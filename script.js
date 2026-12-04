@@ -660,6 +660,7 @@
     let lastW = 0;
     let stripTimer = 0;
     let hasRevealed = false;
+    let pinnedNode = null; // 点击锁定机制：锁定后鼠标经过其他轴不再切换
 
     const lensK = lens.querySelector('.lens-kicker');
     const lensT = lens.querySelector('.lens-title');
@@ -667,7 +668,7 @@
     const lensMore = lens.querySelector('.lens-more');
     const lensClose = lens.querySelector('.lens-close');
 
-    function setLens(kicker, title, meta, more, on = true) {
+    function setLens(kicker, title, meta, more, on = true, pinned = false) {
       lensK.textContent = kicker;
       lensT.textContent = title;
       lensM.textContent = meta;
@@ -677,50 +678,77 @@
         lensMore.replaceChildren(`前往「${ROUTE_LABEL[more] || '详情'}」查看完整内容 `, el('span', { class: 'arrow' }, '→'));
       }
       lens.classList.toggle('on', on);
+      lens.classList.toggle('pinned', pinned);
+      if (lensClose) lensClose.textContent = pinned ? '已锁定 · 解锁 ×' : '重置';
     }
 
     function resetLens() {
       setLens(
         '细观',
-        '将指针移至时间轴，或点击任意节点。',
-        '上方横条记录求学、XR 交付与多引擎游戏研发历程，下方虚线是贯穿多年的长期习惯与创作脉络。',
+        '将指针移至时间轴预览，或点击锁定查看。',
+        '上方肌理条记录求学、XR 交付与多引擎游戏研发历程，下方虚线是贯穿多年的长期习惯与创作脉络。',
         null,
+        false,
         false
       );
     }
 
-    function clear() {
+    function clear(force = false) {
+      if (pinnedNode && !force) return;
+      pinnedNode = null;
       svg.classList.remove('dim');
       svg.querySelectorAll('.on, .lit').forEach(n => n.classList.remove('on', 'lit'));
       resetLens();
     }
 
-    function highlight(lit, onNode, kicker, title, meta, more) {
-      clear();
+    function highlight(lit, onNode, kicker, title, meta, more, pin = false) {
+      svg.classList.remove('dim');
+      svg.querySelectorAll('.on, .lit').forEach(n => n.classList.remove('on', 'lit'));
       svg.classList.add('dim');
       lit.forEach(n => n.classList.add('lit'));
       onNode.classList.add('on');
-      setLens(kicker, title, meta, more, true);
+      if (pin) pinnedNode = onNode;
+      setLens(kicker, title, meta, more, true, Boolean(pinnedNode));
     }
 
-    function bindInteractive(node, show, label) {
+    function bindInteractive(node, showPreview, showPin, label) {
       node.setAttribute('tabindex', '0');
       node.setAttribute('role', 'button');
       if (label) node.setAttribute('aria-label', label);
-      node.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
-      node.addEventListener('focus', show);
-      node.addEventListener('click', e => { e.stopPropagation(); show(); });
+
+      // 未锁定时悬停预览；一旦点击锁定，鼠标移过其他条目绝不打断
+      node.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'mouse' && !pinnedNode) showPreview();
+      });
+
+      node.addEventListener('focus', () => {
+        if (!pinnedNode) showPreview();
+      });
+
+      node.addEventListener('click', e => {
+        e.stopPropagation();
+        if (pinnedNode === node) {
+          clear(true);
+        } else {
+          showPin();
+        }
+      });
+
       node.addEventListener('keydown', e => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          show();
+          if (pinnedNode === node) clear(true);
+          else showPin();
+        } else if (e.key === 'Escape') {
+          clear(true);
         }
       });
     }
 
-    lensClose.addEventListener('click', clear);
+    lensClose.addEventListener('click', () => clear(true));
+    svg.addEventListener('click', () => clear(true));
     svg.addEventListener('pointerleave', e => {
-      if (e.pointerType === 'mouse' && !svg.contains(document.activeElement)) clear();
+      if (e.pointerType === 'mouse' && !pinnedNode) clear(false);
     });
 
     function runReveal(animate) {
@@ -757,14 +785,40 @@
       const X0 = compact ? 16 : 210;
       const X1 = W - (compact ? 18 : 32);
       const TOP = compact ? 54 : 46;
-      const LANE = compact ? 58 : 48;
+      const LANE = compact ? 60 : 50;
       const AXIS_GAP = compact ? 42 : 34;
       const V_GAP = compact ? 48 : 40;
       const V_STEP = compact ? 30 : 28;
 
       svg.replaceChildren();
-      clear();
+      clear(true);
       items = [];
+
+      // ── 建筑版画肌理图案定义（斜线蚀刻 / 微点阵 / 双斜纹高光） ──
+      const defs = svgEl('defs');
+
+      // 1. 鼠尾草绿 · 45° 纤细斜向蚀刻排线（求学阶段）
+      const pSage = svgEl('pattern', { id: 'pat-sage', width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+      pSage.append(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 7, stroke: 'var(--tone-sage)', 'stroke-width': 1.4, opacity: 0.52 }));
+      defs.append(pSage);
+
+      // 2. 暖赭 · 精致点阵肌理（XR 阶段）
+      const pOchre = svgEl('pattern', { id: 'pat-ochre', width: 6, height: 6, patternUnits: 'userSpaceOnUse' });
+      pOchre.append(svgEl('circle', { cx: 2, cy: 2, r: 1.15, fill: 'var(--tone-ochre)', opacity: 0.6 }));
+      pOchre.append(svgEl('circle', { cx: 5, cy: 5, r: 0.85, fill: 'var(--tone-ochre)', opacity: 0.35 }));
+      defs.append(pOchre);
+
+      // 3. 陶土橙 · 精细反向双排线（当前进行中阶段）
+      const pTerra = svgEl('pattern', { id: 'pat-terracotta', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-45)' });
+      pTerra.append(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: 'var(--tone-terracotta)', 'stroke-width': 1.8, opacity: 0.65 }));
+      defs.append(pTerra);
+
+      // 4. 烟蓝 · 竖向建筑细线（备用）
+      const pSlate = svgEl('pattern', { id: 'pat-slate', width: 5, height: 5, patternUnits: 'userSpaceOnUse' });
+      pSlate.append(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 5, stroke: 'var(--tone-slate)', 'stroke-width': 1.2, opacity: 0.5 }));
+      defs.append(pSlate);
+
+      svg.append(defs);
 
       const tStart = utc(LIFE.start || '2020-01-01').getTime();
       const tEnd = Date.now();
@@ -811,9 +865,10 @@
         const y = TOP + i * LANE;
         const x1 = xOf(ch.startDate);
         const x2 = ch.endDate ? xOf(ch.endDate) : X1;
-        const barW = Math.max(18, x2 - x1);
+        const barW = Math.max(22, x2 - x1);
         const toneKey = ch.tone || (ch.endDate ? DEFAULT_TONES[i % DEFAULT_TONES.length] : 'terracotta');
-        const fill = TONE_VAR[toneKey] || 'var(--accent)';
+        const strokeColor = TONE_VAR[toneKey] || 'var(--accent)';
+        const patId = ['sage', 'ochre', 'terracotta', 'slate'].includes(toneKey) ? `pat-${toneKey}` : 'pat-terracotta';
 
         const g = svgEl('g', { class: 'ch' });
         const leafNodes = [];
@@ -825,7 +880,35 @@
           g.append(svgEl('text', { class: 'ch-name', x: X0 - 18, y: y + 4, 'text-anchor': 'end' }, ch.name));
           g.append(svgEl('text', { class: 'ch-span', x: X0 - 18, y: y + 18, 'text-anchor': 'end' }, ch.span || ''));
         }
-        g.append(svgEl('rect', { class: 'ch-bar', x: x1, y: y - 5, width: barW, height: 11, fill }));
+
+        // 双层建筑肌理条：底层柔和淡色 + 上层版画纹理 + 精细描边 + 左右端点刻度线
+        g.append(svgEl('rect', {
+          class: 'ch-bar-bg',
+          x: x1,
+          y: y - 6,
+          width: barW,
+          height: 13,
+          fill: strokeColor,
+          opacity: 0.14,
+        }));
+        g.append(svgEl('rect', {
+          class: 'ch-bar-pat',
+          x: x1,
+          y: y - 6,
+          width: barW,
+          height: 13,
+          fill: `url(#${patId})`,
+          stroke: strokeColor,
+          'stroke-width': 1.35,
+        }));
+        // 左端建筑刻度锚点
+        g.append(svgEl('line', { class: 'ch-cap', x1: x1, y1: y - 9, x2: x1, y2: y + 10, stroke: strokeColor }));
+        if (ch.endDate) {
+          g.append(svgEl('line', { class: 'ch-cap', x1: x1 + barW, y1: y - 9, x2: x1 + barW, y2: y + 10, stroke: strokeColor }));
+        } else {
+          // 进行中的阶段右端配一个精致实心呼吸点
+          g.append(svgEl('circle', { cx: x1 + barW, cy: y + 0.5, r: 3.2, fill: strokeColor }));
+        }
 
         layers.rows.append(g);
         items.push({ node: g, delay: 90 + i * 110 });
@@ -835,23 +918,26 @@
           const frac = (j + 1) / (leaves.length + 1);
           const lx = Math.round(x1 + barW * frac);
           const lg = svgEl('g', { class: 'ch-leaf' });
-          lg.append(svgEl('rect', { class: 'tl-hit', x: lx - 11, y: y - 24, width: 22, height: 22 }));
-          lg.append(svgEl('line', { class: 'leaf-stem', x1: lx, y1: y - 5, x2: lx, y2: y - 15 }));
-          lg.append(svgEl('circle', { class: 'leaf-tip', cx: lx, cy: y - 16, r: 4 }));
+          lg.append(svgEl('rect', { class: 'tl-hit', x: lx - 12, y: y - 28, width: 24, height: 24 }));
+          lg.append(svgEl('line', { class: 'leaf-stem', x1: lx, y1: y - 6, x2: lx, y2: y - 16 }));
+          lg.append(svgEl('circle', { class: 'leaf-ring', cx: lx, cy: y - 19, r: 4.2 }));
+          lg.append(svgEl('circle', { class: 'leaf-core', cx: lx, cy: y - 19, r: 1.6 }));
           layers.leaves.append(lg);
           leafNodes.push(lg);
           items.push({ node: lg, delay: 170 + i * 110 + j * 55 });
 
           bindInteractive(
             lg,
-            () => highlight([g, lg], lg, `${ch.name} · ${lf.year || ''}`, lf.title, lf.text, ch.more),
+            () => highlight([g, lg], lg, `${ch.name} · ${lf.year || ''}`, lf.title, lf.text, ch.more, false),
+            () => highlight([g, lg], lg, `${ch.name} · ${lf.year || ''}`, lf.title, lf.text, ch.more, true),
             `${ch.name}：${lf.title}`
           );
         });
 
         bindInteractive(
           g,
-          () => highlight([g, ...leafNodes], g, ch.span || '阶段经历', ch.name, ch.blurb || '', ch.more),
+          () => highlight([g, ...leafNodes], g, ch.span || '阶段经历', ch.name, ch.blurb || '', ch.more, false),
+          () => highlight([g, ...leafNodes], g, ch.span || '阶段经历', ch.name, ch.blurb || '', ch.more, true),
           `${ch.name}（${ch.span || ''}）`
         );
       });
@@ -883,26 +969,37 @@
 
         bindInteractive(
           vg,
-          () => highlight([vg, ...rec.marks], vg, '长期实践', v.title || v.label, v.text || '', v.more),
+          () => highlight([vg, ...rec.marks], vg, '长期实践', v.title || v.label, v.text || '', v.more, false),
+          () => highlight([vg, ...rec.marks], vg, '长期实践', v.title || v.label, v.text || '', v.more, true),
           `长期实践：${v.title || v.label}`
         );
       });
 
+      // 重要时刻：精致菱形星芒印记
       marks.forEach((m, i) => {
         const rec = vineMap.get(m.vine);
         if (!rec) return;
         const d = utc(m.date);
         const x = xOf(d);
         const mg = svgEl('g', { class: 'tl-mark-g' });
-        mg.append(svgEl('circle', { class: 'tl-hit', cx: x, cy: rec.y, r: 13 }));
-        mg.append(svgEl('circle', { class: 'tl-mark', cx: x, cy: rec.y, r: 5 }));
+        mg.append(svgEl('circle', { class: 'tl-hit', cx: x, cy: rec.y, r: 14 }));
+        mg.append(svgEl('rect', {
+          class: 'tl-mark',
+          x: x - 4.5,
+          y: rec.y - 4.5,
+          width: 9,
+          height: 9,
+          rx: 1.2,
+          transform: `rotate(45 ${x} ${rec.y})`,
+        }));
         layers.marks.append(mg);
         rec.marks.push(mg);
         items.push({ node: mg, delay: 460 + i * 70 });
 
         bindInteractive(
           mg,
-          () => highlight([rec.node, mg], mg, `重要时刻 · ${fmtZhDate(d)}`, m.title, m.text || '', null),
+          () => highlight([rec.node, mg], mg, `重要时刻 · ${fmtZhDate(d)}`, m.title, m.text || '', null, false),
+          () => highlight([rec.node, mg], mg, `重要时刻 · ${fmtZhDate(d)}`, m.title, m.text || '', null, true),
           `重要时刻：${m.title}`
         );
       });

@@ -13,14 +13,14 @@
     ['', '首页'],
     ['resume', '简历'],
     ['works', '作品集'],
-    ['about', '关于'],
+    ['about', '关于与文字'],
   ];
 
   const PAGE_TITLE = {
     '': `${SITE.name || '张景润'}（${SITE.alias || '良夜'}）— 个人简历与作品集`,
     resume: `个人简历 · ${SITE.name || '张景润'}`,
     works: `作品集 · ${SITE.name || '张景润'}`,
-    about: `关于我 · ${SITE.name || '张景润'}`,
+    about: `关于与文字 · ${SITE.name || '张景润'}`,
   };
 
   const ROUTE_LABEL = {
@@ -594,7 +594,159 @@
     }
   }
 
-  /* ───────── 关于页渲染 ───────── */
+  /* ───────── 关于与文字博客页（Notion Database 风格 + 正文阅读器） ───────── */
+  let blogCat = '全部';
+  let blogQuery = '';
+  let currentPosts = [];
+  let activePostIdx = -1;
+
+  const DOC_ICON_SVG = `<svg class="notion-doc-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 2.5h5.2L12.5 5.8V13.5H4V2.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M9 2.5V6h3.5" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+
+  function catClass(cat) {
+    if (cat === '小说') return 'cat-novel';
+    if (cat === '书评与随笔') return 'cat-essay';
+    return 'cat-poem';
+  }
+
+  function renderMarkdownBody(container, text, isPoem) {
+    container.replaceChildren();
+    container.classList.toggle('is-poem', isPoem);
+    const blocks = String(text || '').split(/\n{2,}/);
+    for (const raw of blocks) {
+      const b = raw.trim();
+      if (!b) continue;
+      if (/^#{1,3}\s+/.test(b)) {
+        container.append(el('h3', {}, b.replace(/^#{1,3}\s+/, '')));
+      } else if (/^>\s?/.test(b)) {
+        container.append(el('blockquote', {}, b.replace(/^>\s?/gm, '')));
+      } else {
+        container.append(el('p', {}, b));
+      }
+    }
+  }
+
+  function openReader(idx) {
+    const modal = document.querySelector('[data-reader-modal]');
+    const post = currentPosts[idx];
+    if (!modal || !post) return;
+    activePostIdx = idx;
+
+    const meta = document.querySelector('[data-reader-meta]');
+    if (meta) {
+      meta.replaceChildren(
+        el('span', { class: `n-pill ${catClass(post.category)}` }, post.category),
+        el('span', { class: `n-status${post.status.includes('已发表') ? ' is-pub' : post.status.includes('未') ? ' is-wip' : ''}` }, post.status),
+        el('span', {}, `${post.chars.toLocaleString()} 字`)
+      );
+    }
+
+    const titleEl = document.querySelector('[data-reader-title]');
+    if (titleEl) titleEl.textContent = post.title;
+
+    const bodyEl = document.querySelector('[data-reader-body]');
+    if (bodyEl) renderMarkdownBody(bodyEl, post.body, post.category === '诗歌');
+
+    const foot = document.querySelector('[data-reader-foot]');
+    if (foot) {
+      foot.replaceChildren();
+      const prev = el('button', { type: 'button', class: 'reader-nav-btn' }, idx > 0 ? `← ${currentPosts[idx - 1].title}` : '← 已是第一篇');
+      prev.disabled = idx <= 0;
+      prev.addEventListener('click', () => openReader(idx - 1));
+
+      const next = el('button', { type: 'button', class: 'reader-nav-btn' }, idx < currentPosts.length - 1 ? `${currentPosts[idx + 1].title} →` : '已是最后一篇 →');
+      next.disabled = idx >= currentPosts.length - 1;
+      next.addEventListener('click', () => openReader(idx + 1));
+
+      foot.append(prev, next);
+    }
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    const scroller = modal.querySelector('.reader-scroll');
+    if (scroller) scroller.scrollTop = 0;
+  }
+
+  function closeReader() {
+    const modal = document.querySelector('[data-reader-modal]');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function renderBlogTable() {
+    const allPosts = window.POSTS || [];
+    const tabsWrap = document.querySelector('[data-blog-tabs]');
+    const rowsWrap = document.querySelector('[data-blog-rows]');
+    const countEl = document.querySelector('[data-blog-count]');
+    if (!tabsWrap || !rowsWrap) return;
+
+    const cats = ['全部', '小说', '书评与随笔', '诗歌'];
+    tabsWrap.replaceChildren();
+    for (const c of cats) {
+      const btn = el('button', {
+        type: 'button',
+        class: `notion-tab${c === blogCat ? ' active' : ''}`,
+        role: 'tab',
+        'aria-selected': String(c === blogCat),
+      }, c);
+      btn.addEventListener('click', () => {
+        blogCat = c;
+        renderBlogTable();
+      });
+      tabsWrap.append(btn);
+    }
+
+    const q = blogQuery.trim().toLowerCase();
+    currentPosts = allPosts.filter(p => {
+      if (blogCat !== '全部' && p.category !== blogCat) return false;
+      if (q && !p.title.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    if (countEl) countEl.textContent = `${currentPosts.length} 篇`;
+
+    rowsWrap.replaceChildren();
+    if (!currentPosts.length) {
+      const tr = el('tr');
+      const td = el('td', { colspan: '4', class: 'notion-empty' }, '没有匹配的篇目');
+      tr.append(td);
+      rowsWrap.append(tr);
+      return;
+    }
+
+    currentPosts.forEach((p, idx) => {
+      const tr = el('tr', { class: 'notion-row', tabindex: '0' });
+
+      const tdTitle = el('td');
+      const cell = el('div', { class: 'notion-title-cell' });
+      cell.innerHTML = DOC_ICON_SVG;
+      cell.append(
+        el('span', { class: 'notion-post-title' }, p.title),
+        el('span', { class: 'notion-open-pill' }, '阅读 ↗')
+      );
+      tdTitle.append(cell);
+
+      const tdCat = el('td');
+      tdCat.append(el('span', { class: `n-pill ${catClass(p.category)}` }, p.category));
+
+      const tdStatus = el('td');
+      const stCls = p.status.includes('已发表') ? ' is-pub' : p.status.includes('未') ? ' is-wip' : '';
+      tdStatus.append(el('span', { class: `n-status${stCls}` }, p.status));
+
+      const tdChars = el('td', { class: 'col-chars' }, `${p.chars.toLocaleString()} 字`);
+
+      tr.append(tdTitle, tdCat, tdStatus, tdChars);
+      tr.addEventListener('click', () => openReader(idx));
+      tr.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openReader(idx);
+        }
+      });
+      rowsWrap.append(tr);
+    });
+  }
+
   function renderAbout() {
     const ab = SITE.about || {};
     const prose = document.querySelector('[data-about-prose]');
@@ -603,46 +755,39 @@
       (ab.paragraphs || []).forEach(p => prose.append(el('p', {}, p)));
     }
 
-    const pWrap = document.querySelector('[data-about-principles]');
-    if (pWrap) {
-      pWrap.replaceChildren();
-      (ab.principles || []).forEach(pr => {
-        const card = el('div', { class: 'principle-card' });
-        card.append(el('h3', {}, pr.title), el('p', {}, pr.text));
-        pWrap.append(card);
-      });
-    }
-
-    const wWrap = document.querySelector('[data-about-writings]');
-    if (wWrap) {
-      wWrap.replaceChildren();
-      (ab.writings || []).forEach(item => {
-        const card = el('article', { class: 'book-card' });
-        card.append(
-          el('p', { class: 'book-meta' }, item.meta),
-          el('h3', { class: 'book-title' }, item.title),
-          el('p', { class: 'book-note' }, item.note)
-        );
-        wWrap.append(card);
-      });
-    }
-
     const cWrap = document.querySelector('[data-about-contact]');
     if (cWrap) {
       cWrap.replaceChildren();
-      cWrap.append(el('h2', {}, '联系我'));
-      const p = el('p');
-      p.append('有岗位机会、项目合作，或者想聊聊游戏、书和 3D，都可以直接发邮件到 ');
       if (SITE.links && SITE.links.email) {
-        p.append(el('a', { href: `mailto:${SITE.links.email}` }, SITE.links.email));
+        cWrap.append(el('a', { href: `mailto:${SITE.links.email}` }, SITE.links.email));
       }
-      p.append('。更多演示视频可以看 ');
       if (SITE.links && SITE.links.feishu) {
-        p.append(el('a', { href: SITE.links.feishu, target: '_blank', rel: 'noopener noreferrer' }, '飞书作品集'));
+        cWrap.append(el('a', { href: SITE.links.feishu, target: '_blank', rel: 'noopener noreferrer' }, '飞书作品集 ↗'));
       }
-      p.append('。');
-      cWrap.append(p);
+      if (SITE.links && SITE.links.github) {
+        cWrap.append(el('a', { href: SITE.links.github, target: '_blank', rel: 'noopener noreferrer' }, 'GitHub ↗'));
+      }
     }
+
+    const searchInput = document.querySelector('[data-blog-search]');
+    if (searchInput && !searchInput.dataset.bound) {
+      searchInput.dataset.bound = '1';
+      searchInput.addEventListener('input', e => {
+        blogQuery = e.target.value || '';
+        renderBlogTable();
+      });
+    }
+
+    const modal = document.querySelector('[data-reader-modal]');
+    const closeBtn = document.querySelector('[data-reader-close]');
+    if (modal && !modal.dataset.bound) {
+      modal.dataset.bound = '1';
+      modal.addEventListener('click', e => { if (e.target === modal) closeReader(); });
+      if (closeBtn) closeBtn.addEventListener('click', closeReader);
+      window.addEventListener('keydown', e => { if (e.key === 'Escape') closeReader(); });
+    }
+
+    renderBlogTable();
   }
 
   /* ───────── 交互式 SVG 时间轴 ───────── */

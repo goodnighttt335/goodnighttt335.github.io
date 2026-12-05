@@ -680,7 +680,7 @@
     const countEl = document.querySelector('[data-blog-count]');
     if (!tabsWrap || !rowsWrap) return;
 
-    const cats = ['全部', '小说', '书评与随笔', '诗歌'];
+    const cats = ['全部', '小说', '书评与随笔'];
     tabsWrap.replaceChildren();
     for (const c of cats) {
       const btn = el('button', {

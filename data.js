@@ -193,6 +193,7 @@ window.SITE = {
       ],
       tags: ['Godot 4', '主程', 'SDD', 'Vulkan/GL 降级', 'PSO 预热', 'Wwise'],
       links: [
+        { label: 'TapTap', url: 'https://www.taptap.cn/app/871924?os=pc' },
         { label: 'Steam 商店页', url: 'https://store.steampowered.com/app/4835010/%E5%A4%96%E5%A9%86%E7%9A%84%E6%89%8B%E8%B4%A6%E6%9C%AC/' },
       ],
     },
@@ -262,6 +263,7 @@ window.SITE = {
       ],
       tags: ['Unity', 'LLM Streaming', 'BlendShape', 'Agent 状态机', 'LiteDB', '双端支付'],
       links: [
+        { label: 'TapTap', url: 'https://www.taptap.cn/app/771203?os=android' },
         { label: 'App Store', url: 'https://apps.apple.com/cn/app/aifriends/id6751378256' },
       ],
     },
@@ -339,7 +341,7 @@ window.SITE = {
   // ── 关于页数据（#/about） ──
   about: {
     paragraphs: [
-      '我是张景润，网名良夜，英文名 Kent。江南大学数字媒体技术工学学士，现在在上海做多端游戏客户端与 AI 应用产品开发，也有数据产品经理背景。',
+      '我是张景润，网名良夜，英文名 Kent。现在在上海做多端游戏客户端与 AI 应用产品开发，也有数据产品经理背景。',
       '工作之外长期做阅读、摄影、小说写作和自媒体内容表达，把技术、3D 演示与人文观察做成公开作品。有合作、岗位机会或想交流，可以直接写信给我。',
     ],
     highlights: [

@@ -238,10 +238,11 @@
     const track = document.querySelector('[data-bookmark-track]');
     if (track) {
       track.replaceChildren();
+      const lineWorks = (SITE.works || []).filter(w => Boolean(w.image));
       const tilts = [-1.6, 1.3, -1.1, 1.5, -1.3, 1.1, -1.4];
       const drops = [2, 5, 7, 8, 7, 5, 2];
 
-      (SITE.works || []).forEach((w, idx) => {
+      lineWorks.forEach((w, idx) => {
         const card = el('article', { class: 'bookmark-card' });
         card.style.setProperty('--tilt', `${tilts[idx % tilts.length]}deg`);
         card.style.setProperty('--drop', `${drops[idx % drops.length]}px`);
@@ -267,7 +268,7 @@
         track.append(card);
       });
 
-      initClotheslineInteraction(track);
+      initClotheslineInteraction(track, lineWorks);
     }
 
     // 3. 底部三栏快捷入口
@@ -285,11 +286,11 @@
   }
 
   /* ───────── 晾绳 Snap 吸附、居中聚焦与拖拽交互 ───────── */
-  function initClotheslineInteraction(track) {
+  function initClotheslineInteraction(track, lineWorks) {
     if (track.dataset.bound) return;
     track.dataset.bound = '1';
 
-    const works = SITE.works || [];
+    const works = lineWorks || (SITE.works || []).filter(w => Boolean(w.image));
     const cards = Array.from(track.querySelectorAll('.bookmark-card'));
     const focusBar = document.querySelector('[data-bookmark-focus]');
     let activeIdx = 0;

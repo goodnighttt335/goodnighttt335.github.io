@@ -45,7 +45,7 @@ window.SITE = {
       num: '02',
       route: '#/works',
       title: '作品集',
-      desc: '整理了近两年做过的 7 个项目，包括商业客户端、AI 交互和 XR / 3D。',
+      desc: '整理了近两年做过的 8 个项目，包括具身仿真、商业客户端、AI 交互和 XR / 3D。',
     },
     {
       num: '03',
@@ -169,8 +169,33 @@ window.SITE = {
     ],
   },
 
-  // ── 作品集 & 首页书票数据（7 项精选） ──
+  // ── 作品集 & 首页书票数据（8 项） ──
   works: [
+    {
+      id: 'arm-vlm-sim',
+      title: '具身机械臂 VLM 仿真',
+      subtitle: 'Three.js / WebGL · URDF 6-DOF · IK · VLM',
+      year: '2026',
+      dateLabel: '2026.12',
+      category: 'AI 与交互',
+      motif: 'cube',
+      tone: 'terracotta',
+      image: 'assets/arm-vlm.jpg',
+      role: '独立设计开发（MicroWorld 20）',
+      tagline: 'WebGL 6 轴机械臂仿真与 VLM 指令控制台，实现标准 URDF 解析、6-DOF 解析逆运动学（IK）、Sim2Real 域随机化及多模态大模型动作规划。',
+      description:
+        '围绕具身智能仿真需求构建的网页端轻量仿真环境：内置 ROS Z-up 标准 6 轴机械臂 URDF 描述与解析器、0.00mm 级解析逆运动学与平滑抓取轨迹规划，支持零密钥本地语义指令与真实 Gemini / OpenAI 兼容多模态 VLM 截图规划，并集成 Sim2Real 光照/位姿域随机化与 ROS2 风格 Topic 遥测日志。',
+      highlights: [
+        '内置标准 ROS Z-up 6-DOF + 两指平行夹爪 URDF 描述文件（可查看与导出 .urdf），Browser 端实时构建关节运动链',
+        '几何解析 6-DOF 逆运动学（IK）+ 正运动学（FK）校验与多阶段防碰撞抓取轨迹规划，支持点击台面定点与 6 轴滑块控制',
+        '双模式 VLM 规划链路（内置零密钥规划器 + 远程多模态 API 实时截屏上传）与 Sim2Real 域随机化、ROS2 Topic 日志',
+      ],
+      tags: ['URDF 6-DOF', '逆运动学 IK', 'VLM Agent', 'Sim2Real', 'Three.js'],
+      links: [
+        { label: '在线 3D 体验', url: './demos/arm-vlm/' },
+        { label: 'GitHub', url: 'https://github.com/goodnighttt335/goodnighttt335.github.io/tree/main/demos/arm-vlm' },
+      ],
+    },
     {
       id: 'grandma-journal',
       title: '《外婆的手账本》',

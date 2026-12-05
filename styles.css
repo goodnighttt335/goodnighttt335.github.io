@@ -894,6 +894,54 @@ a:hover {
   color: var(--accent-deep);
 }
 
+/* 个人综合信息与自媒体成果（Anthropic 细线四格网格） */
+.about-highlights {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-hl-cell {
+  padding: 20px 22px 22px 0;
+}
+
+.about-hl-cell:nth-child(2n) {
+  padding-left: 26px;
+  padding-right: 0;
+  border-left: 1px solid var(--border);
+}
+
+.about-hl-cell:nth-child(n + 3) {
+  border-top: 1px solid var(--border);
+}
+
+.about-hl-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.about-hl-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.about-hl-metric {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--accent-deep);
+}
+
+.about-hl-detail {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
 /* Notion Database 表格容器 */
 .notion-db {
   margin-top: 44px;
@@ -930,8 +978,9 @@ a:hover {
 .notion-tabs {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 4px;
-  overflow-x: auto;
+  overflow: visible;
 }
 
 .notion-tab {
@@ -1277,8 +1326,18 @@ a:hover {
   .quick-nav-grid,
   .skill-grid,
   .works-grid,
-  .principles-grid {
+  .about-highlights {
     grid-template-columns: 1fr;
+  }
+
+  .about-hl-cell,
+  .about-hl-cell:nth-child(2n) {
+    padding: 16px 0;
+    border-left: none;
+  }
+
+  .about-hl-cell + .about-hl-cell {
+    border-top: 1px solid var(--border);
   }
 }
 

@@ -13,14 +13,14 @@
     ['', '首页'],
     ['resume', '简历'],
     ['works', '作品集'],
-    ['about', '关于与文字'],
+    ['about', '关于'],
   ];
 
   const PAGE_TITLE = {
     '': `${SITE.name || '张景润'}（${SITE.alias || '良夜'}）— 个人简历与作品集`,
     resume: `个人简历 · ${SITE.name || '张景润'}`,
     works: `作品集 · ${SITE.name || '张景润'}`,
-    about: `关于与文字 · ${SITE.name || '张景润'}`,
+    about: `关于 · ${SITE.name || '张景润'}`,
   };
 
   const ROUTE_LABEL = {
@@ -766,6 +766,21 @@
       }
       if (SITE.links && SITE.links.github) {
         cWrap.append(el('a', { href: SITE.links.github, target: '_blank', rel: 'noopener noreferrer' }, 'GitHub ↗'));
+      }
+    }
+
+    const hlWrap = document.querySelector('[data-about-highlights]');
+    if (hlWrap) {
+      hlWrap.replaceChildren();
+      for (const h of (ab.highlights || [])) {
+        const cell = el('div', { class: 'about-hl-cell' });
+        const top = el('div', { class: 'about-hl-top' });
+        top.append(
+          el('span', { class: 'about-hl-label' }, h.label),
+          el('span', { class: 'about-hl-metric' }, h.metric)
+        );
+        cell.append(top, el('p', { class: 'about-hl-detail' }, h.detail));
+        hlWrap.append(cell);
       }
     }
 

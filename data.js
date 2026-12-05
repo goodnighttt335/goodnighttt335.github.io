@@ -32,7 +32,6 @@ window.SITE = {
     email: 'jingrun335@gmail.com',
     github: 'https://github.com/goodnighttt335',
     feishu: 'https://ccnglz14nh7j.feishu.cn/wiki/I7ZewCvTrikOWbkJPuZcTN41n3c',
-    pico: 'https://store.picoxr.com/cn/detail/1/7450340155757903907',
   },
 
   quickNav: [
@@ -193,7 +192,9 @@ window.SITE = {
         '实现 Vulkan/GL 图形后端自动降级、重写视频播放插件实现硬件解码，以及分帧 Shader 预热防 PSO 卡顿',
       ],
       tags: ['Godot 4', '主程', 'SDD', 'Vulkan/GL 降级', 'PSO 预热', 'Wwise'],
-      links: [],
+      links: [
+        { label: 'Steam 商店页', url: 'https://store.steampowered.com/app/4835010/%E5%A4%96%E5%A9%86%E7%9A%84%E6%89%8B%E8%B4%A6%E6%9C%AC/' },
+      ],
     },
     {
       id: 'microworld',
@@ -260,7 +261,9 @@ window.SITE = {
         '完成 UGC 广场、邮件、点券/月卡及 Android/iOS 双端原生支付验单，搭建 Sproto 配表与 Loki+Grafana 监控',
       ],
       tags: ['Unity', 'LLM Streaming', 'BlendShape', 'Agent 状态机', 'LiteDB', '双端支付'],
-      links: [],
+      links: [
+        { label: 'App Store', url: 'https://apps.apple.com/cn/app/aifriends/id6751378256' },
+      ],
     },
     {
       id: 'zhejiang-ar',
@@ -282,6 +285,7 @@ window.SITE = {
       ],
       tags: ['Unity', 'Rokid AR', 'Image Tracking', 'SLAM 锚点', 'Timeline', '合批/LOD'],
       links: [
+        { label: '人民网报道', url: 'http://ent.people.com.cn/n1/2025/1004/c1012-40576622.html' },
         { label: '飞书作品集', url: 'https://ccnglz14nh7j.feishu.cn/wiki/I7ZewCvTrikOWbkJPuZcTN41n3c' },
       ],
     },
@@ -305,6 +309,7 @@ window.SITE = {
       ],
       tags: ['Unity', 'Rokid AR', 'Texture2DArray', 'AB 工具链', '手势与语音'],
       links: [
+        { label: '深圳市政府官网报道', url: 'https://www.sz.gov.cn/szzt2010/szwtt/wthd/content/post_12077450.html' },
         { label: '飞书作品集', url: 'https://ccnglz14nh7j.feishu.cn/wiki/I7ZewCvTrikOWbkJPuZcTN41n3c' },
       ],
     },
@@ -327,9 +332,7 @@ window.SITE = {
         '结合 Profiler 热点排查，通过 SpriteAtlas 图集、对象池与自定义 Shader 压低 VR 端 DrawCall',
       ],
       tags: ['Unity', 'Pico VR', 'AVProVideo', 'MVC', '商店上架'],
-      links: [
-        { label: 'Pico 商店', url: 'https://store.picoxr.com/cn/detail/1/7450340155757903907' },
-      ],
+      links: [],
     },
   ],
 

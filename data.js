@@ -1,7 +1,7 @@
 /*
  * =====================================================================
  * 张景润（良夜）个人网站配置文件（data.js）
- * 已完成脱敏：不含手机号、不含具体公司名称、不含私密记录
+ * 已完成脱敏与逐项技术拷打核实：不含手机号、不含具体公司名、零虚构
  * =====================================================================
  */
 
@@ -56,22 +56,22 @@ window.SITE = {
     },
   ],
 
-  // ── 简历数据（#/resume，已脱敏） ──
+  // ── 简历数据（#/resume，已脱敏并逐项核实） ──
   resume: {
-    headline: '2 年+ Unity / 团结引擎 / Godot 4 客户端开发经验，做过移动端性能优化、双热更新与多端发版',
+    headline: '2 年+ Unity / 团结引擎 / Godot 4 多端商业客户端经验，擅长架构搭建、工具链建设与底层性能优化',
     summary:
-      '先后在游戏与 AI 互动团队、XR 空间交互团队负责多款商业客户端开发，参与过《外婆的手账本》《一起去取经》、AIFriends、浙江博物馆《浙江一万年》AR 展、《欧洲骑士展》AR 展等项目，并独立完成《龙眼直播》Pico 商店上架。目前主要关注客户端架构、性能优化和 AI 辅助研发流程。',
+      '先后在游戏与 AI 互动团队、XR 空间交互团队担任核心客户端与主程，完整参与《外婆的手账本》《一起去取经》、AIFriends、浙江博物馆《浙江一万年》AR 展及《欧洲骑士展》AR 展，并独立完成《龙眼直播》Pico 商店上架。具备多引擎架构设计、底层渲染与性能调优、工具链建设及 AI 协同研发经验。',
 
     experience: [
       {
         period: '2025.08 — 至今',
         org: '游戏与 AI 互动娱乐团队',
-        title: '游戏客户端开发工程师',
+        title: '游戏客户端开发工程师 / 主程',
         location: '上海',
         highlights: [
-          '参与 3 款不同引擎商业产品的客户端开发：Godot 4 3D 叙事解谜《外婆的手账本》（TapTap 上线试玩）、团结引擎微信小游戏《一起去取经》、Unity 3D AI 角色陪伴应用 AIFriends。',
-          '负责移动端性能优化与 GPU 画质分级、Stage 粒度存档、Addressables + HybridCLR 双热更新、组队及 UGC 模块，覆盖方案设计、开发联调到打包发版。',
-          '整理团队的打包构建、热更新操作与移动端性能排查文档，供跨项目交接和新人上手使用。',
+          '先后负责 3 款不同引擎商业项目的客户端研发：Godot 4 叙事互动料理游戏《外婆的手账本》（主程，TapTap 上线试玩）、团结引擎微信小游戏《一起去取经》、Unity 3D AI 角色陪伴应用 AIFriends。',
+          '主导叙事交互框架、Widget 层 UI Router、Actor 角色与 Team 组队系统等核心模块搭建，推进 Vulkan/GL 后端降级、硬解视频插件重写、分帧 Shader 预热防 PSO 卡顿、微信小游戏分包热更新及大模型流式语音接入。',
+          '基于 SDD（Spec-Driven Development）落地项目级 AI 辅助开发工作流，并建设贴图导出、Sproto 配表与 Jenkins 多端构建等工程化工具链。',
         ],
       },
       {
@@ -80,52 +80,53 @@ window.SITE = {
         title: 'Unity 客户端开发',
         location: '厦门 / 上海',
         highlights: [
-          '基于 Photon 状态同步与 RPC 实现大空间多人在线及多端远程场控；基于 XLua + AssetBundle 搭建热更新框架，并开发分点位打包与贴图自动压缩工具。',
-          '结合 Timeline、Cinemachine 和 DOTween 制作可视化剧情动线编辑器，方便策划直接配置触发节点与手势、语音、图像识别交互。',
-          '用 UGUI + MVC 搭建登录与大厅模块，接入 AVProVideo 全景拉流、Agora RTM 及 Pico 支付/内容安全服务；独立完成《龙眼直播》Pico 商店上架，并完成《浙江一万年》与《欧洲骑士展》等多地线下场馆交付。',
+          '负责 Rokid AR 文旅展项与 Pico VR 商业应用客户端开发，完成 Image Tracking 图像识别定位、SLAM 空间锚点对齐、Timeline 事件编排及语音/手势多模态交互。',
+          '自研 AssetBundle 分点位自动打标构建工具与 Texture2DArray 贴图数组序列动画工具，落地合批、LOD 与离场资源卸载等眼镜端性能优化。',
+          '独立完成 VR 全景直播《龙眼直播》Pico 商店提审上架，并完成浙江博物馆之江馆区、深圳南山及甘肃多地线下展馆的现场部署与暗光反光漂移调优。',
         ],
       },
     ],
 
     keyProjects: [
       {
-        name: '《外婆的手账本》· Godot 4 3D 叙事解谜',
-        role: '核心客户端 · TapTap 上线试玩',
+        name: '《外婆的手账本》· Godot 4 3D 叙事互动料理游戏',
+        role: '客户端主程 · TapTap 上线试玩',
         period: '2026.06 — 至今',
         points: [
-          '围绕 16.7ms 帧预算排查中低端安卓的卡顿与发热问题（Stage 切换实例化峰值 145ms）：落地 Level 预加载与内存预算回收、搅拌 PaintMap 改由 GPU 计算、移除全屏 3D SubViewport 并将实时阴影由 8192 收敛为预算制。',
-          '建立「GPU 型号 → 画质档位」配置表，启动时自动匹配极速/流畅/高清三档并支持手动覆盖持久化；独立实现 Stage 粒度自动存档（含 schema_version 迁移及云存档解耦层）。',
-          '编写 Godot Shader 实现油面波纹与刷子跟随效果，接入 Wwise 音频与 TapTap 防沉迷 SDK。',
+          '核心架构与 AI 研发流：从 0 搭建 Level–Stage–Interaction 三层叙事交互框架与可版本迁移的 Stage 粒度存档系统；基于 SDD（Spec-Driven Development，规范驱动开发）构建整套项目级 AI 协同开发工作流，统一架构约束与验收标准。',
+          '工具链与多端发行：开发 Godot 贴图自动化构建与导出流水线；完成 Wwise 音频引擎集成，以及 TapTap / Steam SDK 接入与多端打包上架发布。',
+          '渲染管线与底层性能优化：针对中低端机型落地 Vulkan / OpenGL ES 图形后端自动降级策略与 GPU 机型画质分级；重写视频播放插件并对接底层 SDK 实现硬件解码；设计分帧 Shader 预热机制规避运行时 PSO 编译卡顿，配合资源预加载与内存回收解决移动端卡顿与发热。',
         ],
       },
       {
         name: '《一起去取经》· 团结引擎 微信小游戏 2.5D 多人放置 RPG',
-        role: '客户端开发 · 微信小游戏 / Android',
+        role: '核心客户端 · 微信小游戏 / Android',
         period: '2026.03 — 2026.08',
         points: [
-          '基于 Zenject + UniTask + R3 架构与 42 张 FlatBuffers 配表，设计 5 层 Addressables 分包（启动包 <2MB、首包预载、高频配置包、5~50MB 章节增量包、活动/渠道包），按三类 Label 隔离依赖并结合 HybridCLR 跑通资源与代码双热更新。',
-          '重构 InteractStage 以支持链式选择、分支与回退；基于事件流和 R3 同步队伍状态，修复组队角色位置异常。',
-          '扩展 GameBuilder 配合 Jenkins 多平台构建，接入 QuickSDK 完成实名认证、防沉迷与版号送审链路。',
+          '微信小游戏包体与资源热更新：结合小游戏首包与冷启动限制，落地 WASM 代码分包、Brotli 压缩、引擎模块裁剪及首屏分帧初始化；按加载时机与渠道拆分为 5 层 Addressables 分包（启动包 < 2MB），通过多维 Label 隔离依赖，基于 Addressables + CDN 实现资源动态热更新。',
+          'UI 架构与内存管理：实现基于 Widget 层的 UI 面板 Router，统一负责面板打开、关闭、导航栈回退与弹窗互斥，解耦业务与具体 UI 脚本；抽离公共区域为可复用 Widget，配合 UI Panel LRU 缓存统一管理失活、回收与资源释放。',
+          'Actor 角色与 Team 组队系统：在 Zenject + UniTask + R3 架构及 Protobuf / FlatBuffers 协议配表体系下，将玩家、队友、怪物统一抽象为 Actor 实体，实现数据与表现分离、动画/移动/技能组件化与对象池回收；负责 Team 组队系统的前后端 Protobuf 协议联调、队伍状态同步及 Actor 联动改写。',
+          '多端构建流水线：扩展 GameBuilder 联动 Jenkins 搭建微信小游戏与 Android 双端自动打包流程，统一处理微信转换插件配置、CDN 增量上传、平台宏与 SDK 适配层（QuickSDK 合规与版号送审）及配表自动导出校验。',
         ],
       },
       {
-        name: 'AIFriends · Unity 3D AI 角色陪伴应用',
-        role: '客户端开发 · LLM + 实时语音',
+        name: 'AIFriends · Unity 3D 多模态 AI 角色陪伴应用',
+        role: '核心客户端 · Android / iOS TestFlight',
         period: '2025.08 — 2026.02',
         points: [
-          '打通 ASR → LLM 流式输出 → 分句 TTS 边合成边播放 → Audio2Face 口型表情驱动链路，基于 CancellationToken + UniTask 支持随时语音打断（Barge-in）。',
-          '完成 UGC 智能体创建与角色广场功能，Avatar 按 zip 内容标识版本化增量下载并配合 LRU 缓存淘汰；将聊天记录从单字段 JSON 迁移至 LiteDB 表结构，解决多账号串号与查询卡顿。',
-          '以相机直出模型 + 天空盒替代 RawImage + RenderTexture，省去常驻 RT 并修复头发飘带抖动；用 Odin 开发 Excel→Sproto 配表工具，封装支付 aar，接入 Loki + Grafana 埋点与 TestFlight 发版。',
+          '大模型流式对话与实时语音表现：基于 WebSocket 接入大模型流式文本输出，实现 Chunk 分块缓冲与按句切分 → 分句 TTS 边收边播，驱动 BlendShape 口型与表情同步；设计 Agent 行为状态机统一管理待机、倾听、思考、播报及随时语音打断，并接入记忆上下文模块。',
+          '3D Actor 换装与渲染/数据优化：构建 3D Actor 角色系统，通过骨骼挂点动态加载 Prefab 实现换装；手动将角色展示由 RawImage + RenderTexture 重构为相机直出 3D 模型 + 天空盒，省去常驻 RT 显存与额外渲染 Pass；实现 Avatar 资源 LRU 缓存淘汰，并将聊天记录迁至 LiteDB 建索引表解决多账号隔离与查询慢的问题。',
+          '商业化、UGC 与工程基建：负责 UGC 角色广场、邮件系统及点券/月卡商业化逻辑，完成 Android（微信/支付宝）/ iOS（IAP）双端原生支付 SDK 接入与服务端验单流程；搭建 Sproto 配表工具、接入 Loki + Grafana 埋点日志，并通过 Jenkins 维护双端自动构建与 TestFlight 发版。',
         ],
       },
       {
         name: '《浙江一万年》&《欧洲骑士展》· Rokid AR 文旅展项',
-        role: 'Unity 客户端与现场交付',
+        role: 'Unity 客户端开发与现场交付 · 浙江博物馆 / 深圳 / 甘肃',
         period: '2024.07 — 2025.08',
         points: [
-          '开发基于 AB 包的分点位自动打标签与贴图压缩工具，并制作贴图数组序列化工具替代传统序列帧以降低运行时 CPU 占用。',
-          '基于 ShaderGraph 与粒子系统调优青绿山水、浮空书法及盔甲拆解等 AR 空间视觉效果，集成语音与手势识别交互。',
-          '完成浙江博物馆之江馆区《浙江一万年》及深圳南山、甘肃《欧洲骑士展》多地场馆部署与客户现场交付。',
+          '空间定位与演出编排：基于 Image Tracking（图像识别定位）与 SLAM 空间锚点对齐，结合 Timeline + 事件驱动编排展位特效、语音讲解与文物交互节奏，集成语音与手势识别，支撑良渚玉琮光柱、兰亭青绿山水及骑士盔甲 3D 结构拆解等空间交互。',
+          '自研工具链与眼镜端优化：开发 AssetBundle 分点位自动打标构建工具及 Texture2DArray（贴图数组）序列动画打包工具以降低运行时 CPU 占用；落地离场点位资源自动卸载、合批（Batching）、LOD 与 PBR 材质/粒子开销控制。',
+          '多城现场交付：完成浙江博物馆之江馆区、深圳南山及甘肃多地场馆部署，针对现场暗光与玻璃展柜反光导致的识图波动和空间锚点漂移做专项调优与现场交付。',
         ],
       },
     ],
@@ -144,27 +145,27 @@ window.SITE = {
     skills: [
       {
         group: '引擎与语言',
-        items: ['C#', 'Unity / 团结引擎 (UGUI/URP/Timeline)', 'Godot 4 (GDScript)', 'Lua / C++ (了解)', 'Three.js / WebGL'],
+        items: ['C#', 'Unity / 团结引擎 (UGUI/URP/Timeline)', 'Godot 4 (GDScript)', 'UE (了解)', 'Lua / C++ (了解)', 'Three.js / WebGL'],
       },
       {
         group: '客户端架构',
-        items: ['MVC / MVP / MVVM', '状态机 / 事件驱动', 'Zenject 依赖注入', 'UniTask 异步', 'UniRx / R3 响应式'],
+        items: ['Level-Stage-Interaction', 'Widget UI Router', 'Actor 实体组件化', '状态机 / 事件驱动', 'Zenject / UniTask / R3'],
       },
       {
-        group: '资源与热更新',
-        items: ['Addressables / AssetBundle 分包', 'Label 依赖隔离', 'HybridCLR (IL2CPP)', 'XLua 热更新', 'LRU 缓存策略'],
+        group: '渲染与性能优化',
+        items: ['Vulkan / GL 后端降级', '分帧 Shader 预热 (PSO)', '硬件解码插件重写', 'UI / 资源 LRU 缓存', '合批 / LOD / Texture2DArray'],
       },
       {
-        group: '性能优化与图形',
-        items: ['Unity / Godot Profiler', '16.7ms 帧预算排查', '预加载 / 分帧实例化 / 对象池', 'GPU 机型画质分级', 'ShaderGraph / Godot Shader'],
+        group: '包体、热更新与工具链',
+        items: ['微信小游戏 WASM 分包与裁剪', 'Addressables + CDN 热更新', 'XLua / AB 分点位工具', 'Godot 贴图导出流水线', 'Odin / GameBuilder / Jenkins'],
       },
       {
-        group: '网络、数据与发布',
-        items: ['HTTP / WebSocket', 'Protobuf / Sproto / FlatBuffers', 'Photon 状态同步 & RPC', 'LiteDB', 'Editor / Odin / Jenkins', '微信小游戏 / TapTap / FMOD / Wwise'],
+        group: '网络、数据与商业化',
+        items: ['WebSocket / HTTP', 'Protobuf / Sproto / FlatBuffers', 'LiteDB 索引存储', 'Loki + Grafana', 'Android / iOS IAP / TapTap / Steam / QuickSDK / Wwise'],
       },
       {
-        group: 'AI 辅助研发',
-        items: ['LLM 流式对话 / ASR / TTS', 'Audio2Face 口型驱动', 'Claude Code / Codex / Cursor', 'n8n 自动化工作流'],
+        group: 'AI 应用与研发流',
+        items: ['LLM Streaming / Chunk 分句 TTS', 'BlendShape 口型驱动', 'Agent 行为状态机 / 记忆上下文', 'SDD (Spec-Driven Development)', 'AI Coding 工作流'],
       },
     ],
   },
@@ -174,7 +175,7 @@ window.SITE = {
     {
       id: 'grandma-journal',
       title: '《外婆的手账本》',
-      subtitle: 'Godot 4 · 3D 叙事解谜',
+      subtitle: 'Godot 4 · 3D 叙事互动料理游戏',
       year: '2026',
       dateLabel: '2026.06 — 今',
       category: '商业客户端',
@@ -182,16 +183,16 @@ window.SITE = {
       tone: 'terracotta',
       image: 'assets/grandma-journal.png',
       imageFit: 'contain',
-      role: '核心客户端开发',
-      tagline: 'Godot 4 3D 叙事解谜，已在 TapTap 上线试玩，负责移动端性能优化、画质分级和存档系统。',
+      role: '客户端主程',
+      tagline: 'Godot 4 叙事互动料理游戏，担任客户端主程，主导 Level–Stage–Interaction 框架、SDD 规范驱动 AI 开发流、多端工具链及 Vulkan/GL 降级与分帧 Shader 预热优化。',
       description:
-        '围绕手账本记忆展开的 3D 交互解谜游戏。主要负责中低端安卓的卡顿与发热排查、GPU 画质分级表、可迁移版本存档系统，以及油面波纹等 Shader 效果。',
+        'TapTap 上线试玩的 3D 叙事互动料理游戏。作为客户端主程从 0 搭建三层叙事交互架构与基于 SDD 的 AI 协同研发流程，负责贴图构建导出流水线、Wwise 与 TapTap/Steam 多端接入，以及底层渲染与硬件解码性能优化。',
       highlights: [
-        '解决 145ms Stage 切换实例化峰值，PaintMap 改为 GPU 计算并收束阴影预算',
-        '启动自动识别 GPU 型号匹配三档画质，支持手动覆盖持久化',
-        '解耦 Stage 粒度自动存档与数据层，预留 TapTap / Steam 云存档接口',
+        '搭建 Level–Stage–Interaction 叙事交互框架与可版本迁移 Stage 存档，基于 SDD 落地 AI 协同研发流',
+        '开发 Godot 贴图构建导出流水线，完成 Wwise、TapTap / Steam SDK 接入与多端上架发布',
+        '实现 Vulkan/GL 图形后端自动降级、重写视频播放插件实现硬件解码，以及分帧 Shader 预热防 PSO 卡顿',
       ],
-      tags: ['Godot 4', '性能优化', 'Shader', 'Wwise', 'TapTap'],
+      tags: ['Godot 4', '主程', 'SDD', 'Vulkan/GL 降级', 'PSO 预热', 'Wwise'],
       links: [],
     },
     {
@@ -204,15 +205,15 @@ window.SITE = {
       motif: 'cube',
       tone: 'slate',
       image: 'assets/microworld.jpg',
-      role: '个人项目',
-      tagline: '业余用 Three.js 和 Blender 做的 10+ 个微观世界与实时 3D 工业产线交互场景。',
+      role: '独立开发',
+      tagline: '结合 AI Coding 独立完成的 10+ 实时 WebGL 微观世界与工业产线数字孪生交互场景。',
       description:
-        '包含山间神社、樱花车站等微观场景，以及汽车总装车间、新能源电芯研发线、灌装车间等实时交互数字孪生，发过几条演示视频，收到过真实的工业客户询单。',
+        '涵盖《栖境》微观世界系列，以及智慧汽车总装四车间、新能源电芯研发线、灌装车间与自动化电池工厂等实时交互数字孪生，沉淀了 Blender 与 WebGL 的标准化场景与资产规范，并带来多个真实工业客户询单。',
       highlights: [
-        '10+ 个实时 WebGL / Three.js 场景与 Blender 微观模型实验',
-        '《大水工厂》数字孪生演示发到抖音后一夜涨粉约 1000',
+        '独立构建 10+ 浏览器端实时 3D 交互与工业产线仿真场景（支持拆解、视角切换与产线状态控制）',
+        '建立 Blender 坐标系防穿模规范与三视图资产图鉴，技术演示获单篇千粉并转化真实工业询单',
       ],
-      tags: ['Three.js', 'WebGL', 'Blender', '数字孪生'],
+      tags: ['Three.js', 'WebGL', 'Blender', '数字孪生', 'AI Coding'],
       links: [
         { label: 'GitHub', url: 'https://github.com/goodnighttt335' },
       ],
@@ -220,45 +221,45 @@ window.SITE = {
     {
       id: 'journey-west',
       title: '《一起去取经》',
-      subtitle: '团结引擎 · 微信小游戏 RPG',
+      subtitle: '团结引擎 · 微信小游戏 2.5D 多人放置 RPG',
       year: '2026',
       dateLabel: '2026.03 — 08',
       category: '商业客户端',
       motif: 'cloud',
       tone: 'ochre',
       image: 'assets/journey-west.jpg',
-      role: '客户端开发',
-      tagline: '微信小游戏 2.5D 放置 RPG，启动包压在 2MB 以内，跑通 Addressables + HybridCLR 双热更新。',
+      role: '核心客户端',
+      tagline: '团结引擎微信小游戏放置 RPG，负责 WASM 分包与 2MB 内 Addressables 资源热更、基于 Widget 层的 UI Router、Actor/Team 系统及多端 CI 构建。',
       description:
-        '服务端算战斗、客户端做演出回放的多人放置 RPG。负责 5 层资源分包、剧情交互流程重构、R3 响应式组队同步和多渠道打包接入。',
+        '面向微信小游戏与 Android 双端发行的 2.5D 多人放置 RPG。主导小游戏冷启动分包裁剪与 CDN 资源热更新、Widget 层 UI Router + LRU 内存回收、Actor 角色抽象与 Team 组队协议同步，以及 GameBuilder + Jenkins 双端自动打包。',
       highlights: [
-        '5 层 Addressables 分包 + 三类 Label 依赖隔离，启动包 <2MB',
-        'HybridCLR + Addressables 跑通多渠道代码和资源双热更新',
-        '重构 InteractStage 支持链式选择、分支与回退',
+        '落地 WASM 代码分包、Brotli 压缩、模块裁剪与 5 层 Addressables 分包（启动包 < 2MB）+ CDN 热更新',
+        '实现基于 Widget 层的 UI 面板 Router（导航栈回退、弹窗互斥、公共 Widget 复用）并结合 UI Panel LRU 回收资源',
+        '抽象 Actor 实体（数据表现分离、组件化与对象池）并完成 Team 组队 Protobuf 协议联调与状态同步',
       ],
-      tags: ['团结引擎', '微信小游戏', 'Addressables', 'HybridCLR'],
+      tags: ['团结引擎', '微信小游戏', 'WASM 分包', 'Widget Router', 'Actor/Team', 'Protobuf'],
       links: [],
     },
     {
       id: 'aifriends',
       title: 'AIFriends',
-      subtitle: 'Unity · 3D AI 语音陪伴',
+      subtitle: 'Unity · 3D 多模态 AI 角色陪伴应用',
       year: '2025—2026',
       dateLabel: '2025.08 — 26.02',
       category: 'AI 与交互',
       motif: 'voice',
       tone: 'sage',
       image: 'assets/aifriends.jpg?v=20261204-11',
-      role: '客户端开发',
-      tagline: '3D AI 角色陪伴应用，打通流式语音对话、随时打断、Audio2Face 口型驱动和 UGC 广场。',
+      role: '核心客户端',
+      tagline: 'Unity 3D AI 角色陪伴应用，负责 WebSocket 大模型流式对话、Chunk 分句 TTS 与 BlendShape 口型驱动、Agent 状态机、3D Actor 换装及双端商业化接入。',
       description:
-        '负责实时语音交互链路、Avatar 增量缓存下载、聊天记录迁移 LiteDB 以及相机直出渲染优化，覆盖 Android 和 iOS TestFlight 发版。',
+        '面向 Android 与 iOS TestFlight 发行的 3D AI 角色陪伴产品。打通 WebSocket 流式文本与分句 TTS 播报、状态机语音打断、记忆上下文与 3D Actor 挂点换装，重构相机直出渲染与 LiteDB 本地存储，并完成双端支付与 Sproto/Jenkins 工具链。',
       highlights: [
-        'CancellationToken + UniTask 支持对话中随时语音打断（Barge-in）',
-        '聊天记录迁移到 LiteDB 表结构，解决旧版串号和查询慢的问题',
-        '改用相机直出替代常驻 RenderTexture，顺带修掉了头发飘带抖动',
+        'WebSocket 大模型流式文本 + Chunk 分块分句 TTS 边收边播 + BlendShape 口型驱动 + Agent 行为状态机打断',
+        '3D Actor 骨骼挂点动态换装，手动重构相机直出替代 RawImage + RT，落地 Avatar LRU 缓存与 LiteDB 索引表',
+        '完成 UGC 广场、邮件、点券/月卡及 Android/iOS 双端原生支付验单，搭建 Sproto 配表与 Loki+Grafana 监控',
       ],
-      tags: ['Unity', 'LLM Streaming', 'Audio2Face', 'LiteDB'],
+      tags: ['Unity', 'LLM Streaming', 'BlendShape', 'Agent 状态机', 'LiteDB', '双端支付'],
       links: [],
     },
     {
@@ -272,14 +273,14 @@ window.SITE = {
       tone: 'sage',
       image: 'assets/zhejiang-ar.jpg?v=20261204-11',
       role: 'Unity 客户端与现场交付',
-      tagline: '落地浙江博物馆之江馆区的 Rokid AR 展项，用空间粒子与浮空书法呈现青绿山水与文物故事。',
+      tagline: '落地浙江博物馆之江馆区的 Rokid AR 展项，负责 Image Tracking + SLAM 空间锚点对齐、Timeline 事件演出编排、眼镜端合批/LOD 优化及暗光反光调优。',
       description:
-        '负责展项动线交互、ShaderGraph 与粒子特效调优、空间识别对齐以及设备端资源与性能控制，在展馆内完成稳定部署与交付。',
+        '面向大型博物馆实景展柜的 Rokid AR 空间计算展项。基于图像识别与 SLAM 锚点实现虚实对齐，用 Timeline + 事件编排良渚玉琮光柱与兰亭山水等互动演出，并在暗光与玻璃反光环境下完成现场调优与稳定交付。',
       highlights: [
-        '落地浙江博物馆之江馆区，结合真实文物展柜呈现 AR 青绿山水与书法特效',
-        '完成分点位 AB 包构建、材质与贴图压缩优化以保证眼镜端流畅运行',
+        '落地 Image Tracking 图像识别 + SLAM 空间锚点对齐，解决展馆暗光与玻璃反光导致的识图波动和漂移',
+        '基于 Timeline + 事件驱动编排空间特效与讲解交互，落地分点位 AB 包卸载、合批与 LOD 性能优化',
       ],
-      tags: ['Unity', 'Rokid AR', 'ShaderGraph', '文旅展馆'],
+      tags: ['Unity', 'Rokid AR', 'Image Tracking', 'SLAM 锚点', 'Timeline', '合批/LOD'],
       links: [
         { label: '飞书作品集', url: 'https://ccnglz14nh7j.feishu.cn/wiki/I7ZewCvTrikOWbkJPuZcTN41n3c' },
       ],
@@ -295,14 +296,14 @@ window.SITE = {
       tone: 'ochre',
       image: 'assets/knight-ar.jpg',
       role: 'Unity 客户端与现场交付',
-      tagline: '落地深圳南山与甘肃场馆的 Rokid AR 展项，实现骑士盔甲 3D 结构拆解与语音/手势交互。',
+      tagline: '多城落地的 Rokid AR 展项，自研分点位 AB 包构建与 Texture2DArray 贴图数组工具，实现骑士盔甲 3D 结构拆解与语音/手势交互。',
       description:
-        '开发分点位 AB 包构建工具与贴图数组序列化动画工具以降低运行时 CPU 占用，调优 PBR 金属盔甲材质与粒子表现，并支持语音与手势识别。',
+        '面向深圳南山与甘肃场馆落地的文物交互 AR 展项。自研分点位 AB 包自动打标与 Texture2DArray 序列动画打包工具以降低眼镜端 CPU 占用，结合 PBR 材质优化、Timeline 事件编排与语音/手势识别完成现场交付。',
       highlights: [
-        '落地深圳南山、甘肃展馆，呈现骑士盔甲结构拆解与历史肖像空间互动',
-        '自研贴图数组打包与分点位资源工具，显著减少运行时 CPU 开销',
+        '自研 AB 分点位构建工具与 Texture2DArray 贴图数组打包工具，替代传统序列帧降低运行时 CPU 开销',
+        '结合 Image Tracking / SLAM 锚点、语音与手势识别呈现骑士盔甲 3D 拆解，完成深圳南山与甘肃场馆交付',
       ],
-      tags: ['Unity', 'Rokid AR', 'PBR 材质', '手势与语音'],
+      tags: ['Unity', 'Rokid AR', 'Texture2DArray', 'AB 工具链', '手势与语音'],
       links: [
         { label: '飞书作品集', url: 'https://ccnglz14nh7j.feishu.cn/wiki/I7ZewCvTrikOWbkJPuZcTN41n3c' },
       ],
@@ -318,14 +319,14 @@ window.SITE = {
       tone: 'slate',
       image: '',
       role: 'Unity 客户端开发',
-      tagline: 'Pico 4 VR 全景直播客户端，已正式上架 Pico 商店，负责大厅、拉流、语音与提审上架。',
+      tagline: 'Pico 4 VR 全景直播商业客户端，独立完成 UGUI + MVC 架构、AVProVideo 全景拉流、Agora 实时语音及 Pico 应用商店提审上架。',
       description:
-        '用 UGUI + MVC 搭了登录、直播大厅和个人资料面板，接入 AVProVideo 全景视频拉流、Agora 实时语音和 Pico 支付，用图集和对象池做了 VR 端优化。',
+        '面向 Pico 4 的商业 VR 全景直播客户端。独立搭建登录、直播大厅与个人中心模块，集成全景视频拉流、实时语音聊天、Pico 支付与内容安全审核，结合 SpriteAtlas 图集、对象池与自定义 ShaderGraph 优化头显端渲染。',
       highlights: [
-        '独立走完 Pico 应用商店审核并正式上架',
-        '通过 SpriteAtlas 图集、对象池与自定义 Shader 降低 DrawCall',
+        '独立完成客户端开发与 Pico 应用商店审核上架',
+        '结合 Profiler 热点排查，通过 SpriteAtlas 图集、对象池与自定义 Shader 压低 VR 端 DrawCall',
       ],
-      tags: ['Unity', 'Pico VR', 'AVProVideo', 'MVC'],
+      tags: ['Unity', 'Pico VR', 'AVProVideo', 'MVC', '商店上架'],
       links: [
         { label: 'Pico 商店', url: 'https://store.picoxr.com/cn/detail/1/7450340155757903907' },
       ],
@@ -335,9 +336,9 @@ window.SITE = {
   // ── 关于页数据（#/about） ──
   about: {
     paragraphs: [
-      '我是张景润，网名良夜，英文名 Kent。2024 年本科毕业于江南大学数字媒体技术专业，现在在上海做游戏客户端开发。',
-      '这两年先后用过 Unity、团结引擎和 Godot 4，做过线下 VR 大空间、AR 博物馆展项、AI 语音应用，也做过商业游戏。写代码时既喜欢查 Profiler、抠性能，也关心做出来的东西好不好用、玩家实际体验怎么样。',
-      '平时工作之外主要是看书、拍照和玩游戏，偶尔也写点东西。读历史、小说和人文社科多一些，偶尔也会把日常做 3D 或写代码的过程整理成图文和视频发在网上。',
+      '我是张景润，网名良夜，英文名 Kent。2024 年本科毕业于江南大学数字媒体技术专业，现在在上海做游戏客户端与 AI 应用开发。',
+      '这两年先后用过 Unity、团结引擎和 Godot 4，做过商业游戏主程、微信小游戏、3D AI 语音陪伴应用，也跑过多座城市的博物馆 AR 展项交付。写代码时既喜欢研究引擎底层、工具链和性能优化，也关心做出来的东西好不好用、体验顺不顺手。',
+      '工作之外主要是看书、拍照和玩游戏，偶尔也写点东西。读历史、小说和人文社科多一些，有时也会把日常做 3D 或写代码的过程整理成图文和视频发在网上。',
     ],
     principles: [
       { title: '先把东西做出来', text: '比起一直停留在构想里，更习惯先做一个能跑起来的版本，再根据真实反馈慢慢改。' },
@@ -395,10 +396,10 @@ window.LIFE = {
       span: '2024.07 — 2025.08',
       tone: 'ochre',
       more: '#/works',
-      blurb: '做 Unity VR / AR 客户端开发、Photon 多人同步、XLua 热更新，也跟着跑了几座城市的线下交付。',
+      blurb: '做 Unity VR / AR 客户端开发、Image Tracking + SLAM 空间锚点、AB 分点位与贴图数组工具链及多城线下交付。',
       leaves: [
         { title: '《龙眼直播》上架 Pico 商店', year: '2024 — 2025', text: '独立完成 VR 全景直播客户端开发、支付接入和商店审核上架。' },
-        { title: '《浙江一万年》与《欧洲骑士展》落地', year: '2025', text: '先后在浙江博物馆之江馆区、深圳南山和甘肃完成 AR 展项部署交付。' },
+        { title: '《浙江一万年》与《欧洲骑士展》落地', year: '2025', text: '先后在浙江博物馆之江馆区、深圳南山和甘肃完成 Rokid AR 展项部署与暗光反光调优。' },
       ],
     },
     {
@@ -409,24 +410,24 @@ window.LIFE = {
       span: '2025.08 — 今',
       tone: 'terracotta',
       more: '#/resume',
-      blurb: '先后用 Unity、团结引擎和 Godot 4 做商业客户端，主要啃性能优化、双热更新和 AI 语音交互。',
+      blurb: '先后用 Unity、团结引擎和 Godot 4 做商业客户端与主程，覆盖多端架构、底层性能优化、工具链与大模型流式交互。',
       leaves: [
-        { title: 'AIFriends 3D 语音陪伴', year: '2025.08 — 2026.02', text: '做实时语音对话、打断、口型驱动和 UGC 角色广场，并把聊天记录迁到了 LiteDB。' },
-        { title: '《一起去取经》微信小游戏', year: '2026.03 — 2026.08', text: '把启动包压到 2MB 以内，跑通 5 层 Addressables 分包和 HybridCLR 双热更新。' },
-        { title: '《外婆的手账本》上线试玩', year: '2026.06 — 今', text: '负责 Godot 4 移动端性能排查、GPU 画质分级和 Stage 粒度存档，已在 TapTap 试玩。' },
+        { title: 'AIFriends 3D 语音陪伴', year: '2025.08 — 2026.02', text: '打通 WebSocket 流式文本与分句 TTS、Agent 状态机打断、3D Actor 换装、LiteDB 存储及双端支付。' },
+        { title: '《一起去取经》微信小游戏', year: '2026.03 — 2026.08', text: '落地 WASM 分包与 2MB 内 Addressables 资源热更、Widget 层 UI Router + LRU 及 Actor/Team 系统。' },
+        { title: '《外婆的手账本》客户端主程', year: '2026.06 — 今', text: '搭建 Level-Stage-Interaction 框架与 SDD 开发流，落地 Vulkan/GL 降级、硬件解码插件与分帧 Shader 预热。' },
       ],
     },
   ],
 
   vines: [
-    { label: '写游戏', title: '游戏客户端开发', text: '从 Unity 到团结引擎再到 Godot 4，一直在打磨客户端架构、性能与交互体验。', more: '#/works' },
-    { label: '折腾 3D', title: 'XR、WebGL 与 Blender', text: '除了游戏引擎，也喜欢用 Three.js 和 Blender 做些微缩和工业场景。', more: '#/works' },
+    { label: '写游戏', title: '多引擎游戏客户端开发', text: '从 Unity 到团结引擎再到 Godot 4，持续打磨客户端架构、工具链与底层性能。', more: '#/works' },
+    { label: '折腾 3D', title: 'XR、WebGL 与 Blender', text: '除了游戏引擎，也喜欢用 Three.js 和 Blender 做微观世界和工业数字孪生场景。', more: '#/works' },
     { label: '看书拍照', title: '阅读、写作与摄影', text: '长期看书、偶尔拍照和写东西，算是写代码之外的另一种记录方式。', more: '#/about' },
   ],
 
   marks: [
     { vine: '看书拍照', date: '2020-01-15', title: '《天空之城》发表在《科幻世界》', text: '高中写的一篇短篇科幻，刊发在《科幻世界》2020 年第 1 期。' },
     { vine: '写游戏', date: '2025-01-20', title: '《龙眼直播》正式上架 Pico 商店', text: '独立完成客户端核心模块与商店审核上架。' },
-    { vine: '折腾 3D', date: '2026-09-10', title: '开始做 MicroWorld 3D 场景', text: '业余做了 10+ 个 Three.js / Blender 实时交互场景，还意外接到了几个询单。' },
+    { vine: '折腾 3D', date: '2026-09-10', title: '开始做 MicroWorld 3D 场景', text: '业余做了 10+ 个 Three.js / Blender 实时交互场景，还接到了几个真实的工业询单。' },
   ],
 };

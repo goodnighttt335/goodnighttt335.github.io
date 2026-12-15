@@ -33,6 +33,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      overscroll-behavior: none;
       background: var(--bg-void);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -687,7 +688,7 @@
       }
       .viewport {
         height: auto;
-        min-height: 100dvh;
+        min-height: 100svh;
         padding: 12px 18px max(26px, env(safe-area-inset-bottom));
         grid-template-rows: auto auto auto;
         gap: 14px;
@@ -728,8 +729,8 @@
         grid-column: 1 / -1;
         order: -1;
         justify-self: center;
-        width: min(330px, 84vw);
-        height: min(330px, 84vw);
+        width: min(300px, 76vw);
+        height: min(300px, 76vw);
         margin: 2px 0 4px;
       }
       .orb-big-num {
@@ -1254,11 +1255,18 @@
       const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: false })
               || canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
 
+      let lastOrbW = 0;
+      let lastOrbH = 0;
       function resize() {
         const rect = canvas.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.max(2, Math.floor(rect.width * dpr));
-        canvas.height = Math.max(2, Math.floor(rect.height * dpr));
+        const w = Math.max(2, Math.floor(rect.width * dpr));
+        const h = Math.max(2, Math.floor(rect.height * dpr));
+        if (w === lastOrbW && h === lastOrbH) return;
+        lastOrbW = w;
+        lastOrbH = h;
+        canvas.width = w;
+        canvas.height = h;
         if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
       }
       window.addEventListener('resize', resize);
@@ -1527,18 +1535,26 @@
         phase: Math.random() * Math.PI * 2
       }));
 
+      let ambW = 0;
+      let ambH = 0;
       function resize() {
+        const nextW = window.innerWidth;
+        const nextH = window.innerHeight;
+        // 手机端地址栏伸缩仅轻微改变高度时不重建画布，防止闪烁抖动
+        if (nextW === ambW && Math.abs(nextH - ambH) < 140) return;
+        ambW = nextW;
+        ambH = nextH;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = window.innerWidth * dpr;
-        canvas.height = window.innerHeight * dpr;
+        canvas.width = nextW * dpr;
+        canvas.height = nextH * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       window.addEventListener('resize', resize);
       resize();
 
       return function drawAmbient(timeSec, energy) {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
+        const w = ambW || window.innerWidth;
+        const h = ambH || window.innerHeight;
         ctx.clearRect(0, 0, w, h);
 
         // 左侧柔和翡翠极光雾
@@ -1649,25 +1665,31 @@
     }
 
     const PRESET_STOPS = [1, 10, 50, 100, 500];
+    let cachedRightEdges = null;
+    let cachedPresetBtns = null;
+    let cachedFillEl = null;
 
-    function updatePresetDockFill(kwh) {
+    function measurePresetEdges() {
       const dock = document.getElementById('presetDock');
-      const fillEl = document.getElementById('presetFill');
-      const btns = Array.from(dock.querySelectorAll('.preset-pill'));
-      if (!btns.length) return;
-
+      cachedFillEl = document.getElementById('presetFill');
+      cachedPresetBtns = Array.from(dock.querySelectorAll('.preset-pill'));
       const dockRect = dock.getBoundingClientRect();
-      if (!dockRect.width) return;
-
-      // 以每个档位按钮的右边缘作为该档位充满时的位置，保证文字完全落在柔和光晕内
-      const rightEdges = btns.map(b => {
+      if (!dockRect.width || !cachedPresetBtns.length) return;
+      cachedRightEdges = cachedPresetBtns.map(b => {
         const r = b.getBoundingClientRect();
         return ((r.right - dockRect.left) / dockRect.width) * 100;
       });
+    }
+
+    window.addEventListener('resize', () => { cachedRightEdges = null; });
+
+    function updatePresetDockFill(kwh) {
+      if (!cachedRightEdges) measurePresetEdges();
+      if (!cachedRightEdges || !cachedFillEl) return;
 
       let widthPct = 0;
       if (kwh <= PRESET_STOPS[0]) {
-        widthPct = (kwh / PRESET_STOPS[0]) * rightEdges[0];
+        widthPct = (kwh / PRESET_STOPS[0]) * cachedRightEdges[0];
       } else if (kwh >= PRESET_STOPS[PRESET_STOPS.length - 1]) {
         widthPct = 100;
       } else {
@@ -1676,16 +1698,16 @@
           const hi = PRESET_STOPS[i + 1];
           if (kwh >= lo && kwh <= hi) {
             const t = (kwh - lo) / (hi - lo);
-            widthPct = rightEdges[i] + t * (rightEdges[i + 1] - rightEdges[i]);
+            widthPct = cachedRightEdges[i] + t * (cachedRightEdges[i + 1] - cachedRightEdges[i]);
             break;
           }
         }
       }
 
       // 扣掉左右 3px 内边距，避免溢出胶囊圆角
-      fillEl.style.width = `calc(${Math.max(0, Math.min(100, widthPct)).toFixed(2)}% - 6px)`;
+      cachedFillEl.style.width = `calc(${Math.max(0, Math.min(100, widthPct)).toFixed(2)}% - 6px)`;
 
-      btns.forEach((btn, idx) => {
+      cachedPresetBtns.forEach((btn, idx) => {
         const val = PRESET_STOPS[idx];
         const isExact = Math.abs(kwh - val) < Math.max(0.3, val * 0.035);
         btn.classList.toggle('active', isExact);
@@ -1761,6 +1783,11 @@
       };
       dial.addEventListener('pointerup', endDrag);
       dial.addEventListener('pointercancel', endDrag);
+
+      // iOS Safari / 微信浏览器强制阻止在表盘上滑动触发页面滚动与橡皮筋抖动
+      dial.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+      }, { passive: false });
 
       window.addEventListener('wheel', (e) => {
         if (document.getElementById('configDrawer').classList.contains('open')) return;

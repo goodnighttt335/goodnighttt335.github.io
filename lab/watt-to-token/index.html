@@ -78,6 +78,7 @@
       font-weight: 500;
       letter-spacing: 0.18em;
       color: rgba(241, 245, 249, 0.88);
+      white-space: nowrap;
     }
 
     .brand-en {
@@ -85,12 +86,14 @@
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--text-dim);
+      white-space: nowrap;
     }
 
     .top-actions {
       display: flex;
       align-items: center;
       gap: 18px;
+      flex-shrink: 0;
     }
 
     .seg-toggle {
@@ -102,6 +105,7 @@
       background: rgba(255, 255, 255, 0.035);
       border: 1px solid rgba(255, 255, 255, 0.07);
       backdrop-filter: blur(12px);
+      flex-shrink: 0;
     }
 
     .seg-btn {
@@ -113,6 +117,7 @@
       padding: 5px 14px;
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.25s ease;
     }
 
@@ -131,6 +136,7 @@
       cursor: pointer;
       text-decoration: none;
       padding: 6px 4px;
+      white-space: nowrap;
       transition: color 0.2s ease;
       display: inline-flex;
       align-items: center;
@@ -671,34 +677,159 @@
       cursor: pointer;
     }
 
-    /* 竖屏触控屏自适应 */
+    /* 手机与竖屏触控屏精细自适应 */
     @media (max-width: 1020px) {
+      html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
       .viewport {
-        padding: 14px 20px;
-        grid-template-rows: auto 1fr auto;
+        height: auto;
+        min-height: 100dvh;
+        padding: 12px 18px max(26px, env(safe-area-inset-bottom));
+        grid-template-rows: auto auto auto;
+        gap: 14px;
       }
+      .hud-top {
+        height: 44px;
+        gap: 8px;
+      }
+      .brand-cn {
+        font-size: 14px;
+        letter-spacing: 0.1em;
+      }
+      .brand-en {
+        display: none;
+      }
+      .top-actions {
+        gap: 10px;
+      }
+      .seg-btn {
+        font-size: 11px;
+        padding: 4px 10px;
+        letter-spacing: 0.04em;
+      }
+      .ghost-link {
+        font-size: 11px;
+        letter-spacing: 0.04em;
+      }
+
+      /* 主舞台：仪表盘置顶居中 + 下方精致双列对称遥测 */
       .stage {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        gap: 18px;
-      }
-      .telemetry-col.left, .telemetry-col.right {
-        align-items: center;
-        text-align: center;
-        padding: 0;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 24px;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+        align-items: start;
+        justify-items: stretch;
+        gap: 18px 14px;
       }
       .centerpiece {
-        width: min(360px, 78vw);
-        height: min(360px, 78vw);
+        grid-column: 1 / -1;
         order: -1;
+        justify-self: center;
+        width: min(330px, 84vw);
+        height: min(330px, 84vw);
+        margin: 2px 0 4px;
       }
-      .hud-bottom {
+      .orb-big-num {
+        font-size: clamp(50px, 14vw, 68px);
+      }
+      .orb-poetic-sub {
+        font-size: 13px;
+        margin-top: 3px;
+      }
+      .orb-token-echo {
+        font-size: 11px;
+      }
+
+      /* 左右数据转为对称双列卡片式极简排版 */
+      .telemetry-col.left,
+      .telemetry-col.right {
+        align-items: stretch;
+        text-align: left;
+        padding: 14px 12px;
+        gap: 12px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .left .metric-eyebrow {
+        justify-content: flex-start;
+        flex-direction: row-reverse;
+      }
+      .metric-block {
+        max-width: none;
+        gap: 4px;
+      }
+      .metric-eyebrow {
+        font-size: 9px;
+        letter-spacing: 0.12em;
+      }
+      .metric-hero {
+        font-size: clamp(24px, 6.8vw, 32px);
+      }
+      .metric-sub {
+        font-size: 11px;
+        line-height: 1.4;
+      }
+      .hairline {
+        width: 100%;
+        opacity: 0.65;
+      }
+      .compare-list {
+        width: 100%;
+        gap: 8px;
+      }
+      .compare-row {
+        font-size: 11px;
+        gap: 6px;
+      }
+      .compare-tag {
+        font-size: 10px;
+        letter-spacing: 0.02em;
+      }
+      .compare-num {
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .luminance-meter {
+        width: 100%;
+        gap: 8px;
+      }
+      .luminance-head {
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .crystal-bars {
+        gap: 2px;
+        height: 16px;
+      }
+      .luminance-meter .compare-row {
         flex-direction: column;
-        gap: 10px;
+        gap: 3px;
+        align-items: flex-start;
+      }
+
+      /* 底部档位胶囊独立一行居中，绝不重叠 */
+      .hud-bottom {
+        justify-content: center;
+        padding-top: 6px;
+      }
+      .preset-dock {
+        width: 100%;
+        max-width: 360px;
+        justify-content: space-between;
+        padding: 4px;
+        gap: 0;
+      }
+      .preset-pill {
+        flex: 1;
+        padding: 7px 4px;
+        font-size: 11px;
+        text-align: center;
       }
       .gesture-tip, .hw-badge {
         display: none;

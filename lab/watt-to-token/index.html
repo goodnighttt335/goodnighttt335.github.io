@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>电算转换仪 · Watt-to-Token 沉浸式交互装置</title>
+  <style>
+    :root {
+      --bg-void: #030508;
+      --text-main: #f8fafc;
+      --text-soft: rgba(226, 232, 240, 0.72);
+      --text-dim: rgba(148, 163, 184, 0.48);
+
+      --green-core: #10b981;
+      --green-light: #6ee7b7;
+      --blue-core: #38bdf8;
+      --blue-deep: #2563eb;
+      --blue-light: #bae6fd;
+
+      /* 由 JS 每帧实时更新 0.0 ~ 1.0 */
+      --energy: 0.12;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-void);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 全屏沉浸式氛围星尘与极光背景层 */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* 主容器：极简留白，突出居中唯一主角 */
+    .viewport {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-rows: 64px 1fr 68px;
+      padding: 12px 44px 18px;
+    }
+
+    /* ========== 顶部极简导航 ========== */
+    .hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .brand-cn {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      color: rgba(241, 245, 249, 0.88);
+    }
+
+    .brand-en {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .seg-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(12px);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .seg-btn.active {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.10);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.18);
+    }
+
+    .ghost-link {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 6px 4px;
+      transition: color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ghost-link:hover {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* ========== 中央沉浸舞台：左数据流 + 居中唯一仪表盘 + 右数据流 ========== */
+    .stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: clamp(20px, 3.5vw, 64px);
+      min-height: 0;
+    }
+
+    /* 左右悬浮数据组（去框化、发丝线、高定杂志级字距与层级） */
+    .telemetry-col {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      z-index: 2;
+    }
+
+    .telemetry-col.left {
+      align-items: flex-end;
+      text-align: right;
+      padding-right: 8px;
+    }
+
+    .telemetry-col.right {
+      align-items: flex-start;
+      text-align: left;
+      padding-left: 8px;
+    }
+
+    .metric-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 300px;
+    }
+
+    .metric-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .left .metric-eyebrow {
+      justify-content: flex-end;
+    }
+
+    .dot-indicator {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .dot-green {
+      background: var(--green-light);
+      box-shadow: 0 0 12px var(--green-core), 0 0 24px var(--green-core);
+    }
+
+    .dot-blue {
+      background: var(--blue-light);
+      box-shadow: 0 0 12px var(--blue-core), 0 0 24px var(--blue-core);
+    }
+
+    .metric-hero {
+      font-size: clamp(32px, 3.3vw, 52px);
+      font-weight: 200;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    .metric-hero.green-tint {
+      text-shadow: 0 0 calc(16px + var(--energy) * 28px) rgba(16, 185, 129, calc(0.2 + var(--energy) * 0.45));
+    }
+
+    .metric-hero.blue-tint {
+      background: linear-gradient(180deg, #ffffff 20%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 calc(12px + var(--energy) * 30px) rgba(56, 189, 248, calc(0.22 + var(--energy) * 0.6)));
+    }
+
+    .metric-sub {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-soft);
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hairline {
+      width: 140px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+    }
+
+    .left .hairline {
+      background: linear-gradient(270deg, rgba(16, 185, 129, 0.42), rgba(255, 255, 255, 0.06) 65%, transparent);
+    }
+
+    .right .hairline {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.48), rgba(255, 255, 255, 0.06) 65%, transparent);
+    }
+
+    /* 中美电价极简双行对比 */
+    .compare-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 240px;
+    }
+
+    .compare-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-dim);
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .compare-row.active {
+      color: rgba(248, 250, 252, 0.94);
+    }
+
+    .compare-tag {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+
+    .compare-num {
+      font-size: 15px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 右侧光晶体能量条（随电量亮度暴增） */
+    .luminance-meter {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 248px;
+    }
+
+    .luminance-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .crystal-bars {
+      display: grid;
+      grid-template-columns: repeat(24, 1fr);
+      gap: 4px;
+      height: 22px;
+      align-items: end;
+    }
+
+    .crystal-bar {
+      height: 100%;
+      border-radius: 2px;
+      background: rgba(148, 163, 184, 0.10);
+      transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.2s ease;
+    }
+
+    .crystal-bar.lit {
+      background: linear-gradient(180deg, #e0f2fe 0%, #38bdf8 45%, #2563eb 100%);
+      box-shadow:
+        0 0 calc(6px + var(--energy) * 14px) rgba(56, 189, 248, calc(0.35 + var(--energy) * 0.65)),
+        0 0 calc(2px + var(--energy) * 6px) rgba(224, 242, 254, calc(0.3 + var(--energy) * 0.6));
+    }
+
+    /* ========== 居中唯一主角：超大光学玻璃流体仪表盘 ========== */
+    .centerpiece {
+      position: relative;
+      width: min(560px, 66vh, 48vw);
+      height: min(560px, 66vh, 48vw);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      cursor: grab;
+      z-index: 3;
+    }
+
+    .centerpiece:active {
+      cursor: grabbing;
+    }
+
+    /* 悬浮玻璃球底部漫反射焦散光斑 */
+    .orb-floor-glow {
+      position: absolute;
+      width: 84%;
+      height: 84%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 38% 78%, rgba(16, 185, 129, calc(0.32 + var(--energy) * 0.42)), transparent 58%),
+        radial-gradient(circle at 64% 76%, rgba(56, 189, 248, calc(0.24 + var(--energy) * 0.56)), transparent 60%);
+      filter: blur(42px);
+      transform: translateY(10%) scale(calc(0.92 + var(--energy) * 0.18));
+      opacity: calc(0.45 + var(--energy) * 0.55);
+      pointer-events: none;
+      transition: transform 0.18s ease-out;
+    }
+
+    /* 外圈精密刻度仪 SVG */
+    .dial-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    /* 玻璃球实体外壳 */
+    .orb-vessel {
+      position: relative;
+      width: 66%;
+      height: 66%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #04070c;
+      /* 真实多层光学玻璃边缘阴影与环境光折射 */
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        inset 0 2px 18px rgba(255, 255, 255, 0.22),
+        inset 0 -24px 48px rgba(16, 185, 129, calc(0.14 + var(--energy) * 0.24)),
+        inset 0 -10px 30px rgba(56, 189, 248, calc(0.14 + var(--energy) * 0.34)),
+        0 28px 80px rgba(0, 0, 0, 0.85),
+        0 0 calc(24px + var(--energy) * 60px) rgba(34, 211, 238, calc(0.12 + var(--energy) * 0.36));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    /* WebGL2 流体光学渲染画布 */
+    #orbFluidCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    /* 顶层玻璃穹顶镜面高光与色散环 */
+    .glass-specular {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 64% 34% at 50% 10%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 55%, transparent 100%),
+        radial-gradient(circle at 50% 50%, transparent 64%, rgba(167, 243, 208, 0.08) 88%, rgba(186, 230, 253, 0.22) 97%, rgba(255, 255, 255, 0.34) 100%);
+    }
+
+    /* 球体中央主数字读数（致敬参考图1极简大气感） */
+    .orb-typography {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 18px;
+      transform: translateY(-4%);
+    }
+
+    .orb-kicker {
+      font-size: 10px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(226, 232, 240, 0.52);
+    }
+
+    .orb-big-num {
+      font-size: clamp(64px, 7.6vw, 108px);
+      font-weight: 200;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      text-shadow:
+        0 6px 28px rgba(0, 0, 0, 0.72),
+        0 0 24px rgba(255, 255, 255, calc(0.12 + var(--energy) * 0.22));
+    }
+
+    .orb-poetic-sub {
+      margin-top: 6px;
+      font-family: Georgia, "Times New Roman", "Songti SC", "STSong", serif;
+      font-style: italic;
+      font-size: clamp(14px, 1.35vw, 19px);
+      letter-spacing: 0.06em;
+      color: rgba(240, 253, 250, 0.92);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+    }
+
+    .orb-token-echo {
+      margin-top: 4px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: rgba(186, 230, 253, 0.88);
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    /* 底部极简控制条 */
+    .hud-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .gesture-tip {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 极简玻璃胶囊档位栏（柔和渐变充能过渡，无生硬竖线） */
+    .preset-dock {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+
+    /* 柔和羽化渐变充能层：边缘自然柔化过渡，绝无生硬切线 */
+    .preset-fill {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      bottom: 3px;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        rgba(16, 185, 129, 0.28) 0%,
+        rgba(34, 211, 238, 0.26) 68%,
+        rgba(56, 189, 248, 0.22) 86%,
+        rgba(56, 189, 248, 0.0) 100%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .preset-pill {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
+      padding: 6px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.22s ease, text-shadow 0.22s ease;
+    }
+
+    .preset-pill:hover {
+      color: #ffffff;
+    }
+
+    .preset-pill.passed {
+      color: rgba(226, 232, 240, 0.84);
+    }
+
+    .preset-pill.active {
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(186, 230, 253, 0.85);
+    }
+
+    .hw-badge {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hw-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green-core);
+      box-shadow: 0 0 10px var(--green-core);
+    }
+
+    /* ========== 公式参数抽屉（保持隐藏，不干扰沉浸画面） ========== */
+    .drawer-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 4, 8, 0.6);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 30;
+    }
+
+    .drawer-mask.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(380px, 92vw);
+      height: 100%;
+      background: rgba(9, 13, 22, 0.96);
+      border-left: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 31;
+      overflow-y: auto;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-title {
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      font-weight: 500;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--text-soft);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field input {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--blue-core);
+    }
+
+    .drawer-foot {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+      padding-top: 12px;
+    }
+
+    .btn-apply {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      background: linear-gradient(135deg, var(--green-core), var(--blue-deep));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-sub {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* 竖屏触控屏自适应 */
+    @media (max-width: 1020px) {
+      .viewport {
+        padding: 14px 20px;
+        grid-template-rows: auto 1fr auto;
+      }
+      .stage {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 18px;
+      }
+      .telemetry-col.left, .telemetry-col.right {
+        align-items: center;
+        text-align: center;
+        padding: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 24px;
+      }
+      .centerpiece {
+        width: min(360px, 78vw);
+        height: min(360px, 78vw);
+        order: -1;
+      }
+      .hud-bottom {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .gesture-tip, .hw-badge {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 全屏沉浸氛围星云画布 -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <div class="viewport">
+    <!-- 顶部极简栏 -->
+    <header class="hud-top">
+      <div class="brand">
+        <span class="brand-cn">电算转换仪</span>
+        <span class="brand-en">Watt → Token</span>
+      </div>
+
+      <div class="top-actions">
+        <div class="seg-toggle" role="tablist" aria-label="货币单位切换">
+          <button class="seg-btn active" data-currency="CNY" type="button">CNY ¥</button>
+          <button class="seg-btn" data-currency="USD" type="button">USD $</button>
+        </div>
+        <button class="ghost-link" id="openConfigBtn" type="button">公式配置</button>
+      </div>
+    </header>
+
+    <!-- 核心沉浸舞台 -->
+    <main class="stage">
+      <!-- 左侧：绿电成本与中美基准（无框极简排版） -->
+      <aside class="telemetry-col left">
+        <div class="metric-block">
+          <div class="metric-eyebrow">
+            <span>GREEN ELECTRICITY</span>
+            <span class="dot-indicator dot-green"></span>
+          </div>
+          <div class="metric-hero green-tint" id="primaryCostHero">¥ 0.54</div>
+          <div class="metric-sub" id="secondaryCostSub">中国基准电费 · 折合 $0.07</div>
+        </div>
+
+        <div class="hairline"></div>
+
+        <div class="compare-list">
+          <div class="compare-row active" id="cnCompareRow">
+            <span class="compare-tag">中国基准 · <span id="cnRateMini">0.54元/度</span></span>
+            <span class="compare-num" id="cnTotalMini">¥ 0.54</span>
+          </div>
+          <div class="compare-row" id="usCompareRow">
+            <span class="compare-tag">美国基准 · <span id="usRateMini">1.20元/度</span></span>
+            <span class="compare-num" id="usTotalMini">$ 0.17</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 居中唯一主角：光学玻璃流体仪表盘 -->
+      <section class="centerpiece" id="orbDial" aria-label="电量旋转仪表盘">
+        <div class="orb-floor-glow"></div>
+
+        <!-- 精密激光刻度仪 SVG -->
+        <svg class="dial-svg" viewBox="0 0 500 500" id="dialSvg">
+          <defs>
+            <linearGradient id="energyArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#059669" />
+              <stop offset="42%" stop-color="#10b981" />
+              <stop offset="72%" stop-color="#22d3ee" />
+              <stop offset="100%" stop-color="#60a5fa" />
+            </linearGradient>
+            <filter id="arcGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="5" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- 极细内参考环 -->
+          <circle cx="250" cy="250" r="196" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1" />
+          <!-- 动态 120 格激光刻度 -->
+          <g id="dialTicks"></g>
+          <!-- 270° 进度弧 -->
+          <path id="dialTrackBg" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2.5" stroke-linecap="round" />
+          <path id="dialTrackActive" fill="none" stroke="url(#energyArcGrad)" stroke-width="3.5" stroke-linecap="round" filter="url(#arcGlow)" />
+          <!-- 旋转游标能量核心 -->
+          <g id="dialKnob" filter="url(#arcGlow)">
+            <circle r="15" fill="rgba(56, 189, 248, 0.18)" />
+            <circle r="8" fill="rgba(16, 185, 129, 0.36)" />
+            <circle r="4.5" fill="#ffffff" />
+          </g>
+          <!-- 极简起止刻度标记 -->
+          <text x="116" y="408" fill="rgba(148,163,184,0.45)" font-size="11" letter-spacing="1.5" text-anchor="middle">0.1 kWh</text>
+          <text x="384" y="408" fill="rgba(148,163,184,0.45)" font-size="11" letter-spacing="1.5" text-anchor="middle">500 kWh</text>
+        </svg>
+
+        <!-- 玻璃球实体容器 + WebGL2 光学流体着色器 -->
+        <div class="orb-vessel">
+          <canvas id="orbFluidCanvas"></canvas>
+          <div class="glass-specular"></div>
+          <div class="orb-typography">
+            <div class="orb-kicker">ENERGY IN FLOW</div>
+            <div class="orb-big-num" id="kwhBigNum">1.0</div>
+            <div class="orb-poetic-sub">kWh · 度电注入</div>
+            <div class="orb-token-echo" id="orbTokenEcho">→ 100万+ Tokens</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右侧：蓝色算力产出与能量晶体亮度条 -->
+      <aside class="telemetry-col right">
+        <div class="metric-block">
+          <div class="metric-eyebrow">
+            <span class="dot-indicator dot-blue"></span>
+            <span>AI COMPUTE OUTPUT</span>
+          </div>
+          <div class="metric-hero blue-tint" id="tokenHero">100万+</div>
+          <div class="metric-sub" id="tokenExactText">1,000,000 Tokens 算力额度</div>
+        </div>
+
+        <div class="hairline"></div>
+
+        <div class="luminance-meter">
+          <div class="luminance-head">
+            <span>算力价值与能级</span>
+            <span id="tokenValueHero" style="color:#bae6fd;font-size:13px;letter-spacing:0.02em;">¥ 10 ~ 35</span>
+          </div>
+          <div class="crystal-bars" id="crystalBars"></div>
+          <div class="compare-row active" style="font-size:12px;">
+            <span id="cnValMini">国内 ¥10 ~ 35</span>
+            <span id="usValMini" style="color:var(--text-dim);">海外 $20 ~ 25</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- 底部极简悬浮档位 -->
+    <footer class="hud-bottom">
+      <div class="gesture-tip">
+        <span>旋转滑动表盘 · 滚轮 / 方向键微调</span>
+      </div>
+
+      <div class="preset-dock" id="presetDock" role="group" aria-label="快捷电量档位">
+        <div class="preset-fill" id="presetFill"></div>
+        <button class="preset-pill active" data-kwh="1" type="button">1 度</button>
+        <button class="preset-pill" data-kwh="10" type="button">10 度</button>
+        <button class="preset-pill" data-kwh="50" type="button">50 度</button>
+        <button class="preset-pill" data-kwh="100" type="button">100 度</button>
+        <button class="preset-pill" data-kwh="500" type="button">500 度</button>
+      </div>
+
+      <div class="hw-badge" title="已预留 window.EnergyInputBus，支持后续接入实体旋钮">
+        <span class="hw-pulse"></span>
+        <span>TOUCH &amp; DIAL READY</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 隐藏式公式参数抽屉 -->
+  <div class="drawer-mask" id="drawerMask"></div>
+  <aside class="drawer" id="configDrawer">
+    <div class="drawer-head">
+      <span class="drawer-title">换算公式参数配置</span>
+      <button class="btn-sub" id="closeConfigBtn" type="button" style="padding:5px 10px;">关闭</button>
+    </div>
+
+    <div class="field">
+      <label for="cfgTokensPerKwh">每 1 度电产出 Token 数量（个）</label>
+      <input id="cfgTokensPerKwh" type="number" step="100000" min="1000" />
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="cfgCnPrice">中国电价 (元/度)</label>
+        <input id="cfgCnPrice" type="number" step="0.01" min="0.01" />
+      </div>
+      <div class="field">
+        <label for="cfgUsPrice">美国电价 (元/度)</label>
+        <input id="cfgUsPrice" type="number" step="0.01" min="0.01" />
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="cfgCnValMin">国内价值下限 (元/度)</label>
+        <input id="cfgCnValMin" type="number" step="1" min="0" />
+      </div>
+      <div class="field">
+        <label for="cfgCnValMax">国内价值上限 (元/度)</label>
+        <input id="cfgCnValMax" type="number" step="1" min="0" />
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="cfgUsValMin">海外价值下限 (美元/度)</label>
+        <input id="cfgUsValMin" type="number" step="1" min="0" />
+      </div>
+      <div class="field">
+        <label for="cfgUsValMax">海外价值上限 (美元/度)</label>
+        <input id="cfgUsValMax" type="number" step="1" min="0" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="cfgExchangeRate">参考汇率 (1 USD = ? CNY)</label>
+      <input id="cfgExchangeRate" type="number" step="0.05" min="1" />
+    </div>
+
+    <div class="drawer-foot">
+      <button class="btn-sub" id="resetConfigBtn" type="button">恢复默认</button>
+      <button class="btn-apply" id="applyConfigBtn" type="button">应用公式</button>
+    </div>
+  </aside>
+
+  <script>
+    /**
+     * ============================================================
+     * 1. 可配置换算公式模块
+     * ============================================================
+     */
+    const DEFAULT_CONFIG = {
+      tokensPerKwh: 1000000,
+      cnPriceCny: 0.54,
+      usPriceCny: 1.20,
+      cnTokenValueMin: 10,
+      cnTokenValueMax: 35,
+      usTokenValueMin: 20,
+      usTokenValueMax: 25,
+      exchangeRate: 7.25
+    };
+    const CONVERSION_CONFIG = { ...DEFAULT_CONFIG };
+
+    function computeMetrics(kwh) {
+      const c = CONVERSION_CONFIG;
+      const cnCostCny = kwh * c.cnPriceCny;
+      const usCostCny = kwh * c.usPriceCny;
+      return {
+        kwh,
+        tokens: kwh * c.tokensPerKwh,
+        cnCostCny,
+        cnCostUsd: cnCostCny / c.exchangeRate,
+        usCostCny,
+        usCostUsd: usCostCny / c.exchangeRate,
+        cnValMin: kwh * c.cnTokenValueMin,
+        cnValMax: kwh * c.cnTokenValueMax,
+        usValMin: kwh * c.usTokenValueMin,
+        usValMax: kwh * c.usTokenValueMax
+      };
+    }
+
+    // 非线性分段刻度：[0, 1] <-> [0.1, 500] kWh
+    function progressToKwh(p) {
+      const t = Math.max(0, Math.min(1, p));
+      if (t <= 0.30) return 0.1 + (t / 0.30) * 9.9;
+      if (t <= 0.65) return 10 + ((t - 0.30) / 0.35) * 90;
+      return 100 + ((t - 0.65) / 0.35) * 400;
+    }
+
+    function kwhToProgress(kwh) {
+      const v = Math.max(0.1, Math.min(500, kwh));
+      if (v <= 10) return ((v - 0.1) / 9.9) * 0.30;
+      if (v <= 100) return 0.30 + ((v - 10) / 90) * 0.35;
+      return 0.65 + ((v - 100) / 400) * 0.35;
+    }
+
+    /**
+     * ============================================================
+     * 2. 全局状态 + 弹簧物理晃动模型 + 统一硬件输入总线
+     * ============================================================
+     */
+    const state = {
+      targetKwh: 1.0,
+      displayKwh: 1.0,
+      targetProgress: kwhToProgress(1.0),
+      displayProgress: kwhToProgress(1.0),
+      currency: 'CNY',
+      isDragging: false,
+      lastPointerDeg: null,
+      // 流体物理弹簧晃动状态（角动量倾斜 + 波动能量）
+      sloshAngle: 0,
+      sloshVel: 0,
+      surge: 0
+    };
+
+    const busListeners = new Set();
+
+    window.EnergyInputBus = {
+      setKwh(kwh) {
+        const next = Math.max(0.1, Math.min(500, Number(kwh) || 0.1));
+        const nextP = kwhToProgress(next);
+        const deltaP = nextP - state.targetProgress;
+        state.targetKwh = next;
+        state.targetProgress = nextP;
+        // 注入液体惯性冲量
+        state.sloshVel += Math.max(-0.45, Math.min(0.45, deltaP * 2.4));
+        state.surge = Math.min(1.0, state.surge + Math.min(0.55, Math.abs(deltaP) * 2.2 + 0.12));
+        syncPresets();
+        busListeners.forEach(fn => fn(next));
+      },
+      setProgress(p) {
+        const clamped = Math.max(0, Math.min(1, p));
+        const deltaP = clamped - state.targetProgress;
+        state.targetProgress = clamped;
+        state.targetKwh = progressToKwh(clamped);
+        state.sloshVel += Math.max(-0.38, Math.min(0.38, deltaP * 3.4));
+        state.surge = Math.min(1.0, state.surge + Math.min(0.45, Math.abs(deltaP) * 3.2));
+        syncPresets();
+        busListeners.forEach(fn => fn(state.targetKwh));
+      },
+      step(dp) {
+        this.setProgress(state.targetProgress + dp);
+      },
+      onChange(fn) {
+        busListeners.add(fn);
+        return () => busListeners.delete(fn);
+      }
+    };
+
+    /**
+     * ============================================================
+     * 3. 外圈 120 格磁吸精密激光刻度仪
+     * ============================================================
+     */
+    const START_DEG = 135;
+    const SWEEP_DEG = 270;
+    const CX = 250;
+    const CY = 250;
+    const TRACK_R = 204;
+    const TOTAL_TICKS = 120;
+
+    const tickRecords = [];
+    const crystalBarEls = [];
+
+    function polar(cx, cy, r, deg) {
+      const rad = (deg * Math.PI) / 180;
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    }
+
+    function arcPath(cx, cy, r, startDeg, endDeg) {
+      const s = polar(cx, cy, r, startDeg);
+      const e = polar(cx, cy, r, endDeg);
+      const large = endDeg - startDeg > 180 ? 1 : 0;
+      return `M ${s.x.toFixed(2)} ${s.y.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${e.x.toFixed(2)} ${e.y.toFixed(2)}`;
+    }
+
+    function initSVGAndBars() {
+      const group = document.getElementById('dialTicks');
+      const ns = 'http://www.w3.org/2000/svg';
+
+      for (let i = 0; i <= TOTAL_TICKS; i++) {
+        const frac = i / TOTAL_TICKS;
+        const deg = START_DEG + frac * SWEEP_DEG;
+        const isMajor = i % 10 === 0;
+        const line = document.createElementNS(ns, 'line');
+        line.setAttribute('stroke-linecap', 'round');
+        line.setAttribute('stroke-width', isMajor ? '1.8' : '1.0');
+        group.appendChild(line);
+        tickRecords.push({ el: line, frac, deg, isMajor });
+      }
+
+      document.getElementById('dialTrackBg').setAttribute(
+        'd',
+        arcPath(CX, CY, TRACK_R, START_DEG, START_DEG + SWEEP_DEG)
+      );
+
+      // 右侧 24 根光晶体能量柱
+      const barsWrap = document.getElementById('crystalBars');
+      for (let i = 0; i < 24; i++) {
+        const bar = document.createElement('div');
+        bar.className = 'crystal-bar';
+        // 阶梯弧度造型，更具设计感
+        const hPct = 42 + Math.sin((i / 23) * Math.PI * 0.85) * 58;
+        bar.style.height = `${hPct.toFixed(0)}%`;
+        barsWrap.appendChild(bar);
+        crystalBarEls.push(bar);
+      }
+    }
+
+    function updateDialSVG(progress) {
+      const activeEndDeg = START_DEG + Math.max(0.004, progress) * SWEEP_DEG;
+      document.getElementById('dialTrackActive').setAttribute(
+        'd',
+        arcPath(CX, CY, TRACK_R, START_DEG, activeEndDeg)
+      );
+      const knobPt = polar(CX, CY, TRACK_R, activeEndDeg);
+      document.getElementById('dialKnob').setAttribute(
+        'transform',
+        `translate(${knobPt.x.toFixed(2)}, ${knobPt.y.toFixed(2)})`
+      );
+
+      for (const t of tickRecords) {
+        const dist = Math.abs(t.frac - progress);
+        // 游标附近的磁吸膨胀呼吸效果
+        const proximity = Math.max(0, 1 - dist * 16);
+        const rIn = 214 - proximity * 3;
+        const rOut = (t.isMajor ? 232 : 223) + proximity * 10;
+
+        const p1 = polar(CX, CY, rIn, t.deg);
+        const p2 = polar(CX, CY, rOut, t.deg);
+        t.el.setAttribute('x1', p1.x.toFixed(2));
+        t.el.setAttribute('y1', p1.y.toFixed(2));
+        t.el.setAttribute('x2', p2.x.toFixed(2));
+        t.el.setAttribute('y2', p2.y.toFixed(2));
+
+        if (t.frac <= progress + 0.004) {
+          // 绿电 -> 极光青 -> 算力蓝沿刻度渐变
+          const ratio = t.frac;
+          const r = Math.round(16 + (96 - 16) * ratio);
+          const g = Math.round(185 + (165 - 185) * ratio);
+          const b = Math.round(129 + (250 - 129) * ratio);
+          const alpha = 0.55 + proximity * 0.45 + (t.isMajor ? 0.2 : 0);
+          t.el.setAttribute('stroke', `rgba(${r},${g},${b},${Math.min(1, alpha).toFixed(2)})`);
+        } else {
+          t.el.setAttribute('stroke', t.isMajor ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.075)');
+        }
+      }
+    }
+
+    /**
+     * ============================================================
+     * 4. WebGL2 光学玻璃 + 体积发光液体 + 焦散光网 Shader
+     *    （自动检测支持情况，不支持时无缝降级至高级 Canvas 2D）
+     * ============================================================
+     */
+    function initOrbFluidRenderer() {
+      const canvas = document.getElementById('orbFluidCanvas');
+      const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: false })
+              || canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(2, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(2, Math.floor(rect.height * dpr));
+        if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      if (!gl) {
+        return createFallback2DRenderer(canvas);
+      }
+
+      const vsSource = `
+        attribute vec2 aPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+
+      const fsSource = `
+        precision highp float;
+        varying vec2 vUv;
+        uniform float uTime;
+        uniform float uFill;     // 0.0 ~ 1.0
+        uniform float uSlosh;    // 物理晃动倾角
+        uniform float uSurge;    // 交互湍流能量
+
+        // 2D 伪随机与平滑噪声
+        float hash(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        float noise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          float a = hash(i);
+          float b = hash(i + vec2(1.0, 0.0));
+          float c = hash(i + vec2(0.0, 1.0));
+          float d = hash(i + vec2(1.0, 1.0));
+          return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+        }
+
+        // 焦散与流体内部能量丝缕 (FBM + Domain Warping)
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float a = 0.5;
+          mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+          for (int i = 0; i < 4; i++) {
+            v += a * noise(p);
+            p = rot * p * 2.05 + vec2(1.7, 9.2);
+            a *= 0.5;
+          }
+          return v;
+        }
+
+        float causticPattern(vec2 uv, float t) {
+          vec2 q = vec2(fbm(uv * 2.8 + vec2(t * 0.18, -t * 0.25)),
+                        fbm(uv * 2.8 + vec2(-t * 0.22, t * 0.15) + 4.3));
+          float f = fbm(uv * 3.4 + q * 1.9 + vec2(0.0, -t * 0.45));
+          return pow(smoothstep(0.32, 0.92, f), 2.4);
+        }
+
+        // 体积微气泡/电离光点层
+        float bokehBubbles(vec2 uv, float t, float speedScale) {
+          float acc = 0.0;
+          for (int i = 0; i < 14; i++) {
+            float fi = float(i);
+            float x = sin(fi * 17.3 + 1.1) * 0.72 + sin(t * (0.6 + fract(fi * 0.37)) + fi) * 0.07;
+            float speed = (0.14 + fract(fi * 0.618) * 0.22) * speedScale;
+            float y = fract(fract(fi * 0.413) + t * speed) * 2.0 - 1.0;
+            float r = 0.012 + fract(fi * 0.291) * 0.024;
+            float d = length(uv - vec2(x, y));
+            float glow = smoothstep(r * 2.6, 0.0, d);
+            float core = smoothstep(r * 0.7, 0.0, d);
+            acc += (glow * 0.35 + core * 0.85) * (0.45 + 0.55 * sin(t * 2.5 + fi));
+          }
+          return acc;
+        }
+
+        void main() {
+          // 归一化球体坐标 [-1, 1]
+          vec2 p = vUv * 2.0 - 1.0;
+          float r2 = dot(p, p);
+          if (r2 > 1.0) {
+            gl_FragColor = vec4(0.0);
+            return;
+          }
+
+          float r = sqrt(r2);
+          float z = sqrt(max(0.0, 1.0 - r2));
+          // 球面玻璃折射轻微桶形畸变
+          vec2 refractP = p * (0.86 + 0.14 * r2);
+
+          // 液面基准高度 [-0.66, +0.62]
+          float levelY = mix(-0.62, 0.58, uFill);
+          float tilt = refractP.x * uSlosh * 0.65;
+
+          float waveAmp = (0.032 + uFill * 0.022) * (1.0 + uSurge * 1.45);
+          float wSpeed = 2.0 + uFill * 2.1 + uSurge * 1.8;
+
+          // 前波面与后波面（立体双层透视）
+          float frontWave =
+            sin(refractP.x * 4.2 + uTime * wSpeed) * waveAmp +
+            cos(refractP.x * 7.8 - uTime * wSpeed * 0.75) * (waveAmp * 0.38) +
+            sin(refractP.x * 13.0 + uTime * wSpeed * 1.3) * (waveAmp * 0.14);
+
+          float backWave =
+            sin(refractP.x * 3.6 - uTime * wSpeed * 0.68 + 1.8) * (waveAmp * 0.85) +
+            cos(refractP.x * 6.5 + uTime * wSpeed * 0.52) * (waveAmp * 0.32);
+
+          float yFront = levelY + tilt + frontWave;
+          float yBack  = levelY + tilt * 0.7 + backWave + 0.038;
+
+          // 动态能量色彩相变：低能翡翠绿 -> 中能青碧极光 -> 高能电光蓝白
+          vec3 greenDeep   = vec3(0.02, 0.32, 0.24);
+          vec3 greenBright = vec3(0.08, 0.86, 0.56);
+          vec3 cyanNeon    = vec3(0.14, 0.88, 0.96);
+          vec3 blueDeep    = vec3(0.06, 0.24, 0.68);
+          vec3 blueBright  = vec3(0.32, 0.76, 1.00);
+
+          // 水平方向隐含“左绿右蓝”过渡，同时随 uFill 整体能量升温
+          float lrMix = smoothstep(-0.85, 0.85, p.x) * (0.35 + uFill * 0.65);
+          vec3 liquidDeep = mix(greenDeep, blueDeep, lrMix * 0.75 + uFill * 0.25);
+          vec3 liquidMid  = mix(greenBright, blueBright, lrMix * 0.65 + uFill * 0.35);
+          vec3 crestColor = mix(vec3(0.55, 1.0, 0.82), vec3(0.75, 0.94, 1.0), uFill * 0.7 + lrMix * 0.3);
+
+          // 暗夜球体内部背景（带微弱向上漫射的“日出”辉光）
+          float aboveDist = max(0.0, refractP.y - yFront);
+          float sunriseHalo = exp(-aboveDist * (3.6 - uFill * 1.2)) * (0.42 + uFill * 0.55);
+          vec3 bgCol = vec3(0.018, 0.026, 0.042);
+          bgCol += mix(greenBright, cyanNeon, uFill * 0.65 + lrMix * 0.35) * sunriseHalo * 0.65;
+
+          // 后层液面（半透明景深）
+          float backMask = smoothstep(yBack + 0.028, yBack - 0.022, refractP.y);
+          vec3 col = mix(bgCol, liquidDeep * 0.95 + liquidMid * 0.22, backMask * 0.72);
+
+          // 前层主液体
+          float frontMask = smoothstep(yFront + 0.018, yFront - 0.018, refractP.y);
+          if (frontMask > 0.001) {
+            float depth = clamp((yFront - refractP.y) / 1.35, 0.0, 1.0);
+            vec3 body = mix(liquidMid * 1.15, liquidDeep * 0.72, pow(depth, 0.68));
+
+            // 液体内部次表面散射 + 底部聚光核心（类似参考图1的底部强亮核）
+            float bottomGlow = exp(-length(p - vec2(0.0, -0.78)) * 2.1) * (0.55 + uFill * 0.65);
+            body += mix(vec3(0.35, 1.0, 0.75), vec3(0.45, 0.88, 1.0), uFill * 0.6 + lrMix * 0.4) * bottomGlow * 0.72;
+
+            // 动态焦散光网
+            float caustics = causticPattern(refractP * 1.25, uTime * (0.7 + uFill * 0.8));
+            body += crestColor * caustics * (0.28 + uFill * 0.42) * (1.0 - depth * 0.45);
+
+            // 上升体积气泡与能量粒子
+            float bubbles = bokehBubbles(refractP, uTime, 0.8 + uFill * 1.2);
+            body += crestColor * bubbles * (0.35 + uFill * 0.55) * smoothstep(0.0, 0.14, yFront - refractP.y);
+
+            col = mix(col, body, frontMask);
+          }
+
+          // 液面强发光地平线（Meniscus Horizon Rim）
+          float horizonBand = exp(-abs(refractP.y - yFront) * 34.0);
+          col += crestColor * horizonBand * (0.72 + uFill * 0.55);
+
+          // 光学玻璃球菲涅尔边缘高光 + 轻微色散
+          float fresnel = pow(1.0 - z, 3.2);
+          vec3 rimTint = mix(vec3(0.45, 0.95, 0.80), vec3(0.55, 0.86, 1.0), smoothstep(-0.6, 0.6, p.x));
+          col += rimTint * fresnel * (0.38 + uFill * 0.35);
+
+          // 玻璃内壁柔和暗角增强立体球感
+          col *= (0.78 + 0.22 * z);
+
+          // 边缘抗锯齿柔和裁切
+          float alpha = smoothstep(1.0, 0.985, r);
+          gl_FragColor = vec4(col, alpha);
+        }
+      `;
+
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          console.warn('Shader compile error:', gl.getShaderInfoLog(s));
+          return null;
+        }
+        return s;
+      }
+
+      const vs = compile(gl.VERTEX_SHADER, vsSource);
+      const fs = compile(gl.FRAGMENT_SHADER, fsSource);
+      if (!vs || !fs) return createFallback2DRenderer(canvas);
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        return createFallback2DRenderer(canvas);
+      }
+
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const aPos = gl.getAttribLocation(prog, 'aPos');
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+      const uTime = gl.getUniformLocation(prog, 'uTime');
+      const uFill = gl.getUniformLocation(prog, 'uFill');
+      const uSlosh = gl.getUniformLocation(prog, 'uSlosh');
+      const uSurge = gl.getUniformLocation(prog, 'uSurge');
+
+      return function renderWebGL(timeSec, fill, slosh, surge) {
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform1f(uTime, timeSec);
+        gl.uniform1f(uFill, fill);
+        gl.uniform1f(uSlosh, slosh);
+        gl.uniform1f(uSurge, surge);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      };
+    }
+
+    // 优雅降级：若极端环境无 WebGL 时仍提供高质量 Canvas2D 液体
+    function createFallback2DRenderer(canvas) {
+      const ctx = canvas.getContext('2d');
+      return function render2D(timeSec, fill, slosh, surge) {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        const baseY = h * (0.82 - fill * 0.64);
+        const amp = (8 + fill * 8) * (1 + surge);
+        const grad = ctx.createLinearGradient(0, baseY - 20, w, h);
+        grad.addColorStop(0, '#34d399');
+        grad.addColorStop(0.55, '#22d3ee');
+        grad.addColorStop(1, '#2563eb');
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 4) {
+          const nx = (x / w) * 2 - 1;
+          const y = baseY + nx * slosh * 45 + Math.sin(x * 0.02 + timeSec * 3) * amp;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+      };
+    }
+
+    /**
+     * ============================================================
+     * 5. 全屏沉浸氛围粒子场（左绿电星尘 -> 右蓝算星尘）
+     * ============================================================
+     */
+    function initAmbientField() {
+      const canvas = document.getElementById('ambientCanvas');
+      const ctx = canvas.getContext('2d');
+      const stars = Array.from({ length: 70 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.7 + Math.random() * 1.8,
+        vx: 0.00018 + Math.random() * 0.00045,
+        vy: (Math.random() - 0.5) * 0.00015,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      return function drawAmbient(timeSec, energy) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        // 左侧柔和翡翠极光雾
+        const leftG = ctx.createRadialGradient(w * 0.16, h * 0.52, 0, w * 0.16, h * 0.52, w * 0.42);
+        leftG.addColorStop(0, `rgba(16, 185, 129, ${(0.07 + energy * 0.10).toFixed(3)})`);
+        leftG.addColorStop(1, 'transparent');
+        ctx.fillStyle = leftG;
+        ctx.fillRect(0, 0, w, h);
+
+        // 右侧柔和算力电蓝雾
+        const rightG = ctx.createRadialGradient(w * 0.84, h * 0.52, 0, w * 0.84, h * 0.52, w * 0.46);
+        rightG.addColorStop(0, `rgba(37, 99, 235, ${(0.08 + energy * 0.16).toFixed(3)})`);
+        rightG.addColorStop(1, 'transparent');
+        ctx.fillStyle = rightG;
+        ctx.fillRect(0, 0, w, h);
+
+        // 微流动能量尘埃
+        const speedMul = 0.7 + energy * 2.8;
+        for (const s of stars) {
+          s.x += s.vx * speedMul;
+          s.y += s.vy * speedMul;
+          if (s.x > 1.02) s.x = -0.02;
+          if (s.y < 0) s.y = 1;
+          if (s.y > 1) s.y = 0;
+
+          const px = s.x * w;
+          const py = s.y * h;
+          const r = Math.round(16 + (96 - 16) * s.x);
+          const g = Math.round(210 + (180 - 210) * s.x);
+          const b = Math.round(145 + (255 - 145) * s.x);
+          const twinkle = 0.35 + 0.65 * Math.sin(timeSec * 1.8 + s.phase);
+          const alpha = twinkle * (0.16 + energy * 0.36);
+
+          ctx.beginPath();
+          ctx.arc(px, py, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+      };
+    }
+
+    /**
+     * ============================================================
+     * 6. 数值格式化与 DOM 实时更新
+     * ============================================================
+     */
+    function fmtKwh(v) {
+      if (v < 10) return v.toFixed(1);
+      return Math.round(v).toString();
+    }
+
+    function fmtTokenShort(n) {
+      if (n >= 1e8) return (n / 1e8).toFixed(2) + '亿+';
+      if (n >= 1e4) {
+        const w = n / 1e4;
+        return (w >= 100 ? Math.round(w) : w.toFixed(1).replace(/\.0$/, '')) + '万+';
+      }
+      return Math.round(n).toLocaleString('zh-CN');
+    }
+
+    function fmtRange(min, max, sym) {
+      const f = (n) => (n >= 100 ? Math.round(n).toLocaleString('zh-CN') : n.toFixed(1).replace(/\.0$/, ''));
+      return `${sym} ${f(min)} ~ ${f(max)}`;
+    }
+
+    function updateTelemetry(kwh, progress) {
+      const m = computeMetrics(kwh);
+      document.documentElement.style.setProperty('--energy', progress.toFixed(3));
+
+      // 球体居中主显
+      document.getElementById('kwhBigNum').textContent = fmtKwh(kwh);
+      const tokenShort = fmtTokenShort(m.tokens);
+      document.getElementById('orbTokenEcho').textContent = `→ ${tokenShort} Tokens`;
+
+      // 左侧电费
+      const isCNY = state.currency === 'CNY';
+      document.getElementById('primaryCostHero').textContent = isCNY
+        ? `¥ ${m.cnCostCny.toFixed(2)}`
+        : `$ ${m.usCostUsd.toFixed(2)}`;
+      document.getElementById('secondaryCostSub').textContent = isCNY
+        ? `中国基准电费 · 折合 $${m.cnCostUsd.toFixed(2)}`
+        : `美国基准电费 · 折合 ¥${m.usCostCny.toFixed(2)}`;
+
+      document.getElementById('cnRateMini').textContent = `${CONVERSION_CONFIG.cnPriceCny.toFixed(2)}元/度`;
+      document.getElementById('usRateMini').textContent = `${CONVERSION_CONFIG.usPriceCny.toFixed(2)}元/度`;
+      document.getElementById('cnTotalMini').textContent = `¥ ${m.cnCostCny.toFixed(2)}`;
+      document.getElementById('usTotalMini').textContent = `$ ${m.usCostUsd.toFixed(2)}`;
+
+      // 右侧算力
+      document.getElementById('tokenHero').textContent = tokenShort;
+      document.getElementById('tokenExactText').textContent = `${Math.round(m.tokens).toLocaleString('zh-CN')} Tokens 算力额度`;
+      document.getElementById('tokenValueHero').textContent = isCNY
+        ? fmtRange(m.cnValMin, m.cnValMax, '¥')
+        : fmtRange(m.usValMin, m.usValMax, '$');
+      document.getElementById('cnValMini').textContent = `国内 ${fmtRange(m.cnValMin, m.cnValMax, '¥')}`;
+      document.getElementById('usValMini').textContent = `海外 ${fmtRange(m.usValMin, m.usValMax, '$')}`;
+
+      // 光晶体亮度条
+      const litCount = Math.max(1, Math.round(progress * crystalBarEls.length));
+      crystalBarEls.forEach((bar, i) => {
+        const lit = i < litCount;
+        bar.classList.toggle('lit', lit);
+        bar.style.opacity = lit ? (0.45 + (i / crystalBarEls.length) * 0.55).toFixed(2) : '1';
+      });
+
+      // 底部档位胶囊的连续渐变过渡填充（按真实节点位置插值）
+      updatePresetDockFill(kwh);
+    }
+
+    const PRESET_STOPS = [1, 10, 50, 100, 500];
+
+    function updatePresetDockFill(kwh) {
+      const dock = document.getElementById('presetDock');
+      const fillEl = document.getElementById('presetFill');
+      const btns = Array.from(dock.querySelectorAll('.preset-pill'));
+      if (!btns.length) return;
+
+      const dockRect = dock.getBoundingClientRect();
+      if (!dockRect.width) return;
+
+      // 以每个档位按钮的右边缘作为该档位充满时的位置，保证文字完全落在柔和光晕内
+      const rightEdges = btns.map(b => {
+        const r = b.getBoundingClientRect();
+        return ((r.right - dockRect.left) / dockRect.width) * 100;
+      });
+
+      let widthPct = 0;
+      if (kwh <= PRESET_STOPS[0]) {
+        widthPct = (kwh / PRESET_STOPS[0]) * rightEdges[0];
+      } else if (kwh >= PRESET_STOPS[PRESET_STOPS.length - 1]) {
+        widthPct = 100;
+      } else {
+        for (let i = 0; i < PRESET_STOPS.length - 1; i++) {
+          const lo = PRESET_STOPS[i];
+          const hi = PRESET_STOPS[i + 1];
+          if (kwh >= lo && kwh <= hi) {
+            const t = (kwh - lo) / (hi - lo);
+            widthPct = rightEdges[i] + t * (rightEdges[i + 1] - rightEdges[i]);
+            break;
+          }
+        }
+      }
+
+      // 扣掉左右 3px 内边距，避免溢出胶囊圆角
+      fillEl.style.width = `calc(${Math.max(0, Math.min(100, widthPct)).toFixed(2)}% - 6px)`;
+
+      btns.forEach((btn, idx) => {
+        const val = PRESET_STOPS[idx];
+        const isExact = Math.abs(kwh - val) < Math.max(0.3, val * 0.035);
+        btn.classList.toggle('active', isExact);
+        btn.classList.toggle('passed', kwh >= val && !isExact);
+      });
+    }
+
+    function syncPresets() {
+      updatePresetDockFill(state.displayKwh);
+    }
+
+    /**
+     * ============================================================
+     * 7. 交互事件绑定
+     * ============================================================
+     */
+    function bindInteractions() {
+      const dial = document.getElementById('orbDial');
+
+      function getPointerPolar(clientX, clientY) {
+        const rect = dial.getBoundingClientRect();
+        const dx = clientX - (rect.left + rect.width / 2);
+        const dy = clientY - (rect.top + rect.height / 2);
+        const dist = Math.hypot(dx, dy);
+        let deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+        if (deg < 0) deg += 360;
+        return { deg, dist };
+      }
+
+      dial.addEventListener('pointerdown', (e) => {
+        const { deg, dist } = getPointerPolar(e.clientX, e.clientY);
+        state.isDragging = true;
+        state.lastPointerDeg = deg;
+        dial.setPointerCapture(e.pointerId);
+
+        // 点击在有效 270° 刻度区且离圆心足够远时，直接响应点选定位；
+        // 若点在底部盲区，则不发生跳变，等待后续拖动增量
+        if (dist > 20) {
+          let rel = deg - START_DEG;
+          if (rel < 0) rel += 360;
+          if (rel <= SWEEP_DEG) {
+            window.EnergyInputBus.setProgress(rel / SWEEP_DEG);
+          }
+        }
+      });
+
+      dial.addEventListener('pointermove', (e) => {
+        if (!state.isDragging) return;
+        const { deg, dist } = getPointerPolar(e.clientX, e.clientY);
+        // 避免手指穿过正中心时角度瞬变
+        if (dist < 16) return;
+
+        if (state.lastPointerDeg === null) {
+          state.lastPointerDeg = deg;
+          return;
+        }
+
+        // 采用最短有符号角增量 + 硬限位，划到满格或零点继续转也不会跳变归零
+        let deltaDeg = deg - state.lastPointerDeg;
+        if (deltaDeg > 180) deltaDeg -= 360;
+        if (deltaDeg < -180) deltaDeg += 360;
+        state.lastPointerDeg = deg;
+
+        const nextProgress = Math.max(0, Math.min(1, state.targetProgress + deltaDeg / SWEEP_DEG));
+        if (nextProgress !== state.targetProgress) {
+          window.EnergyInputBus.setProgress(nextProgress);
+        }
+      });
+
+      const endDrag = () => {
+        state.isDragging = false;
+        state.lastPointerDeg = null;
+      };
+      dial.addEventListener('pointerup', endDrag);
+      dial.addEventListener('pointercancel', endDrag);
+
+      window.addEventListener('wheel', (e) => {
+        if (document.getElementById('configDrawer').classList.contains('open')) return;
+        window.EnergyInputBus.step((e.deltaY < 0 ? 1 : -1) * 0.016);
+      }, { passive: true });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT') return;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') window.EnergyInputBus.step(0.014);
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') window.EnergyInputBus.step(-0.014);
+      });
+
+      document.querySelectorAll('.preset-pill').forEach((btn) => {
+        btn.addEventListener('click', () => window.EnergyInputBus.setKwh(Number(btn.dataset.kwh)));
+      });
+
+      document.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.currency = btn.dataset.currency;
+          document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.getElementById('cnCompareRow').classList.toggle('active', state.currency === 'CNY');
+          document.getElementById('usCompareRow').classList.toggle('active', state.currency === 'USD');
+        });
+      });
+
+      // 公式抽屉
+      const mask = document.getElementById('drawerMask');
+      const drawer = document.getElementById('configDrawer');
+      function fillInputs() {
+        document.getElementById('cfgTokensPerKwh').value = CONVERSION_CONFIG.tokensPerKwh;
+        document.getElementById('cfgCnPrice').value = CONVERSION_CONFIG.cnPriceCny;
+        document.getElementById('cfgUsPrice').value = CONVERSION_CONFIG.usPriceCny;
+        document.getElementById('cfgCnValMin').value = CONVERSION_CONFIG.cnTokenValueMin;
+        document.getElementById('cfgCnValMax').value = CONVERSION_CONFIG.cnTokenValueMax;
+        document.getElementById('cfgUsValMin').value = CONVERSION_CONFIG.usTokenValueMin;
+        document.getElementById('cfgUsValMax').value = CONVERSION_CONFIG.usTokenValueMax;
+        document.getElementById('cfgExchangeRate').value = CONVERSION_CONFIG.exchangeRate;
+      }
+      function setOpen(open) {
+        if (open) fillInputs();
+        mask.classList.toggle('open', open);
+        drawer.classList.toggle('open', open);
+      }
+      document.getElementById('openConfigBtn').addEventListener('click', () => setOpen(true));
+      document.getElementById('closeConfigBtn').addEventListener('click', () => setOpen(false));
+      mask.addEventListener('click', () => setOpen(false));
+      document.getElementById('resetConfigBtn').addEventListener('click', () => {
+        Object.assign(CONVERSION_CONFIG, DEFAULT_CONFIG);
+        fillInputs();
+      });
+      document.getElementById('applyConfigBtn').addEventListener('click', () => {
+        CONVERSION_CONFIG.tokensPerKwh = Math.max(1000, Number(document.getElementById('cfgTokensPerKwh').value) || DEFAULT_CONFIG.tokensPerKwh);
+        CONVERSION_CONFIG.cnPriceCny = Math.max(0.01, Number(document.getElementById('cfgCnPrice').value) || DEFAULT_CONFIG.cnPriceCny);
+        CONVERSION_CONFIG.usPriceCny = Math.max(0.01, Number(document.getElementById('cfgUsPrice').value) || DEFAULT_CONFIG.usPriceCny);
+        CONVERSION_CONFIG.cnTokenValueMin = Math.max(0, Number(document.getElementById('cfgCnValMin').value) || DEFAULT_CONFIG.cnTokenValueMin);
+        CONVERSION_CONFIG.cnTokenValueMax = Math.max(CONVERSION_CONFIG.cnTokenValueMin, Number(document.getElementById('cfgCnValMax').value) || DEFAULT_CONFIG.cnTokenValueMax);
+        CONVERSION_CONFIG.usTokenValueMin = Math.max(0, Number(document.getElementById('cfgUsValMin').value) || DEFAULT_CONFIG.usTokenValueMin);
+        CONVERSION_CONFIG.usTokenValueMax = Math.max(CONVERSION_CONFIG.usTokenValueMin, Number(document.getElementById('cfgUsValMax').value) || DEFAULT_CONFIG.usTokenValueMax);
+        CONVERSION_CONFIG.exchangeRate = Math.max(1, Number(document.getElementById('cfgExchangeRate').value) || DEFAULT_CONFIG.exchangeRate);
+        setOpen(false);
+      });
+    }
+
+    /**
+     * ============================================================
+     * 8. 主循环：物理阻尼晃动 + WebGL 光学流体 + 氛围星云 + HUD
+     * ============================================================
+     */
+    initSVGAndBars();
+    bindInteractions();
+    const renderFluid = initOrbFluidRenderer();
+    const renderAmbient = initAmbientField();
+
+    function frame(nowMs) {
+      const t = nowMs * 0.001;
+
+      // 数值阻尼追随
+      const lerp = state.isDragging ? 0.24 : 0.12;
+      state.displayProgress += (state.targetProgress - state.displayProgress) * lerp;
+      state.displayKwh += (state.targetKwh - state.displayKwh) * lerp;
+
+      // 流体弹簧阻尼物理晃动（模拟液体在玻璃球内的角动量惯性）
+      const springK = 0.085;
+      const damping = 0.90;
+      state.sloshVel += -state.sloshAngle * springK;
+      state.sloshVel *= damping;
+      state.sloshAngle = Math.max(-0.55, Math.min(0.55, state.sloshAngle + state.sloshVel));
+      state.surge *= 0.93;
+
+      updateDialSVG(state.displayProgress);
+      updateTelemetry(state.displayKwh, state.displayProgress);
+      renderFluid(t, state.displayProgress, state.sloshAngle, state.surge);
+      renderAmbient(t, state.displayProgress);
+
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
